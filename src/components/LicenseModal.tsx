@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { 
   X, 
   KeyRound, 
@@ -29,6 +29,26 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
   const [purchaseComplete, setPurchaseComplete] = useState(false)
   const [generatedKey, setGeneratedKey] = useState('')
   const [isProcessing, setIsProcessing] = useState(false)
+
+  // Keyboard accessibility: Escape to close
+  useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, onClose])
+
+  // Prevent background body scroll when modal is open
+  useEffect(() => {
+    if (!isOpen) return
+    const originalOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = originalOverflow
+    }
+  }, [isOpen])
 
   if (!isOpen) return null
 
@@ -72,34 +92,37 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
-      <div className="relative w-full max-w-lg rounded-2xl bg-zinc-900 border border-zinc-700/80 shadow-2xl shadow-black p-6 sm:p-8 text-zinc-100">
-        
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
+      <div 
+        className="relative w-full max-w-lg rounded-2xl bg-zinc-900 border border-zinc-700/80 shadow-2xl shadow-black p-5 sm:p-7 md:p-8 text-zinc-100 max-h-[calc(100dvh-2rem)] overflow-y-auto scroll-touch"
+        role="dialog"
+        aria-modal="true"
+      >
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer"
+          className="absolute top-4 sm:top-5 right-4 sm:right-5 p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Modal Tabs: Checkout vs Activation */}
-        <div className="flex items-center gap-2 border-b border-zinc-800 pb-4 mb-6">
+        <div className="flex items-center gap-2 border-b border-zinc-800 pb-3 sm:pb-4 mb-5 sm:mb-6 pr-8">
           <button
             onClick={() => { setMode('checkout'); setPurchaseComplete(false) }}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 min-h-[34px] ${
               mode === 'checkout'
                 ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
                 : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             <CreditCard className="w-3.5 h-3.5" />
-            <span>Purchase License (₹99)</span>
+            <span>Purchase (₹99)</span>
           </button>
           <button
             onClick={() => setMode('activation')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 min-h-[34px] ${
               mode === 'activation'
                 ? 'bg-zinc-800 text-white border border-zinc-700'
                 : 'text-zinc-400 hover:text-zinc-200'
@@ -112,13 +135,13 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
 
         {/* Mode 1: Checkout Flow */}
         {mode === 'checkout' && !purchaseComplete && (
-          <div className="space-y-6">
+          <div className="space-y-5 sm:space-y-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 mb-2">
                 <Sparkles className="w-3 h-3" />
                 <span>Perpetual License • No Subscription</span>
               </div>
-              <h3 className="text-xl font-bold text-white">
+              <h3 className="text-lg sm:text-xl font-bold text-white">
                 Purchase ZeroEgress Pro Perpetual
               </h3>
               <p className="text-xs text-zinc-400 mt-1">
@@ -126,7 +149,7 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-2 text-xs font-mono">
+            <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-2 text-xs font-mono">
               <div className="flex justify-between text-zinc-300">
                 <span>ZeroEgress Pro Desktop License (3 machines)</span>
                 <span>₹99</span>
@@ -152,13 +175,13 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                   placeholder="developer@company.internal"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700/80 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-emerald-500 font-mono transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700/80 text-base sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-emerald-500 font-mono transition-colors min-h-[44px]"
                 />
               </div>
 
               <div className="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 text-[11px] text-zinc-400 space-y-1">
                 <div className="flex items-center gap-1.5 text-zinc-300 font-medium">
-                  <Lock className="w-3.5 h-3.5 text-emerald-400" />
+                  <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span>Offline Cryptographic Key Generation</span>
                 </div>
                 <p>
@@ -169,7 +192,7 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
               <button
                 type="submit"
                 disabled={isProcessing}
-                className="w-full py-3 px-4 rounded-xl font-semibold text-sm bg-emerald-400 hover:bg-emerald-300 text-zinc-950 transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-950/20"
+                className="w-full py-3 px-4 rounded-xl font-semibold text-sm bg-emerald-400 hover:bg-emerald-300 text-zinc-950 transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-950/20 min-h-[46px]"
               >
                 {isProcessing ? (
                   <span className="flex items-center gap-2 font-mono">
@@ -189,31 +212,31 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
 
         {/* Mode 1: Purchase Success Screen */}
         {mode === 'checkout' && purchaseComplete && (
-          <div className="space-y-6 text-center animate-in zoom-in-95">
+          <div className="space-y-5 sm:space-y-6 text-center animate-in zoom-in-95">
             <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
               <Check className="w-6 h-6" />
             </div>
 
             <div>
-              <h3 className="text-xl font-bold text-white">License Key Issued!</h3>
+              <h3 className="text-lg sm:text-xl font-bold text-white">License Key Issued!</h3>
               <p className="text-xs text-zinc-400 mt-1">
                 Thank you for supporting air-gapped open software. Your perpetual license key is ready:
               </p>
             </div>
 
             {/* License Box */}
-            <div className="p-4 rounded-xl bg-zinc-950 border border-emerald-500/40 space-y-2 text-left">
+            <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-emerald-500/40 space-y-2 text-left">
               <div className="text-[10px] font-mono uppercase text-emerald-400 flex justify-between">
                 <span>ZeroEgress Pro License Key</span>
                 <span>v2.x Lifetime</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <code className="text-sm font-mono font-bold text-white tracking-wider break-all">
+                <code className="text-xs sm:text-sm font-mono font-bold text-white tracking-wider break-all">
                   {generatedKey}
                 </code>
                 <button
                   onClick={() => copyToClipboard(generatedKey, 'License Key')}
-                  className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
+                  className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0 min-h-[32px] min-w-[32px] flex items-center justify-center"
                   title="Copy Key"
                 >
                   <Copy className="w-4 h-4" />
@@ -223,14 +246,14 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
 
             <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-400 text-left">
               <span className="text-zinc-300 block mb-1">Activate via CLI:</span>
-              <code className="text-emerald-400 block break-all">
+              <code className="text-emerald-400 block break-all text-[11px] sm:text-xs">
                 zeroegress activate --key {generatedKey}
               </code>
             </div>
 
             <button
               onClick={() => setMode('activation')}
-              className="w-full py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-mono transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-mono transition-colors cursor-pointer min-h-[42px]"
             >
               View Desktop UI Activation Steps
             </button>
@@ -239,11 +262,11 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
 
         {/* Mode 2: Activation Guide */}
         {mode === 'activation' && (
-          <div className="space-y-5">
+          <div className="space-y-4 sm:space-y-5">
             <div>
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <KeyRound className="w-5 h-5 text-emerald-400" />
-                License Activation Guide
+              <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                <KeyRound className="w-5 h-5 text-emerald-400 shrink-0" />
+                <span>License Activation Guide</span>
               </h3>
               <p className="text-xs text-zinc-400 mt-1">
                 ZeroEgress does not phone home to activate. Keys are cryptographically verified locally on your device.
@@ -251,10 +274,10 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             </div>
 
             {/* Method 1: Desktop App GUI */}
-            <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-2 text-xs">
+            <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-2 text-xs">
               <div className="font-semibold text-zinc-200 flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center font-mono text-[10px]">1</span>
-                In the Desktop App (GUI)
+                <span className="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center font-mono text-[10px] shrink-0">1</span>
+                <span>In the Desktop App (GUI)</span>
               </div>
               <ol className="list-decimal list-inside text-zinc-400 space-y-1 pl-1 leading-relaxed">
                 <li>Launch ZeroEgress desktop app on your machine.</li>
@@ -265,16 +288,16 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             </div>
 
             {/* Method 2: Command Line CLI */}
-            <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-2 text-xs">
+            <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-2 text-xs">
               <div className="font-semibold text-zinc-200 flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center font-mono text-[10px]">2</span>
-                Via Headless CLI
+                <span className="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center font-mono text-[10px] shrink-0">2</span>
+                <span>Via Headless CLI</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-[11px] text-emerald-400 flex items-center justify-between">
-                <span>zeroegress activate --key ZE-XXXX-XXXX-XXXX</span>
+              <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-[11px] text-emerald-400 flex items-center justify-between gap-2 overflow-x-auto scroll-touch">
+                <span className="truncate">zeroegress activate --key ZE-XXXX-XXXX-XXXX</span>
                 <button
                   onClick={() => copyToClipboard('zeroegress activate --key ZE-XXXX-XXXX-XXXX', 'CLI command')}
-                  className="text-zinc-400 hover:text-white p-1"
+                  className="text-zinc-400 hover:text-white p-1 shrink-0"
                 >
                   <Copy className="w-3.5 h-3.5" />
                 </button>
@@ -294,17 +317,17 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                 </button>
               </div>
 
-              <form onSubmit={handleTestKeyValidation} className="flex gap-2">
+              <form onSubmit={handleTestKeyValidation} className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   placeholder="e.g. ZE-9842-PRO-LOCAL-AIRGAP"
                   value={inputKey}
                   onChange={(e) => setInputKey(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700/80 text-xs text-zinc-100 placeholder-zinc-500 font-mono focus:outline-none focus:border-zinc-500"
+                  className="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700/80 text-base sm:text-xs text-zinc-100 placeholder-zinc-500 font-mono focus:outline-none focus:border-zinc-500 min-h-[40px]"
                 />
                 <button
                   type="submit"
-                  className="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white text-xs font-mono font-medium transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white text-xs font-mono font-medium transition-colors cursor-pointer min-h-[40px] shrink-0"
                 >
                   Test Validate
                 </button>

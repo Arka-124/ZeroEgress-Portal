@@ -1,4 +1,5 @@
 import type { PlatformKey } from '../types'
+import { APP_VERSION } from '../data/releases'
 
 export interface DetectedOS {
   platform: PlatformKey
@@ -9,12 +10,14 @@ export interface DetectedOS {
 }
 
 export function detectUserOS(): DetectedOS {
+  const ver = APP_VERSION
+
   if (typeof window === 'undefined') {
     return {
       platform: 'windows',
       label: 'Windows',
       sublabel: 'Windows 10 / 11 (x64)',
-      defaultFileName: 'ZeroEgress-v2.0.0-windows-x64-setup.exe',
+      defaultFileName: `ZeroEgress-${ver}-windows-x64-setup.exe`,
       arch: 'x64',
     }
   }
@@ -29,24 +32,43 @@ export function detectUserOS(): DetectedOS {
       platform: 'android',
       label: 'Android',
       sublabel: 'Android 10+ (Universal ARM64 / x86_64)',
-      defaultFileName: 'ZeroEgress-v2.0.0-android-universal.apk',
+      defaultFileName: `ZeroEgress-${ver}-android-universal.apk`,
       arch: 'ARM64/x86',
     }
   }
 
   // macOS detection
   if (ua.includes('mac') || platform.includes('mac')) {
-    const isAppleSilicon = ua.includes('macintosh') && (
-      window.navigator.maxTouchPoints > 0 ||
-      ua.includes('arm64') ||
-      (window.screen.colorDepth === 24 || window.screen.colorDepth === 30)
-    )
+    let isAppleSilicon = false
+
+    try {
+      // Check WebGL unmasked renderer for Apple M-series GPU
+      const canvas = document.createElement('canvas')
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl')
+      if (gl && gl instanceof WebGLRenderingContext) {
+        const debugInfo = gl.getExtension('WEBGL_debug_renderer_info')
+        if (debugInfo) {
+          const renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)?.toLowerCase() || ''
+          if (renderer.includes('apple m') || (renderer.includes('apple') && !renderer.includes('intel'))) {
+            isAppleSilicon = true
+          }
+        }
+      }
+    } catch {
+      // Fallback
+    }
+
+    if (!isAppleSilicon && (ua.includes('arm64') || window.navigator.maxTouchPoints > 0)) {
+      isAppleSilicon = true
+    }
 
     return {
       platform: 'macos',
       label: 'macOS',
-      sublabel: isAppleSilicon ? 'Apple Silicon (M1/M2/M3/M4)' : 'Apple Silicon & Intel',
-      defaultFileName: 'ZeroEgress-v2.0.0-macos-arm64.dmg',
+      sublabel: isAppleSilicon ? 'Apple Silicon (M1–M4)' : 'Apple Silicon & Intel',
+      defaultFileName: isAppleSilicon
+        ? `ZeroEgress-${ver}-macos-arm64.dmg`
+        : `ZeroEgress-${ver}-macos-x64.dmg`,
       arch: isAppleSilicon ? 'arm64' : 'universal',
     }
   }
@@ -57,7 +79,7 @@ export function detectUserOS(): DetectedOS {
       platform: 'linux',
       label: 'Linux',
       sublabel: 'x86_64 (AppImage & Deb)',
-      defaultFileName: 'ZeroEgress-v2.0.0-linux-x86_64.AppImage',
+      defaultFileName: `ZeroEgress-${ver}-linux-x86_64.AppImage`,
       arch: 'x86_64',
     }
   }
@@ -67,7 +89,7 @@ export function detectUserOS(): DetectedOS {
     platform: 'windows',
     label: 'Windows',
     sublabel: 'Windows 10 / 11 (64-bit)',
-    defaultFileName: 'ZeroEgress-v2.0.0-windows-x64-setup.exe',
+    defaultFileName: `ZeroEgress-${ver}-windows-x64-setup.exe`,
     arch: 'x64',
   }
 }

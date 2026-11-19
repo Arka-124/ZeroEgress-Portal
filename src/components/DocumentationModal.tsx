@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { 
   X, 
   ShieldCheck 
@@ -16,37 +16,60 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'architecture' | 'formats' | 'security' | 'cli'>('architecture')
 
+  // Keyboard accessibility: Escape to close
+  useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, onClose])
+
+  // Prevent background body scroll when modal is open
+  useEffect(() => {
+    if (!isOpen) return
+    const originalOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = originalOverflow
+    }
+  }, [isOpen])
+
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
-      <div className="relative w-full max-w-3xl rounded-2xl bg-zinc-900 border border-zinc-700/80 shadow-2xl shadow-black p-6 sm:p-8 text-zinc-100 max-h-[90vh] flex flex-col">
-        
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
+      <div 
+        className="relative w-full max-w-3xl rounded-2xl bg-zinc-900 border border-zinc-700/80 shadow-2xl shadow-black p-4 sm:p-6 md:p-8 text-zinc-100 max-h-[calc(100dvh-2rem)] flex flex-col"
+        role="dialog"
+        aria-modal="true"
+      >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer"
-          aria-label="Close"
+          className="absolute top-4 sm:top-5 right-4 sm:right-5 p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
+          aria-label="Close documentation"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Modal Header */}
-        <div className="flex items-center gap-2.5 pb-4 border-b border-zinc-800">
-          <div className="w-8 h-8 rounded-xl bg-zinc-900 border border-zinc-700/80 flex items-center justify-center p-1">
+        <div className="flex items-center gap-2.5 pb-3 sm:pb-4 border-b border-zinc-800 pr-8">
+          <div className="w-8 h-8 rounded-xl bg-zinc-900 border border-zinc-700/80 flex items-center justify-center p-1 shrink-0">
             <BrandLogo size={20} />
           </div>
-          <div>
-            <h3 className="text-lg font-bold text-white">ZeroEgress Documentation</h3>
-            <p className="text-xs text-zinc-400 font-mono">Architecture, Formats & Security Spec</p>
+          <div className="min-w-0">
+            <h3 className="text-base sm:text-lg font-bold text-white truncate">ZeroEgress Documentation</h3>
+            <p className="text-xs text-zinc-400 font-mono truncate">Architecture, Formats & Security Spec</p>
           </div>
         </div>
 
         {/* Subtabs */}
-        <div className="flex items-center gap-1.5 py-3 border-b border-zinc-800/80 overflow-x-auto text-xs font-mono">
+        <div className="flex items-center gap-1.5 py-3 border-b border-zinc-800/80 overflow-x-auto scroll-touch text-xs font-mono no-scrollbar">
           <button
             onClick={() => setActiveTab('architecture')}
-            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0 min-h-[32px] ${
               activeTab === 'architecture' ? 'bg-zinc-800 text-white font-medium' : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
@@ -54,15 +77,15 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('formats')}
-            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0 min-h-[32px] ${
               activeTab === 'formats' ? 'bg-zinc-800 text-white font-medium' : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
-            Supported Codecs & Formats
+            Codecs & Formats
           </button>
           <button
             onClick={() => setActiveTab('security')}
-            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0 min-h-[32px] ${
               activeTab === 'security' ? 'bg-zinc-800 text-white font-medium' : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
@@ -70,7 +93,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('cli')}
-            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0 min-h-[32px] ${
               activeTab === 'cli' ? 'bg-zinc-800 text-white font-medium' : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
@@ -79,16 +102,16 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
         </div>
 
         {/* Scrollable Content Body */}
-        <div className="overflow-y-auto py-5 space-y-6 text-sm text-zinc-300 pr-2 leading-relaxed scrollbar-thin">
+        <div className="overflow-y-auto scroll-touch py-4 sm:py-5 space-y-5 sm:space-y-6 text-xs sm:text-sm text-zinc-300 pr-1 sm:pr-2 leading-relaxed">
           
           {activeTab === 'architecture' && (
-            <div className="space-y-4">
-              <h4 className="text-base font-semibold text-white">How ZeroEgress Eliminates Egress</h4>
+            <div className="space-y-3 sm:space-y-4">
+              <h4 className="text-sm sm:text-base font-semibold text-white">How ZeroEgress Eliminates Egress</h4>
               <p>
                 ZeroEgress is engineered around a simple thesis: <strong className="text-zinc-100">sensitive data should never touch a network interface</strong>. Traditional web-based converters upload your files to remote cloud buckets (AWS S3, GCP Cloud Storage) where your data is vulnerable to misconfigurations, retention policies, and unauthorized inspection.
               </p>
               
-              <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2 text-xs font-mono">
+              <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1.5 sm:space-y-2 text-xs font-mono overflow-x-auto scroll-touch">
                 <div className="text-emerald-400 font-semibold">// The ZeroEgress Execution Chain:</div>
                 <div>1. File opened via OS direct file descriptor (POSIX read / Win32 CreateFileW)</div>
                 <div>2. Streamed through local ring buffer (chunked 64MB streaming pipeline)</div>
@@ -104,8 +127,8 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
           )}
 
           {activeTab === 'formats' && (
-            <div className="space-y-4">
-              <h4 className="text-base font-semibold text-white">Supported Formats & Hardware Engines</h4>
+            <div className="space-y-3 sm:space-y-4">
+              <h4 className="text-sm sm:text-base font-semibold text-white">Supported Formats & Hardware Engines</h4>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1">
@@ -136,13 +159,13 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
           )}
 
           {activeTab === 'security' && (
-            <div className="space-y-4">
-              <h4 className="text-base font-semibold text-white">Security Model & Compliance Audit</h4>
+            <div className="space-y-3 sm:space-y-4">
+              <h4 className="text-sm sm:text-base font-semibold text-white">Security Model & Compliance Audit</h4>
               <p>
                 ZeroEgress is designed to meet strict regulatory isolation criteria including <strong className="text-zinc-100">HIPAA, GDPR, SOC 2 Type II, and ITAR air-gapped computing rules</strong>.
               </p>
 
-              <div className="space-y-2 text-xs">
+              <div className="space-y-2.5 text-xs">
                 <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex items-start gap-3">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
@@ -168,26 +191,26 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
           )}
 
           {activeTab === 'cli' && (
-            <div className="space-y-4">
-              <h4 className="text-base font-semibold text-white">CLI Command Reference</h4>
+            <div className="space-y-3 sm:space-y-4">
+              <h4 className="text-sm sm:text-base font-semibold text-white">CLI Command Reference</h4>
               
-              <div className="space-y-3 font-mono text-xs">
-                <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+              <div className="space-y-2.5 font-mono text-xs">
+                <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 overflow-x-auto scroll-touch">
                   <div className="text-emerald-400 font-bold mb-1">$ zeroegress convert [INPUT] --format [FORMAT]</div>
                   <div className="text-zinc-400">Options: --accel [nvenc|videotoolbox|cpu] --threads [N] --egress-check strict</div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+                <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 overflow-x-auto scroll-touch">
                   <div className="text-emerald-400 font-bold mb-1">$ zeroegress watch [INPUT_DIR] --destination [OUT_DIR]</div>
                   <div className="text-zinc-400">Options: --pipeline "exif-strip,pdf-flatten" --daemon</div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+                <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 overflow-x-auto scroll-touch">
                   <div className="text-emerald-400 font-bold mb-1">$ zeroegress activate --key [LICENSE_KEY]</div>
                   <div className="text-zinc-400">Validates key offline against embedded Ed25519 public certificate.</div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+                <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 overflow-x-auto scroll-touch">
                   <div className="text-emerald-400 font-bold mb-1">$ zeroegress doctor --network-audit</div>
                   <div className="text-zinc-400">Inspects all PID socket bindings and confirms complete isolation.</div>
                 </div>
@@ -198,11 +221,11 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="pt-4 border-t border-zinc-800 flex items-center justify-between text-xs font-mono text-zinc-500">
-          <span>ZeroEgress Engine Manual v2.0.0</span>
+        <div className="pt-3 sm:pt-4 border-t border-zinc-800 flex items-center justify-between text-xs font-mono text-zinc-500">
+          <span className="truncate">ZeroEgress Engine Manual v2.0.0</span>
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white transition-colors cursor-pointer min-h-[36px]"
           >
             Close
           </button>

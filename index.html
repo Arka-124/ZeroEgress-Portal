@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
     <title>ZeroEgress — Air-Gapped File Utilities. Running Locally on Your Machine.</title>
     <meta name="description" content="Convert, merge, sanitize, and process gigabyte files with zero server uploads and zero subscriptions. Verifiable air-gapped native binaries for Windows, macOS, Linux, and Android." />
     <meta name="theme-color" content="#09090b" />
@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Critical Preloader Styles (Zero layout shift, instant first paint) -->
+    <!-- Critical Preloader Styles (Zero layout shift, instant first paint, fully responsive) -->
     <style>
       #portal-preloader {
         position: fixed;
@@ -35,6 +35,7 @@
         transition: opacity 0.85s cubic-bezier(0.7, 0, 0.25, 1);
         overflow: hidden;
         user-select: none;
+        padding: 16px;
       }
 
       #portal-preloader.is-exiting {
@@ -50,6 +51,7 @@
         animation: preloaderPulse 2s ease-in-out infinite;
         transform-origin: center center;
         will-change: transform, opacity, filter;
+        max-width: 90vw;
       }
 
       #portal-preloader.is-exiting .preloader-content {
@@ -130,6 +132,50 @@
           transform: scale(14);
           opacity: 0;
           filter: blur(16px);
+        }
+      }
+
+      /* Responsive Display Scaling for Preloader */
+      @media (max-width: 640px) {
+        .preloader-squircle {
+          width: 96px;
+          height: 96px;
+          border-radius: 22px;
+          margin-bottom: 18px;
+        }
+        .preloader-icon {
+          width: 50px;
+          height: 50px;
+        }
+        .preloader-title {
+          font-size: 20px;
+          letter-spacing: 0.16em;
+          text-indent: 0.16em;
+        }
+        .preloader-subtitle {
+          font-size: 9px;
+          letter-spacing: 0.22em;
+          text-indent: 0.22em;
+        }
+      }
+
+      @media (max-height: 500px) and (orientation: landscape) {
+        .preloader-squircle {
+          width: 60px;
+          height: 60px;
+          border-radius: 14px;
+          margin-bottom: 8px;
+        }
+        .preloader-icon {
+          width: 32px;
+          height: 32px;
+        }
+        .preloader-title {
+          font-size: 15px;
+          margin-bottom: 3px;
+        }
+        .preloader-subtitle {
+          font-size: 8px;
         }
       }
 

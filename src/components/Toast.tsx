@@ -22,11 +22,11 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+      <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex flex-col gap-2 sm:max-w-sm w-auto pointer-events-none pb-[env(safe-area-inset-bottom,0px)]">
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-start gap-3 p-4 rounded-xl bg-zinc-900 border border-zinc-700/80 shadow-2xl shadow-black/80 backdrop-blur-md text-zinc-100 transition-all animate-in slide-in-from-bottom-2 fade-in"
+            className="pointer-events-auto flex items-start gap-3 p-3.5 sm:p-4 rounded-xl bg-zinc-900 border border-zinc-700/80 shadow-2xl shadow-black/90 backdrop-blur-md text-zinc-100 transition-all animate-in slide-in-from-bottom-2 fade-in min-w-0"
           >
             {toast.type === 'info' ? (
               <Info className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
@@ -34,15 +34,15 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
             )}
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-zinc-100">{toast.title}</p>
+              <p className="text-xs sm:text-sm font-semibold text-zinc-100 truncate">{toast.title}</p>
               {toast.message && (
-                <p className="text-xs text-zinc-400 mt-0.5 break-all font-mono">{toast.message}</p>
+                <p className="text-[11px] sm:text-xs text-zinc-400 mt-0.5 break-all font-mono line-clamp-2">{toast.message}</p>
               )}
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-zinc-500 hover:text-zinc-300 p-1 rounded-md transition-colors"
-              aria-label="Close"
+              className="text-zinc-500 hover:text-zinc-300 p-1 rounded-md transition-colors shrink-0 min-h-[28px] min-w-[28px] flex items-center justify-center cursor-pointer"
+              aria-label="Close notification"
             >
               <X className="w-4 h-4" />
             </button>
