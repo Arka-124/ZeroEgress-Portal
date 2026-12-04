@@ -131,9 +131,9 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
           </p>
 
           {/* Primary CTA & Dynamic OS Download Button */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-lg mx-auto w-full px-2">
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-3xl mx-auto w-full px-2">
             {/* Split Download Button with OS Auto-Detection & Dropdown */}
-            <div className="relative w-full sm:w-auto" ref={dropdownRef}>
+            <div className="relative w-full sm:w-auto shrink-0" ref={dropdownRef}>
               <div className="inline-flex w-full sm:w-auto rounded-xl shadow-xl shadow-emerald-950/20 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-medium transition-all group">
                 <button
                   type="button"
@@ -219,7 +219,7 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
               href={WEB_APP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-5 py-3 sm:py-3.5 rounded-xl border border-zinc-800 hover:border-zinc-700 bg-zinc-900/60 hover:bg-zinc-800/80 text-zinc-200 hover:text-white text-sm sm:text-base font-medium transition-all flex items-center justify-center gap-2 group cursor-pointer min-h-[46px]"
+              className="w-full sm:w-auto shrink-0 whitespace-nowrap px-5 py-3 sm:py-3.5 rounded-xl border border-zinc-800 hover:border-zinc-700 bg-zinc-900/60 hover:bg-zinc-800/80 text-zinc-200 hover:text-white text-sm sm:text-base font-medium transition-all flex items-center justify-center gap-2 group cursor-pointer min-h-[46px]"
             >
               <Sparkles className="w-4 h-4 text-zinc-400 group-hover:text-amber-400 transition-colors shrink-0" />
               <span>Use Free Web App Online</span>
