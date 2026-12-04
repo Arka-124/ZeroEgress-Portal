@@ -1,9 +1,10 @@
 import type { BinaryRelease, FeaturePillar, ComparisonItem, PricingPlan } from '../types'
 
-export const APP_VERSION = 'v3.2'
+export const APP_VERSION = 'v3.5'
 export const RELEASE_DATE = 'December 2026'
-export const WEB_APP_URL = 'https://zero-egress.vercel.app/'
+export const WEB_APP_URL = 'https://zeroegress.is-a.dev/'
 export const GITHUB_REPO_URL = 'https://github.com/Arka-124/ZeroEgress'
+export const GITHUB_RELEASES_URL = 'https://github.com/Arka-124/ZeroEgress/releases'
 export const PORTAL_REPO_URL = 'https://github.com/Arka-124/ZeroEgress-Portal'
 
 export const BINARY_RELEASES: BinaryRelease[] = [
@@ -12,12 +13,12 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'windows',
     platformName: 'Windows',
     arch: 'x86_64',
-    fileName: 'ZeroEgress-v3.2-windows-x64-setup.exe',
-    fileSize: '14.2 MB',
-    format: '.exe (Installer)',
-    sha256: '9f83a21b8c0e1457a4192d6e3f4a9b8c01d4e7f2a5b8c9d0e1f2a3b4c5d6e7f8',
-    sigAvailable: true,
-    downloadUrl: '#download-windows-exe',
+    fileName: 'ZeroEgress-v3.5-windows-x64-setup.exe',
+    fileSize: 'Source / CI',
+    format: '.exe (NSIS Installer)',
+    sha256: 'Published in GitHub Releases SHA256SUMS.txt',
+    sigAvailable: false,
+    downloadUrl: GITHUB_RELEASES_URL,
     recommendedFor: 'Windows 10 / 11 64-bit'
   },
   {
@@ -25,12 +26,12 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'windows',
     platformName: 'Windows',
     arch: 'x86_64',
-    fileName: 'ZeroEgress-v3.2-windows-x64.msi',
-    fileSize: '14.8 MB',
-    format: '.msi (Enterprise)',
-    sha256: '3e4f7a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f',
-    sigAvailable: true,
-    downloadUrl: '#download-windows-msi',
+    fileName: 'ZeroEgress-v3.5-windows-x64.msi',
+    fileSize: 'Source / CI',
+    format: '.msi (WiX Enterprise)',
+    sha256: 'Published in GitHub Releases SHA256SUMS.txt',
+    sigAvailable: false,
+    downloadUrl: GITHUB_RELEASES_URL,
     recommendedFor: 'Enterprise / Intune / GPO deploy'
   },
   {
@@ -38,12 +39,12 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'macos',
     platformName: 'macOS',
     arch: 'Apple Silicon (M1/M2/M3/M4)',
-    fileName: 'ZeroEgress-v3.2-macos-arm64.dmg',
-    fileSize: '13.6 MB',
+    fileName: 'ZeroEgress-v3.5-macos-arm64.dmg',
+    fileSize: 'Source / CI',
     format: '.dmg (Apple Silicon)',
-    sha256: 'a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0',
-    sigAvailable: true,
-    downloadUrl: '#download-mac-arm64',
+    sha256: 'Published in GitHub Releases SHA256SUMS.txt',
+    sigAvailable: false,
+    downloadUrl: GITHUB_RELEASES_URL,
     recommendedFor: 'macOS 12.0+ (Apple Silicon)'
   },
   {
@@ -51,12 +52,12 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'macos',
     platformName: 'macOS',
     arch: 'Intel x86_64',
-    fileName: 'ZeroEgress-v3.2-macos-x64.dmg',
-    fileSize: '15.1 MB',
+    fileName: 'ZeroEgress-v3.5-macos-x64.dmg',
+    fileSize: 'Source / CI',
     format: '.dmg (Intel)',
-    sha256: 'f1e2d3c4b5a69780123456789abcdef0123456789abcdef0123456789abcdef0',
-    sigAvailable: true,
-    downloadUrl: '#download-mac-intel',
+    sha256: 'Published in GitHub Releases SHA256SUMS.txt',
+    sigAvailable: false,
+    downloadUrl: GITHUB_RELEASES_URL,
     recommendedFor: 'macOS 11.0+ (Intel 64-bit)'
   },
   {
@@ -64,12 +65,12 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'linux',
     platformName: 'Linux',
     arch: 'x86_64',
-    fileName: 'ZeroEgress-v3.2-linux-x86_64.AppImage',
-    fileSize: '16.4 MB',
+    fileName: 'ZeroEgress-v3.5-linux-x86_64.AppImage',
+    fileSize: 'Source / CI',
     format: '.AppImage (Standalone)',
-    sha256: '7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d',
-    sigAvailable: true,
-    downloadUrl: '#download-linux-appimage',
+    sha256: 'Published in GitHub Releases SHA256SUMS.txt',
+    sigAvailable: false,
+    downloadUrl: GITHUB_RELEASES_URL,
     recommendedFor: 'All Linux distros (GLIBC 2.31+)'
   },
   {
@@ -77,26 +78,13 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'linux',
     platformName: 'Linux',
     arch: 'amd64',
-    fileName: 'ZeroEgress-v3.2-linux-amd64.deb',
-    fileSize: '12.9 MB',
+    fileName: 'ZeroEgress-v3.5-linux-amd64.deb',
+    fileSize: 'Source / CI',
     format: '.deb (Package)',
-    sha256: '2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b',
-    sigAvailable: true,
-    downloadUrl: '#download-linux-deb',
+    sha256: 'Published in GitHub Releases SHA256SUMS.txt',
+    sigAvailable: false,
+    downloadUrl: GITHUB_RELEASES_URL,
     recommendedFor: 'Ubuntu / Debian / Mint'
-  },
-  {
-    id: 'android-apk',
-    platform: 'android',
-    platformName: 'Android',
-    arch: 'ARM64 / x86_64',
-    fileName: 'ZeroEgress-v3.2-android-universal.apk',
-    fileSize: '11.8 MB',
-    format: '.apk (Direct install)',
-    sha256: '5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e',
-    sigAvailable: true,
-    downloadUrl: '#download-android-apk',
-    recommendedFor: 'Android 10.0+ Phones & Tablets'
   }
 ]
 

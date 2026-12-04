@@ -5,17 +5,17 @@
 
 Official marketing and fast binary download portal for **ZeroEgress** desktop and mobile native distributions.
 
-🌐 **Live Web App**: [https://zero-egress.vercel.app/](https://zero-egress.vercel.app/)
+🌐 **Live Web App**: [https://zeroegress.is-a.dev/](https://zeroegress.is-a.dev/)
 
 ---
 
 ## ⚡ Core Philosophy & Architecture
 
 - **Clean, Utilitarian Developer Design**: High-contrast dark mode (`#09090b`), zinc borders, and Geist typography inspired by Linear, Raycast, and Cursor.
-- **Dynamic OS Detection**: Automatically identifies user OS (Windows, macOS Apple Silicon / Intel, Linux, Android) and presents the optimal native distribution binary.
-- **Air-Gapped Telemetry Verification**: Zero sockets opened, zero analytics SDKs, zero cloud retention risk.
-- **Release & Checksums Matrix**: Tabbed, searchable distribution catalog with one-click SHA-256 hash copying and verification snippets for PowerShell, `shasum`, and GPG.
-- **Future License Store**: Integrated checkout hook and local Ed25519 asymmetric cryptographic license key verification.
+- **Dynamic OS Detection**: Automatically identifies user OS (Windows, macOS, Linux) and links to official GitHub Releases.
+- **Zero Outbound Telemetry**: Static portal with zero external version fetches, zero analytics SDKs, and zero cloud retention.
+- **Release & Checksums Matrix**: Searchable distribution catalog with PowerShell/`shasum`/`sha256sum` verification commands against release `SHA256SUMS.txt`.
+- **Offline Ed25519 License Validator**: Verifies `ZE-PRO.<payload>.<signature>` keys client-side using WebCrypto RFC 8032 Ed25519 against the ZeroEgress root public key (checkout tab is a UI preview only; no private signing key is shipped).
 
 ---
 

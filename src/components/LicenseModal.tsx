@@ -11,7 +11,7 @@ import {
 import { useToast } from '../context/ToastContext'
 import { copyTextToClipboard } from '../utils/clipboard'
 import { useAppVersion } from '../hooks/useAppVersion'
-import { SAMPLE_PRO_KEY, verifyPortalLicenseKey } from '../utils/licenseVerifier'
+import { verifyPortalLicenseKey } from '../utils/licenseVerifier'
 
 interface LicenseModalProps {
   isOpen: boolean
@@ -79,12 +79,11 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
 
     setTimeout(() => {
       setIsProcessing(false)
-      // Static portal demo issues the real Ed25519-signed evaluation Pro key
-      // (production per-seat keys are signed server-side by the Offline Root Authority).
-      setGeneratedKey(SAMPLE_PRO_KEY)
+      // Static portal cannot hold the Ed25519 private signing key; show an honest preview notice.
+      setGeneratedKey('')
       setPurchaseComplete(true)
-      showToast('Evaluation Key Issued', 'Pre-signed Ed25519 ZE-PRO key ready for activation', 'success')
-    }, 600)
+      showToast('Preview Mode', 'Static portal does not mint live Ed25519 keys without a signing backend', 'info')
+    }, 450)
   }
 
   const copyToClipboard = async (text: string, label: string) => {
@@ -188,7 +187,7 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                   <span>Demo Checkout (Pre-Signed Ed25519 Key)</span>
                 </div>
                 <p>
-                  This static portal preview issues a pre-signed <code className="text-zinc-300">ZE-PRO.&lt;payload&gt;.&lt;sig&gt;</code> evaluation key accepted directly by the ZeroEgress app. Production per-seat keys are signed offline by the Root Authority.
+                  This static portal does not include a payment backend or the Ed25519 root private key. Checkout is a UI preview only.
                 </p>
               </div>
 
@@ -221,31 +220,32 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             </div>
 
             <div>
-              <h3 className="text-lg sm:text-xl font-bold text-white">License Key Issued!</h3>
+              <h3 className="text-lg sm:text-xl font-bold text-white">Checkout Preview Complete</h3>
               <p className="text-xs text-zinc-400 mt-1">
-                Thank you for supporting air-gapped open software. Your perpetual license key is ready:
+                No payment was processed and no live license key was minted. To keep the Ed25519 root private key secure, production keys are only signed by the offline Root Authority.
               </p>
             </div>
 
-            {/* License Box */}
-            <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-emerald-500/40 space-y-2 text-left">
-              <div className="text-[10px] font-mono uppercase text-emerald-400 flex justify-between">
-                <span>ZeroEgress Pro License Key</span>
-                <span>v{majorVersion}.x Lifetime</span>
+            {generatedKey && (
+              <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-emerald-500/40 space-y-2 text-left">
+                <div className="text-[10px] font-mono uppercase text-emerald-400 flex justify-between">
+                  <span>ZeroEgress Pro License Key</span>
+                  <span>v{majorVersion}.x Lifetime</span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <code className="text-xs sm:text-sm font-mono font-bold text-white tracking-wider break-all">
+                    {generatedKey}
+                  </code>
+                  <button
+                    onClick={() => copyToClipboard(generatedKey, 'License Key')}
+                    className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0 min-h-[32px] min-w-[32px] flex items-center justify-center"
+                    title="Copy Key"
+                  >
+                    <Copy className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
-              <div className="flex items-center justify-between gap-2">
-                <code className="text-xs sm:text-sm font-mono font-bold text-white tracking-wider break-all">
-                  {generatedKey}
-                </code>
-                <button
-                  onClick={() => copyToClipboard(generatedKey, 'License Key')}
-                  className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0 min-h-[32px] min-w-[32px] flex items-center justify-center"
-                  title="Copy Key"
-                >
-                  <Copy className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+            )}
 
             <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-400 text-left">
               <span className="text-zinc-300 block mb-1">Activate via CLI:</span>
@@ -310,13 +310,6 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             <div className="pt-2 border-t border-zinc-800 space-y-3">
               <div className="text-xs font-mono text-zinc-400 flex items-center justify-between">
                 <span>Test Offline Ed25519 Key Validator</span>
-                <button
-                  type="button"
-                  onClick={() => setInputKey(SAMPLE_PRO_KEY)}
-                  className="text-[11px] text-emerald-400 hover:underline cursor-pointer"
-                >
-                  Fill sample key
-                </button>
               </div>
 
               <form onSubmit={handleTestKeyValidation} className="flex flex-col sm:flex-row gap-2">

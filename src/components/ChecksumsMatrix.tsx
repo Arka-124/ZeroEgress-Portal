@@ -282,10 +282,8 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
           <div className="rounded-xl bg-zinc-950 border border-zinc-800/80 p-3 sm:p-4 font-mono text-xs text-zinc-300 overflow-x-auto scroll-touch">
             {activeVerifyTab === 'windows' && (
               <pre className="text-zinc-300 leading-relaxed">
-                <span className="text-zinc-500"># Verify SHA-256 hash in Windows PowerShell:</span>{'\n'}
-                <span className="text-emerald-400">Get-FileHash</span> .\ZeroEgress-{version}-windows-x64-setup.exe -Algorithm SHA256{'\n\n'}
-                <span className="text-zinc-500"># Expected output algorithm: SHA256</span>{'\n'}
-                <span className="text-zinc-400">9F83A21B8C0E1457A4192D6E3F4A9B8C01D4E7F2A5B8C9D0E1F2A3B4C5D6E7F8</span>
+                <span className="text-zinc-500"># Verify SHA-256 hash in Windows PowerShell against SHA256SUMS.txt:</span>{'\n'}
+                <span className="text-emerald-400">Get-FileHash</span> .\ZeroEgress-{version}-windows-x64-setup.exe -Algorithm SHA256
               </pre>
             )}
 
@@ -300,9 +298,8 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
 
             {activeVerifyTab === 'gpg' && (
               <pre className="text-zinc-300 leading-relaxed">
-                <span className="text-zinc-500"># Verify offline release PGP signature:</span>{'\n'}
-                <span className="text-emerald-400">gpg</span> --keyserver keys.openpgp.org --recv-keys 4A8B9C0D1E2F3A4B{'\n'}
-                <span className="text-emerald-400">gpg</span> --verify ZeroEgress-{version}-*.sig ZeroEgress-{version}-*
+                <span className="text-zinc-500"># Verify release checksums manifest from GitHub Releases:</span>{'\n'}
+                <span className="text-emerald-400">sha256sum</span> -c SHA256SUMS.txt --ignore-missing
               </pre>
             )}
           </div>

@@ -4,14 +4,7 @@
  */
 
 export const ROOT_PUBLIC_KEY_HEX =
-  '077aa4b7fc3a0e4eee848f5a74f885545ab50b96fe8c97bf8f92a90edcdac624';
-
-/**
- * Pre-signed valid Pro Developer perpetual license key (signed by ZeroEgress Root Authority).
- * Accepted by both this portal validator and the ZeroEgress app.
- */
-export const SAMPLE_PRO_KEY =
-  'ZE-PRO.eyJpZCI6ImxpY196ZXJvZWdyZXNzX3Byb19kZXZlbG9wZXIiLCJsaWNlbnNlZSI6IlNlY3VyaXR5IFJlc2VhcmNoIFRlYW0iLCJvcmdhbml6YXRpb24iOiJaZXJvRWdyZXNzIFJlc2VhcmNoIiwidGllciI6InBybyIsImlzc3VlZEF0IjoiMjAyNi0xMC0xMFQwMDowMDowMFoiLCJleHBpcmVzQXQiOm51bGwsImVudGl0bGVtZW50cyI6WyJ2ZWN0b3JfcGRmX3JlZGFjdGlvbiIsIm9uX2RldmljZV9vY3IiLCJhdXRvbWF0ZWRfd2F0Y2hfZm9sZGVycyJdLCJhaXJHYXBwZWRWZXJpZmllZCI6dHJ1ZX0.ehHj7Qt-jXhciiSCCL1viE__qKEf8fbrR7hdt0JHt-4cdhJsX7wN3NOvZaTiRrSmKaxvx7l7cje4CTBFKM07Cg';
+  '4016985eab5648a63f8a0be2de00010e4d82e53f40e25b3a7a69502efe99e7c2';
 
 export interface PortalLicensePayload {
   id: string;

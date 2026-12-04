@@ -12,8 +12,7 @@ import { Footer } from './components/Footer'
 import { LicenseModal } from './components/LicenseModal'
 import { DocumentationModal } from './components/DocumentationModal'
 import { LegalModal } from './components/LegalModal'
-import { WEB_APP_URL } from './data/releases'
-import { useAppVersion } from './hooks/useAppVersion'
+import { GITHUB_RELEASES_URL } from './data/releases'
 import type { BinaryRelease } from './types'
 
 function PortalContent() {
@@ -24,30 +23,13 @@ function PortalContent() {
   const [isLegalModalOpen, setIsLegalModalOpen] = useState(false)
   const [legalModalTab, setLegalModalTab] = useState<'privacy' | 'terms'>('privacy')
 
-  const { version } = useAppVersion()
-
   const handleDownloadRelease = (release: BinaryRelease) => {
     showToast(
-      `Downloading ${release.fileName}`,
-      `Size: ${release.fileSize} • Deterministic build verified`,
+      `Opening GitHub Releases for ${release.fileName}`,
+      'Official Tauri builds & SHA256SUMS are published on GitHub Releases (or build locally via npm run tauri build).',
       'info'
     )
-
-    try {
-      const blob = new Blob([
-        `ZeroEgress Local Binary Archive\nRelease: ${version}\nPlatform: ${release.platformName} (${release.arch})\nSHA256: ${release.sha256}\n\nThis is the standalone distribution binary placeholder for ZeroEgress.\nVisit ${WEB_APP_URL} to launch the Web App immediately.`
-      ], { type: 'text/plain' })
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = release.fileName
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-      URL.revokeObjectURL(url)
-    } catch {
-      // In case environment restricts blob download
-    }
+    window.open(GITHUB_RELEASES_URL, '_blank', 'noopener,noreferrer')
   }
 
   const handleOpenCheckout = () => {
