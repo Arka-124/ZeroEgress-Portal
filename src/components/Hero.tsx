@@ -324,7 +324,7 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
                     {selectedPreset === 'archive' && 'database_dump_2026.sql'}
                   </div>
                   <div className="text-xs text-zinc-500 font-mono truncate">
-                    {selectedPreset === 'video' && 'Size: 4.21 GB • NVMe Direct'}
+                    {selectedPreset === 'video' && 'Size: 4.21 GB • Read from disk'}
                     {selectedPreset === 'pdf' && 'Size: 849.2 MB • Scanned 300DPI'}
                     {selectedPreset === 'archive' && 'Size: 12.40 GB • Raw SQL Dump'}
                   </div>

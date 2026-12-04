@@ -12,6 +12,9 @@ import {
   APP_VERSION,
   BINARY_RELEASES,
   BUNDLE_VERSION,
+  COMPARISON_DATA,
+  PRICING_PLANS,
+  VALUE_PILLARS,
   WEB_APP_URL,
   getBinaryReleases,
 } from '../src/data/releases.ts';
@@ -88,5 +91,14 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     const licenseModalSrc = await fs.readFile(path.join(__dirname, '../src/components/LicenseModal.tsx'), 'utf8');
     assert.equal(licenseModalSrc.includes('zeroegress activate'), false);
     assert.equal(releasesSrc.includes('₹99'), false);
+  });
+
+  await t.test('describes shipped features only, without unmeasured benchmarks', () => {
+    assert.ok(VALUE_PILLARS.some((p) => p.id === 'watch-folders'));
+    const copy = JSON.stringify({ VALUE_PILLARS, COMPARISON_DATA, PRICING_PLANS });
+    for (const claim of ['18x', '10,000 files', 'Unlimited', 'AVX-512', 'Instant Convert']) {
+      assert.equal(copy.includes(claim), false, `unverified claim: ${claim}`);
+    }
+    assert.ok(copy.includes('Content-Security-Policy'));
   });
 });

@@ -1,6 +1,6 @@
 import type { BinaryRelease, FeaturePillar, ComparisonItem, PricingPlan } from '../types'
 
-export const APP_VERSION = 'v3.6'
+export const APP_VERSION = 'v3.7'
 
 /**
  * Tauri bundles use the three-part version from tauri.conf.json (3.6 -> 3.6.0),
@@ -130,13 +130,13 @@ export const VALUE_PILLARS: FeaturePillar[] = [
     badge: 'Verifiable Privacy',
     title: 'Zero-Byte Egress',
     tagline: 'No telemetry. No cloud logging. True air-gapped security.',
-    description: 'ZeroEgress operates fully local with zero telemetry. Run Wireshark or network monitors: not a single network packet ever leaves your machine while converting sensitive NDAs, medical records, or proprietary media datasets.',
+    description: 'ZeroEgress operates fully local with zero telemetry. The web app and the desktop app both ship a Content-Security-Policy of default-src \'self\', so the browser itself refuses any request to another origin. Run Wireshark or the built-in network auditor to check it yourself while converting NDAs, medical records, or proprietary media.',
     stats: [
       { label: 'Outbound Packets', value: '0 bytes' },
       { label: 'Cloud Uploads', value: '0' },
       { label: 'Air-Gap State', value: 'Verified' }
     ],
-    codeSnippet: '// networkAuditor.getReport() in src/utils/networkAuditor.ts\n{ isAirGapped: true, externalEgressCount: 0, externalBytesSent: 0 }',
+    codeSnippet: '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; ...">\n// networkAuditor.getReport() in src/utils/networkAuditor.ts\n{ isAirGapped: true, externalEgressCount: 0, externalBytesSent: 0 }',
     icon: 'ShieldCheck'
   },
   {
@@ -154,31 +154,31 @@ export const VALUE_PILLARS: FeaturePillar[] = [
     icon: 'Cpu'
   },
   {
-    id: 'shell-integration',
+    id: 'watch-folders',
     badge: 'Native Workflow',
-    title: 'OS Shell Integration',
-    tagline: 'Right-click any file in Explorer or Finder to convert instantly.',
-    description: 'No browser tabs to open, no dragging files into web dropzones. Deep operating system context menu hooks let you highlight 50 documents or videos, right-click, select "ZeroEgress > Convert to PDF / AVIF / ProRes", and watch them finish in seconds.',
+    title: 'Watch Folders',
+    tagline: 'Drop files into a folder and find them converted in another.',
+    description: 'Point the desktop app at an input and an output folder and pick a rule. Each file is converted as soon as it finishes copying in: images to lossless WebP, images with their EXIF/XMP/ICC metadata stripped, or video and audio to MP3 through your system FFmpeg. A live log shows every file, and nothing leaves the machine.',
     stats: [
-      { label: 'Clicks to Convert', value: '1 Click' },
-      { label: 'Windows Explorer', value: 'Native Win11' },
-      { label: 'macOS Finder', value: 'Quick Action' }
+      { label: 'Rules', value: 'WebP / Strip / MP3' },
+      { label: 'Trigger', value: 'File finished copying' },
+      { label: 'Network', value: 'Not used' }
     ],
-    codeSnippet: 'Windows Explorer: Right Click -> "ZeroEgress Instant Convert"\nmacOS Finder: Services -> "ZeroEgress Air-Gapped Sanitize"\nLinux: Nautilus / Dolphin context scripts bundled',
+    codeSnippet: 'invoke("start_watch_folder_native", { inputDir, outputDir, targetFormat: "webp" })\n[processed] scan.png -> scan_converted.webp (184,220 -> 61,934 bytes)\n[skipped]   notes.txt: not a PNG, JPEG or WebP image',
     icon: 'Layers'
   },
   {
     id: 'hardware-acceleration',
     badge: 'Native Silicon Speed',
     title: 'Hardware Acceleration',
-    tagline: 'Direct access to NVENC, Apple VideoToolbox, and SIMD threads.',
-    description: 'Unlike sandboxed web workers that throttle on CPU software rasterizers, ZeroEgress native taps directly into bare metal hardware: NVIDIA NVENC/NVDEC, Apple Silicon Media Engines, Intel QuickSync, and AVX-512 vector extensions for up to 18x faster throughput.',
+    tagline: 'Uses the GPU video encoders your system FFmpeg reports.',
+    description: 'In the browser, video runs in a single WebAssembly worker. The desktop app hands media to your installed FFmpeg instead, using every CPU core and the hardware encoder it finds: NVIDIA NVENC, Apple VideoToolbox, or Intel QuickSync, with multi-threaded libx264 as the fallback. If FFmpeg is missing, the app says so and how to install it.',
     stats: [
-      { label: 'Speed Multiplier', value: '18x faster' },
-      { label: 'GPU Acceleration', value: 'Metal / CUDA / Vulkan' },
-      { label: 'AVX-512 / NEON', value: 'Auto-detected' }
+      { label: 'GPU Encoders', value: 'NVENC / VideoToolbox / QSV' },
+      { label: 'Detection', value: 'Automatic' },
+      { label: 'Fallback', value: 'libx264 (CPU)' }
     ],
-    codeSnippet: '[HW_ACCEL] Pro GPU detected: Apple M4 Pro Media Engine\n[HW_ACCEL] Hardware encoder: VideoToolbox ProRes HW\n[BENCHMARK] 10,000 files processed in 4.8 seconds',
+    codeSnippet: 'invoke("get_system_capabilities")\n{ ffmpeg_cli_available: true, headless_browser_available: true,\n  hardware_acceleration: { nvenc: true, best_encoder: "h264_nvenc (NVIDIA NVENC GPU)" } }',
     icon: 'Zap'
   }
 ]
@@ -194,7 +194,7 @@ export const COMPARISON_DATA: ComparisonItem[] = [
   {
     category: 'Privacy & Security',
     feature: 'Zero Outbound Telemetry or Cloud Logging',
-    webPwa: 'Zero telemetry (verified client-side)',
+    webPwa: 'Zero telemetry (enforced by Content-Security-Policy)',
     nativePro: 'Strict zero byte egress (auditable with Wireshark)',
   },
   {
@@ -208,8 +208,8 @@ export const COMPARISON_DATA: ComparisonItem[] = [
     category: 'Performance & Scale',
     feature: 'Maximum Single File Size',
     webPwa: '~2 GB (Browser WebAssembly memory ceiling)',
-    nativePro: 'Unlimited (Multi-terabyte NVMe streaming chunks)',
-    tooltip: 'Web browsers enforce 2GB WebAssembly memory buffer limits.'
+    nativePro: 'No browser memory cap (FFmpeg reads files from disk)',
+    tooltip: 'Web browsers enforce 2GB WebAssembly memory buffer limits. Native FFmpeg jobs read and write files by path.'
   },
   {
     category: 'Performance & Scale',
@@ -221,21 +221,21 @@ export const COMPARISON_DATA: ComparisonItem[] = [
     category: 'Performance & Scale',
     feature: 'Multi-threaded SIMD Vector Parallelism',
     webPwa: 'Browser Web Workers',
-    nativePro: 'All CPU Cores + AVX-512 / ARM NEON native instructions',
+    nativePro: 'All CPU cores through native FFmpeg and Rust',
   },
   {
     category: 'OS Integration',
-    feature: 'OS Context Menu (Right-Click Conversion)',
+    feature: 'OS Context Menu ("Open in ZeroEgress")',
     webPwa: false,
-    nativePro: 'Native Windows 11 Shell, macOS Finder, Linux Nautilus',
-    tooltip: 'Right click any file in Explorer or Finder to convert without opening a browser.'
+    nativePro: 'Optional scripts for Windows Explorer, macOS Finder, and Linux',
+    tooltip: 'Registration scripts live in src-tauri/scripts/ and launch the desktop app from the right-click menu.'
   },
   {
     category: 'OS Integration',
     feature: 'Autonomous Watch Folder Automation',
     webPwa: false,
-    nativePro: 'Background daemon watches folders & auto-processes',
-    tooltip: 'Drop files into a folder and they are automatically sanitized and converted.'
+    nativePro: 'Images to WebP, metadata strip, media to MP3 while the app runs',
+    tooltip: 'Drop files into a folder and they are converted as soon as they finish copying.'
   },
   {
     category: 'OS Integration',
@@ -262,6 +262,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       '100% Free forever with ZERO paywalls',
       'Zero accounts, logins, or tracking required',
       'Bundled local pdf.js, FFmpeg WASM, and Tesseract OCR data',
+      'Content-Security-Policy blocks every request to another origin',
       'Real-time networkAuditor verifying zero outbound traffic',
       'Instant drag-and-drop in any modern browser',
       'Offline PWA Service Worker support after first visit'
@@ -278,10 +279,11 @@ export const PRICING_PLANS: PricingPlan[] = [
     description: 'Standalone Tauri v2 + Rust desktop suite with direct disk-path processing, native FFmpeg hardware encoding, watch folders, and offline Ed25519 compliance certificates.',
     features: [
       'Windows (.exe/.msi), macOS (.dmg), and Linux (.AppImage/.deb) CI builds',
-      'OS context-menu integration scripts in src-tauri/scripts/',
+      '"Open in ZeroEgress" context-menu scripts in src-tauri/scripts/',
       'Direct local disk processing without browser WASM heap caps',
       'Native FFmpeg hardware acceleration detection (NVENC / VideoToolbox / QSV)',
-      'Local Watch Folder background automation',
+      'Watch Folders: images to WebP, metadata strip, media to MP3',
+      'Explains how to install FFmpeg or a headless browser when one is missing',
       'Strict Tauri CSP blocking inline scripts and external origins',
       'Offline Ed25519 compliance attestation & JSON/HTML audit export',
       '100% Free & Open Source — build from source or download from GitHub Releases'

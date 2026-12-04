@@ -115,15 +115,15 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
               
               <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1.5 sm:space-y-2 text-xs font-mono overflow-x-auto scroll-touch">
                 <div className="text-emerald-400 font-semibold">// The ZeroEgress Execution Chain:</div>
-                <div>1. File opened via OS direct file descriptor (POSIX read / Win32 CreateFileW)</div>
-                <div>2. Streamed through local ring buffer (chunked 64MB streaming pipeline)</div>
-                <div>3. Processed by local native SIMD / GPU hardware kernels (NVENC, VideoToolbox, AVX-512)</div>
-                <div>4. Written directly to target disk path without intermediate cloud staging</div>
-                <div>5. Memory pages wiped and unmapped upon job completion</div>
+                <div>1. File read from the browser file picker or the local disk; nothing is uploaded</div>
+                <div>2. Processed by WebAssembly (browser) or Rust and system FFmpeg (desktop)</div>
+                <div>3. GPU encoders (NVENC, VideoToolbox, QuickSync) used when FFmpeg reports them</div>
+                <div>4. Result saved to a local path or downloaded from an in-memory blob URL</div>
+                <div>5. Content-Security-Policy (default-src 'self') blocks requests to any other origin</div>
               </div>
 
               <p>
-                In the Web PWA version, execution runs inside browser sandboxed WebAssembly threads using the HTML5 File System Access API. In the Native version, binaries bind zero network sockets, eliminating attack surfaces entirely.
+                In the Web PWA version, execution runs inside browser sandboxed WebAssembly threads using the HTML5 File System Access API. In the Native version, the webview runs under the same policy and the Rust backend includes no HTTP client at all.
               </p>
             </div>
           )}
