@@ -4,6 +4,7 @@ import {
   ShieldCheck 
 } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
+import { useAppVersion } from '../hooks/useAppVersion'
 
 interface DocumentationModalProps {
   isOpen: boolean
@@ -15,6 +16,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
   onClose
 }) => {
   const [activeTab, setActiveTab] = useState<'architecture' | 'formats' | 'security' | 'cli'>('architecture')
+  const { version } = useAppVersion('2.0.0')
 
   // Keyboard accessibility: Escape to close
   useEffect(() => {
@@ -222,7 +224,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
 
         {/* Modal Footer */}
         <div className="pt-3 sm:pt-4 border-t border-zinc-800 flex items-center justify-between text-xs font-mono text-zinc-500">
-          <span className="truncate">ZeroEgress Engine Manual v2.0.0</span>
+          <span className="truncate">ZeroEgress Engine Manual {version}</span>
           <button
             onClick={onClose}
             className="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white transition-colors cursor-pointer min-h-[36px]"

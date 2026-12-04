@@ -8,6 +8,7 @@ import {
   HardDrive 
 } from 'lucide-react'
 import { useToast } from '../context/ToastContext'
+import { copyTextToClipboard } from '../utils/clipboard'
 
 export const CliQuickstart: React.FC = () => {
   const { showToast } = useToast()
@@ -35,8 +36,9 @@ zeroegress doctor --network-audit --inspect-pid $(pgrep zeroegress)
 # [PASS] Air-gap Status: STRICT ISOLATION VERIFIED`
   }
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(snippets[activeTab])
+  const handleCopy = async () => {
+    const ok = await copyTextToClipboard(snippets[activeTab])
+    if (!ok) return
     setCopied(true)
     showToast('Copied CLI Command', 'Ready to paste in your terminal', 'success')
     setTimeout(() => setCopied(false), 2000)

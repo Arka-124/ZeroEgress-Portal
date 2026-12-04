@@ -11,13 +11,15 @@ import {
 } from 'lucide-react'
 import { VALUE_PILLARS } from '../data/releases'
 import { useToast } from '../context/ToastContext'
+import { copyTextToClipboard } from '../utils/clipboard'
 
 export const ValuePillars: React.FC = () => {
   const { showToast } = useToast()
   const [copiedSnippetId, setCopiedSnippetId] = useState<string | null>(null)
 
-  const handleCopySnippet = (id: string, snippet: string) => {
-    navigator.clipboard.writeText(snippet)
+  const handleCopySnippet = async (id: string, snippet: string) => {
+    const ok = await copyTextToClipboard(snippet)
+    if (!ok) return
     setCopiedSnippetId(id)
     showToast('Copied to clipboard', 'Terminal spec copied to clipboard', 'success')
     setTimeout(() => {

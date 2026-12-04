@@ -9,6 +9,7 @@ import {
   Lock 
 } from 'lucide-react'
 import { useToast } from '../context/ToastContext'
+import { copyTextToClipboard } from '../utils/clipboard'
 
 interface LicenseModalProps {
   isOpen: boolean
@@ -86,9 +87,11 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
     }, 900)
   }
 
-  const copyToClipboard = (text: string, label: string) => {
-    navigator.clipboard.writeText(text)
-    showToast('Copied to clipboard', label, 'success')
+  const copyToClipboard = async (text: string, label: string) => {
+    const ok = await copyTextToClipboard(text)
+    if (ok) {
+      showToast('Copied to clipboard', label, 'success')
+    }
   }
 
   return (

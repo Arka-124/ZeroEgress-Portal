@@ -9,6 +9,7 @@ import { WEB_APP_URL, GITHUB_REPO_URL, PORTAL_REPO_URL } from '../data/releases'
 interface FooterProps {
   onOpenDocs: () => void
   onOpenLicenseModal: () => void
+  onOpenLegalModal: (tab: 'privacy' | 'terms') => void
 }
 
 const CURRENT_YEAR = 2026
@@ -19,7 +20,7 @@ const GitHubIcon = () => (
   </svg>
 )
 
-export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, onOpenLegalModal }) => {
   const { version } = useAppVersion('2.0.0')
 
   return (
@@ -165,9 +166,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal }
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-1">
-            <a href="#" className="hover:text-zinc-300 transition-colors">Privacy Policy</a>
+            <button onClick={() => onOpenLegalModal('privacy')} className="hover:text-zinc-300 transition-colors cursor-pointer">Privacy Policy</button>
             <span>•</span>
-            <a href="#" className="hover:text-zinc-300 transition-colors">Terms of License</a>
+            <button onClick={() => onOpenLegalModal('terms')} className="hover:text-zinc-300 transition-colors cursor-pointer">Terms of License</button>
             <span>•</span>
             <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer" className="hover:text-zinc-300 transition-colors inline-flex items-center gap-1">
               <GitHubIcon />

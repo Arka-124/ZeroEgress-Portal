@@ -11,6 +11,7 @@ import { CliQuickstart } from './components/CliQuickstart'
 import { Footer } from './components/Footer'
 import { LicenseModal } from './components/LicenseModal'
 import { DocumentationModal } from './components/DocumentationModal'
+import { LegalModal } from './components/LegalModal'
 import { WEB_APP_URL } from './data/releases'
 import { useAppVersion } from './hooks/useAppVersion'
 import type { BinaryRelease } from './types'
@@ -20,6 +21,8 @@ function PortalContent() {
   const [isLicenseModalOpen, setIsLicenseModalOpen] = useState(false)
   const [licenseModalMode, setLicenseModalMode] = useState<'checkout' | 'activation'>('checkout')
   const [isDocsModalOpen, setIsDocsModalOpen] = useState(false)
+  const [isLegalModalOpen, setIsLegalModalOpen] = useState(false)
+  const [legalModalTab, setLegalModalTab] = useState<'privacy' | 'terms'>('privacy')
 
   const { version } = useAppVersion('2.0.0')
 
@@ -61,6 +64,11 @@ function PortalContent() {
     setIsDocsModalOpen(true)
   }
 
+  const handleOpenLegalModal = (tab: 'privacy' | 'terms') => {
+    setLegalModalTab(tab)
+    setIsLegalModalOpen(true)
+  }
+
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-emerald-500/30 selection:text-emerald-200">
       {/* Top Fixed Header */}
@@ -97,6 +105,7 @@ function PortalContent() {
       <Footer
         onOpenDocs={handleOpenDocs}
         onOpenLicenseModal={handleOpenActivationGuide}
+        onOpenLegalModal={handleOpenLegalModal}
       />
 
       {/* Modals */}
@@ -110,6 +119,13 @@ function PortalContent() {
       <DocumentationModal
         isOpen={isDocsModalOpen}
         onClose={() => setIsDocsModalOpen(false)}
+      />
+
+      <LegalModal
+        key={`${legalModalTab}-${isLegalModalOpen ? 'open' : 'closed'}`}
+        isOpen={isLegalModalOpen}
+        initialTab={legalModalTab}
+        onClose={() => setIsLegalModalOpen(false)}
       />
     </div>
   )

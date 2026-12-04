@@ -205,7 +205,7 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
                     })}
                   </div>
                   <div className="pt-2 px-2 border-t border-zinc-800 text-[11px] text-zinc-500 flex justify-between items-center">
-                    <a href="#checksums" onClick={() => setIsDropdownOpen(false)} className="hover:text-zinc-300 underline underline-offset-2">
+                    <a href="#downloads" onClick={() => setIsDropdownOpen(false)} className="hover:text-zinc-300 underline underline-offset-2">
                       View SHA-256 Checksums
                     </a>
                     <span>Offline PGP Signed</span>

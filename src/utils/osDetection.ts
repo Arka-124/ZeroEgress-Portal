@@ -9,8 +9,8 @@ export interface DetectedOS {
   arch: string
 }
 
-export function detectUserOS(): DetectedOS {
-  const ver = APP_VERSION
+export function detectUserOS(appVersion: string = APP_VERSION): DetectedOS {
+  const ver = appVersion
 
   if (typeof window === 'undefined') {
     return {

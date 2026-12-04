@@ -11,6 +11,7 @@ import { BINARY_RELEASES } from '../data/releases'
 import type { BinaryRelease, PlatformKey } from '../types'
 import { useToast } from '../context/ToastContext'
 import { useAppVersion } from '../hooks/useAppVersion'
+import { copyTextToClipboard } from '../utils/clipboard'
 
 interface ChecksumsMatrixProps {
   onDownload: (release: BinaryRelease) => void
@@ -24,8 +25,9 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
   const [copiedHashId, setCopiedHashId] = useState<string | null>(null)
   const [activeVerifyTab, setActiveVerifyTab] = useState<'windows' | 'unix' | 'gpg'>('windows')
 
-  const handleCopyHash = (id: string, hash: string) => {
-    navigator.clipboard.writeText(hash)
+  const handleCopyHash = async (id: string, hash: string) => {
+    const ok = await copyTextToClipboard(hash)
+    if (!ok) return
     setCopiedHashId(id)
     showToast('SHA-256 Hash Copied', hash, 'success')
     setTimeout(() => {
