@@ -88,12 +88,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             <div className="space-y-3">
               <h4 className="text-sm sm:text-base font-semibold text-white">Zero-Byte Egress Privacy Policy</h4>
               <p>
-                ZeroEgress is built on strict local-first execution. Neither the Web App nor the Native Desktop/Android binaries upload, log, or inspect user files on any remote server.
+                ZeroEgress is built on strict local-first execution. Neither the Web App nor the Tauri Native Desktop builds upload, log, or inspect user files on any remote server.
               </p>
               <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2 text-xs">
-                <div><strong className="text-zinc-100">Zero Analytics &amp; Cookies:</strong> This portal uses no tracking cookies, ad pixels, or third-party analytics SDKs.</div>
-                <div><strong className="text-zinc-100">Session Cache Only:</strong> The portal stores only the latest public release version tag in browser <code className="text-emerald-400 font-mono">sessionStorage</code> for 10 minutes to avoid redundant GitHub raw fetches.</div>
-                <div><strong className="text-zinc-100">Offline Validation:</strong> Native Pro license keys are verified locally via embedded Ed25519 public-key cryptography without network requests.</div>
+                <div><strong className="text-zinc-100">Zero Analytics &amp; Cookies:</strong> This portal uses no tracking cookies, ad pixels, external font CDNs, or third-party analytics SDKs.</div>
+                <div><strong className="text-zinc-100">Zero Outbound Requests:</strong> The portal bundles its fonts and release metadata locally and performs zero background network requests.</div>
+                <div><strong className="text-zinc-100">Offline Validation:</strong> Ed25519 compliance attestation keys are verified locally against the shared root public key without network requests.</div>
               </div>
             </div>
           )}
@@ -102,9 +102,9 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             <div className="space-y-3">
               <h4 className="text-sm sm:text-base font-semibold text-white">ZeroEgress Software License Terms</h4>
               <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2 text-xs">
-                <div><strong className="text-zinc-100">Web App (Free Forever):</strong> All browser utilities on <code className="text-emerald-400 font-mono">zero-egress.vercel.app</code> are 100% free for personal and commercial use with zero paywalls or account requirements.</div>
-                <div><strong className="text-zinc-100">Native Pro License (₹99 INR One-Time):</strong> Grants a perpetual, offline lifetime license for the ZeroEgress Native Desktop (Windows, macOS, Linux) and Android binaries, including up to 3 personal workstations per key.</div>
-                <div><strong className="text-zinc-100">No Subscriptions:</strong> One-time payment covers all v{majorVersion}.x releases and offline CLI/daemon usage indefinitely.</div>
+                <div><strong className="text-zinc-100">Web App (Free &amp; Open Source):</strong> All browser utilities on <code className="text-emerald-400 font-mono">zeroegress.is-a.dev</code> are 100% free for personal and commercial use with zero paywalls or account requirements.</div>
+                <div><strong className="text-zinc-100">Native Desktop Suite (Free &amp; Open Source):</strong> Standalone Tauri v2 desktop builds for Windows, macOS, and Linux are free to build from source or download from GitHub Releases.</div>
+                <div><strong className="text-zinc-100">Ed25519 Compliance Attestation:</strong> Organizations using v{majorVersion}.x can verify offline Ed25519 compliance certificates locally in the Compliance &amp; Audit modal.</div>
               </div>
             </div>
           )}

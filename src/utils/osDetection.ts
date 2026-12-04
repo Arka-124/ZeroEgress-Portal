@@ -1,5 +1,5 @@
 import type { PlatformKey } from '../types'
-import { APP_VERSION } from '../data/releases'
+import { APP_VERSION } from '../data/releases.ts'
 
 export interface DetectedOS {
   platform: PlatformKey
@@ -25,17 +25,6 @@ export function detectUserOS(appVersion: string = APP_VERSION): DetectedOS {
   const ua = window.navigator.userAgent.toLowerCase()
   const platform = (window.navigator as unknown as { userAgentData?: { platform?: string } }).userAgentData?.platform?.toLowerCase() ||
                    window.navigator.platform?.toLowerCase() || ''
-
-  // Android detection
-  if (ua.includes('android')) {
-    return {
-      platform: 'android',
-      label: 'Android',
-      sublabel: 'Android 10+ (Universal ARM64 / x86_64)',
-      defaultFileName: `ZeroEgress-${ver}-android-universal.apk`,
-      arch: 'ARM64/x86',
-    }
-  }
 
   // macOS detection
   if (ua.includes('mac') || platform.includes('mac')) {

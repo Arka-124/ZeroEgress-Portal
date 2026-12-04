@@ -32,11 +32,6 @@ function PortalContent() {
     window.open(GITHUB_RELEASES_URL, '_blank', 'noopener,noreferrer')
   }
 
-  const handleOpenCheckout = () => {
-    setLicenseModalMode('checkout')
-    setIsLicenseModalOpen(true)
-  }
-
   const handleOpenActivationGuide = () => {
     setLicenseModalMode('activation')
     setIsLicenseModalOpen(true)
@@ -72,7 +67,6 @@ function PortalContent() {
 
         {/* 4. Transparent Pricing & Perpetual License */}
         <PricingSection
-          onOpenCheckout={handleOpenCheckout}
           onOpenActivationGuide={handleOpenActivationGuide}
         />
 

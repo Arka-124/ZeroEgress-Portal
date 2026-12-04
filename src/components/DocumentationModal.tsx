@@ -99,7 +99,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
               activeTab === 'cli' ? 'bg-zinc-800 text-white font-medium' : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
-            CLI Reference
+            Build &amp; Verify
           </button>
         </div>
 
@@ -178,7 +178,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
                 <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex items-start gap-3">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-zinc-200">Ed25519 Cryptographic Licensing:</strong> Pro licenses are signed offline with public-key cryptography. Activation does not make HTTP requests to a license server.
+                    <strong className="text-zinc-200">Ed25519 Compliance Attestation:</strong> Offline compliance keys use RFC 8032 Ed25519 public-key verification against <code className="text-emerald-400">rootPublicKey.json</code> without any network request.
                   </div>
                 </div>
 
@@ -194,27 +194,27 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
 
           {activeTab === 'cli' && (
             <div className="space-y-3 sm:space-y-4">
-              <h4 className="text-sm sm:text-base font-semibold text-white">CLI Command Reference</h4>
+              <h4 className="text-sm sm:text-base font-semibold text-white">Local Build &amp; Verification Commands</h4>
               
               <div className="space-y-2.5 font-mono text-xs">
                 <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 overflow-x-auto scroll-touch">
-                  <div className="text-emerald-400 font-bold mb-1">$ zeroegress convert [INPUT] --format [FORMAT]</div>
-                  <div className="text-zinc-400">Options: --accel [nvenc|videotoolbox|cpu] --threads [N] --egress-check strict</div>
+                  <div className="text-emerald-400 font-bold mb-1">$ npm run build</div>
+                  <div className="text-zinc-400">Type-checks and bundles the offline Web PWA with local pdf.js, FFmpeg WASM, and Tesseract OCR assets.</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 overflow-x-auto scroll-touch">
-                  <div className="text-emerald-400 font-bold mb-1">$ zeroegress watch [INPUT_DIR] --destination [OUT_DIR]</div>
-                  <div className="text-zinc-400">Options: --pipeline "exif-strip,pdf-flatten" --daemon</div>
+                  <div className="text-emerald-400 font-bold mb-1">$ npm run tauri build</div>
+                  <div className="text-zinc-400">Compiles the standalone Tauri v2 desktop binary (Windows, macOS, Linux).</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 overflow-x-auto scroll-touch">
-                  <div className="text-emerald-400 font-bold mb-1">$ zeroegress activate --key [LICENSE_KEY]</div>
-                  <div className="text-zinc-400">Validates key offline against embedded Ed25519 public certificate.</div>
+                  <div className="text-emerald-400 font-bold mb-1">$ npm test &amp;&amp; npm run lint</div>
+                  <div className="text-zinc-400">Runs unit tests across engines, DOMPurify sanitization, Ed25519 verification, and networkAuditor.</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 overflow-x-auto scroll-touch">
-                  <div className="text-emerald-400 font-bold mb-1">$ zeroegress doctor --network-audit</div>
-                  <div className="text-zinc-400">Inspects all PID socket bindings and confirms complete isolation.</div>
+                  <div className="text-emerald-400 font-bold mb-1">$ sha256sum -c SHA256SUMS.txt --ignore-missing</div>
+                  <div className="text-zinc-400">Verifies GitHub Release desktop installers against CI-generated SHA-256 checksums.</div>
                 </div>
               </div>
             </div>

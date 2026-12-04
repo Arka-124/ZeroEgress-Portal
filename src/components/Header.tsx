@@ -186,7 +186,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDocs, onOpenLicenseModal }
             className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/60 transition-colors flex items-center gap-2 cursor-pointer min-h-[44px]"
           >
             <BookOpen className="w-4 h-4 text-zinc-400 shrink-0" />
-            <span>Documentation & CLI</span>
+            <span>Build &amp; Docs</span>
           </button>
 
           <button
@@ -197,7 +197,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDocs, onOpenLicenseModal }
             className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/60 transition-colors flex items-center gap-2 cursor-pointer min-h-[44px]"
           >
             <KeyRound className="w-4 h-4 text-zinc-400 shrink-0" />
-            <span>Activate Desktop License (₹99)</span>
+            <span>Compliance Key Validator</span>
           </button>
 
           <div className="pt-2 flex flex-col gap-2">

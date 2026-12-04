@@ -12,35 +12,33 @@ import { copyTextToClipboard } from '../utils/clipboard'
 
 export const CliQuickstart: React.FC = () => {
   const { showToast } = useToast()
-  const [activeTab, setActiveTab] = useState<'convert' | 'watch' | 'audit'>('convert')
+  const [activeTab, setActiveTab] = useState<'build' | 'verify' | 'audit'>('build')
   const [copied, setCopied] = useState(false)
 
   const snippets = {
-    convert: `# Transcode a massive 4K raw video locally without browser limits
-zeroegress convert input_footage.mov \\
-  --format prores-422-hq \\
-  --accel nvenc \\
-  --threads 16 \\
-  --egress-check strict`,
-    watch: `# Run autonomous background daemon for drop-folder processing
-zeroegress watch ~/Downloads/Incoming \\
-  --destination ~/Sanitized_Output \\
-  --pipeline "pdf-flatten,exif-strip,neural-ocr" \\
-  --daemon`,
-    audit: `# Verify zero open sockets or external queries while processing
-zeroegress doctor --network-audit --inspect-pid $(pgrep zeroegress)
+    build: `# Clone and build ZeroEgress Web PWA or Native Desktop from source
+git clone https://github.com/Arka-124/ZeroEgress.git
+cd ZeroEgress
+npm install
+npm run build            # Builds offline Web PWA in dist/
+npm run tauri build      # Compiles native desktop installer in src-tauri/target/`,
+    verify: `# Verify downloaded GitHub Release artifacts against SHA256SUMS.txt
+# Linux / macOS:
+sha256sum -c SHA256SUMS.txt --ignore-missing
 
-# Output:
-# [PASS] Sockets Bound: 0
-# [PASS] Telemetry Pingers: 0
-# [PASS] Air-gap Status: STRICT ISOLATION VERIFIED`
+# Windows PowerShell:
+Get-FileHash .\\ZeroEgress-*-windows-x64-setup.exe -Algorithm SHA256`,
+    audit: `# Verify tests, TypeScript checks, and zero-vulnerability production deps
+npm test                 # 66 unit tests (archives, PDF, OCR, crypto, auditor)
+npm run lint             # Oxlint with no-explicit-any enforcement
+npm audit --omit=dev     # 0 production vulnerabilities`
   }
 
   const handleCopy = async () => {
     const ok = await copyTextToClipboard(snippets[activeTab])
     if (!ok) return
     setCopied(true)
-    showToast('Copied CLI Command', 'Ready to paste in your terminal', 'success')
+    showToast('Copied Commands', 'Ready to paste in your terminal', 'success')
     setTimeout(() => setCopied(false), 2000)
   }
 
@@ -51,22 +49,21 @@ zeroegress doctor --network-audit --inspect-pid $(pgrep zeroegress)
         <div className="max-w-3xl mx-auto text-center space-y-3 sm:space-y-4 mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono text-zinc-400 bg-zinc-900 border border-zinc-800">
             <Terminal className="w-3.5 h-3.5 text-zinc-400" />
-            <span>Developer-First CLI</span>
+            <span>Reproducible Source</span>
             <span className="text-zinc-600">/</span>
-            <span className="text-emerald-400">Headless Automation</span>
+            <span className="text-emerald-400">Build &amp; Verify</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
-            Script It in Bash, Zsh, or PowerShell
+            Build, Audit, and Verify Locally
           </h2>
 
           <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl mx-auto">
-            Prefer terminal workflows? The standalone <code className="text-zinc-200 bg-zinc-800 px-1.5 py-0.5 rounded text-xs font-mono">zeroegress</code> binary works headlessly in build scripts, CI pipelines, and local batch cron jobs.
+            ZeroEgress is open source. Build the PWA or Tauri desktop app from source, run the full test suite, and verify release checksums offline.
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-2xl overflow-hidden">
-          {/* Header Bar */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 px-3 sm:px-4 py-3 bg-zinc-950 border-b border-zinc-800">
             <div className="flex items-center gap-2 min-w-0">
               <div className="flex items-center gap-1.5 mr-1 shrink-0 hidden sm:flex">
@@ -77,24 +74,24 @@ zeroegress doctor --network-audit --inspect-pid $(pgrep zeroegress)
               
               <div className="flex items-center gap-1 overflow-x-auto scroll-touch pb-0.5 no-scrollbar">
                 <button
-                  onClick={() => setActiveTab('convert')}
+                  onClick={() => setActiveTab('build')}
                   className={`px-3 py-1.5 rounded-md text-xs font-mono transition-colors cursor-pointer shrink-0 min-h-[32px] ${
-                    activeTab === 'convert'
+                    activeTab === 'build'
                       ? 'bg-zinc-800 text-white font-medium'
                       : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
-                  zeroegress convert
+                  Source Build
                 </button>
                 <button
-                  onClick={() => setActiveTab('watch')}
+                  onClick={() => setActiveTab('verify')}
                   className={`px-3 py-1.5 rounded-md text-xs font-mono transition-colors cursor-pointer shrink-0 min-h-[32px] ${
-                    activeTab === 'watch'
+                    activeTab === 'verify'
                       ? 'bg-zinc-800 text-white font-medium'
                       : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
-                  zeroegress watch
+                  Verify SHA-256
                 </button>
                 <button
                   onClick={() => setActiveTab('audit')}
@@ -104,7 +101,7 @@ zeroegress doctor --network-audit --inspect-pid $(pgrep zeroegress)
                       : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
-                  zeroegress doctor
+                  Test &amp; Audit
                 </button>
               </div>
             </div>
@@ -127,30 +124,27 @@ zeroegress doctor --network-audit --inspect-pid $(pgrep zeroegress)
             </button>
           </div>
 
-          {/* Terminal Code Body */}
-          <div className="p-4 sm:p-6 bg-zinc-950/70 font-mono text-xs sm:text-sm text-zinc-200 overflow-x-auto scroll-touch">
-            <pre className="leading-relaxed whitespace-pre font-mono text-zinc-300">
-              {snippets[activeTab]}
+          <div className="p-4 sm:p-6 bg-[#050507] font-mono text-xs sm:text-sm text-zinc-300 overflow-x-auto scroll-touch">
+            <pre className="leading-relaxed">
+              <code>{snippets[activeTab]}</code>
             </pre>
           </div>
 
-          {/* Bottom Features Strip */}
-          <div className="px-4 sm:px-6 py-3 bg-zinc-950/90 border-t border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-4 text-xs font-mono text-zinc-500">
-            <span className="flex items-center gap-1.5 text-zinc-400">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>Air-Gapped Flag by Default</span>
+          <div className="px-4 py-3 bg-zinc-950/80 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-zinc-500">
+            <span className="flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Zero outbound network requests in runtime</span>
             </span>
-            <span className="flex items-center gap-1.5 text-zinc-400">
-              <Workflow className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-              <span>Exit code 0 on verified air-gap</span>
+            <span className="flex items-center gap-1.5">
+              <Workflow className="w-3.5 h-3.5 text-sky-400" />
+              <span>GitHub Actions CI &amp; Release pipeline</span>
             </span>
-            <span className="flex items-center gap-1.5 text-zinc-400">
-              <HardDrive className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>Zero temporary artifacts left</span>
+            <span className="flex items-center gap-1.5">
+              <HardDrive className="w-3.5 h-3.5 text-amber-400" />
+              <span>Tauri v2 + Rust native desktop target</span>
             </span>
           </div>
         </div>
-
       </div>
     </section>
   )

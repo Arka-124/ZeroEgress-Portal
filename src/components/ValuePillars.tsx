@@ -60,8 +60,7 @@ export const ValuePillars: React.FC = () => {
           </h2>
 
           <p className="text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed max-w-2xl mx-auto">
-            Web browsers are great for casual tasks, but fail on gigabyte workloads. 
-            ZeroEgress leverages bare-metal CPU, GPU, and OS capabilities without leaking a single byte of telemetry.
+            The Web PWA runs instantly inside your browser, while the Tauri Desktop app streams large files directly off disk without leaking a single byte of telemetry.
           </p>
         </div>
 

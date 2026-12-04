@@ -120,7 +120,7 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             }`}
           >
             <CreditCard className="w-3.5 h-3.5" />
-            <span>Purchase (₹99)</span>
+            <span>Compliance Overview</span>
           </button>
           <button
             onClick={() => setMode('activation')}
@@ -141,28 +141,28 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 mb-2">
                 <Sparkles className="w-3 h-3" />
-                <span>Perpetual License • No Subscription</span>
+                <span>Free &amp; Open Source • No Subscription</span>
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-white">
-                Purchase ZeroEgress Pro Perpetual
+                ZeroEgress Compliance &amp; Enterprise Attestation
               </h3>
               <p className="text-xs text-zinc-400 mt-1">
-                One-time payment of ₹99 INR. Includes standalone native binaries for Windows, macOS, Linux, and Android.
+                All ZeroEgress Web PWA and Desktop utilities are free (₹0) for Windows, macOS, and Linux. Ed25519 keys are optional for corporate audit certificates.
               </p>
             </div>
 
             <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-2 text-xs font-mono">
               <div className="flex justify-between text-zinc-300">
-                <span>ZeroEgress Pro Desktop License (3 machines)</span>
-                <span>₹99</span>
+                <span>ZeroEgress Web PWA &amp; Tauri Desktop Suite</span>
+                <span>₹0 (Free)</span>
               </div>
               <div className="flex justify-between text-zinc-500">
-                <span>Sales Tax / GST</span>
-                <span>₹0</span>
+                <span>Compliance Key Format</span>
+                <span>ZE-PRO.&lt;payload&gt;.&lt;sig&gt;</span>
               </div>
               <div className="pt-2 border-t border-zinc-800 flex justify-between font-bold text-emerald-400 text-sm">
                 <span>Total Due</span>
-                <span>₹99 INR</span>
+                <span>₹0 (Open Source)</span>
               </div>
             </div>
 
@@ -204,7 +204,7 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                 ) : (
                   <>
                     <CreditCard className="w-4 h-4" />
-                    <span>Pay ₹99 (Instant Checkout)</span>
+                    <span>Test Compliance Preview</span>
                   </>
                 )}
               </button>
@@ -283,22 +283,22 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                 <span>In the Desktop App (GUI)</span>
               </div>
               <ol className="list-decimal list-inside text-zinc-400 space-y-1 pl-1 leading-relaxed">
-                <li>Click the <strong className="text-zinc-200">License</strong> key button in the top header.</li>
+                <li>Click the <strong className="text-zinc-200">Compliance</strong> key button in the ZeroEgress top header.</li>
                 <li>Paste your <code className="text-zinc-300">ZE-PRO.&lt;payload&gt;.&lt;signature&gt;</code> key.</li>
-                <li>Click <strong className="text-zinc-200">Verify &amp; Activate</strong> to verify the Ed25519 signature offline.</li>
+                <li>Click <strong className="text-zinc-200">Verify &amp; Activate</strong> to verify the Ed25519 signature offline and export compliance certificates.</li>
               </ol>
             </div>
 
-            {/* Method 2: Command Line CLI */}
+            {/* Method 2: Shared Public Key Verification */}
             <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-2 text-xs">
               <div className="font-semibold text-zinc-200 flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center font-mono text-[10px] shrink-0">2</span>
-                <span>Via Headless CLI</span>
+                <span>Desktop Rust Verification</span>
               </div>
               <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-[11px] text-emerald-400 flex items-center justify-between gap-2 overflow-x-auto scroll-touch">
-                <span className="truncate">zeroegress activate --key ZE-PRO.&lt;payload&gt;.&lt;signature&gt;</span>
+                <span className="truncate">verify_license_key_native(key) // ed25519-dalek</span>
                 <button
-                  onClick={() => copyToClipboard('zeroegress activate --key ZE-PRO.<payload>.<signature>', 'CLI command')}
+                  onClick={() => copyToClipboard('verify_license_key_native', 'Rust command')}
                   className="text-zinc-400 hover:text-white p-1 shrink-0"
                 >
                   <Copy className="w-3.5 h-3.5" />

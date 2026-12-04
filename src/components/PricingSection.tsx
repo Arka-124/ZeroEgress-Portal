@@ -13,12 +13,10 @@ import { PRICING_PLANS, WEB_APP_URL } from '../data/releases'
 import { useAppVersion } from '../hooks/useAppVersion'
 
 interface PricingSectionProps {
-  onOpenCheckout: () => void
   onOpenActivationGuide: () => void
 }
 
 export const PricingSection: React.FC<PricingSectionProps> = ({
-  onOpenCheckout,
   onOpenActivationGuide
 }) => {
   const { majorVersion } = useAppVersion()
@@ -29,19 +27,19 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-3 sm:space-y-4 mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono text-zinc-400 bg-zinc-900 border border-zinc-800">
-            <span>Transparent Licensing</span>
+            <span>Open-Source Editions</span>
             <span className="text-zinc-600">/</span>
-            <span className="text-emerald-400">No Subscriptions. Pay Once, Use Offline Forever.</span>
+            <span className="text-emerald-400">100% Free Forever. Zero Paywalls.</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
             100% Free Web App.{' '}
-            <span className="text-emerald-400 block sm:inline">₹99 Native License.</span>
+            <span className="text-emerald-400 block sm:inline">Free Native Desktop.</span>
           </h2>
 
           <p className="text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed max-w-2xl mx-auto">
-            The browser web app is completely free with zero paywalls or accounts. 
-            The ₹99 one-time license unlocks standalone desktop binaries, OS right-click integration, and unlimited file batching.
+            All conversion, PDF, OCR, redaction, and metadata tools are completely free with zero accounts or paywalls.
+            Enterprise teams can optionally verify Ed25519 compliance attestation keys offline.
           </p>
         </div>
 
@@ -119,7 +117,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight flex items-center gap-2">
                     <span>{PRICING_PLANS[1].name}</span>
-                    <span className="text-emerald-400 text-xs font-mono font-normal">v{majorVersion}.x Lifetime</span>
+                    <span className="text-emerald-400 text-xs font-mono font-normal">v{majorVersion}.x</span>
                   </h3>
                   <p className="text-xs text-zinc-400 mt-0.5">
                     {PRICING_PLANS[1].tagline}
@@ -157,15 +155,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             </div>
 
             <div className="pt-6 sm:pt-8 space-y-3">
-              <button
-                type="button"
-                onClick={onOpenCheckout}
+              <a
+                href="#downloads"
                 className="w-full py-3.5 px-4 rounded-xl text-center text-sm font-bold bg-emerald-400 hover:bg-emerald-300 text-zinc-950 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/20 group min-h-[48px]"
               >
                 <CreditCard className="w-4 h-4 text-zinc-950 shrink-0" />
                 <span>{PRICING_PLANS[1].ctaText}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform shrink-0" />
-              </button>
+              </a>
 
               <div className="text-center">
                 <button
@@ -174,7 +171,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200 underline underline-offset-4 font-mono transition-colors cursor-pointer py-1"
                 >
                   <KeyRound className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
-                  <span>Already have a license key? Activation guide</span>
+                  <span>Verify an Ed25519 compliance attestation key</span>
                 </button>
               </div>
             </div>
@@ -186,10 +183,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
         <div className="mt-10 sm:mt-12 max-w-2xl mx-auto text-center space-y-2 px-2">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 bg-zinc-900/60 border border-zinc-800/80 px-4 py-2.5 rounded-xl text-left sm:text-center leading-relaxed">
             <Lock className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Air-Gapped Offline Validation: Pro keys use Ed25519 asymmetric cryptography. Validated without internet access.</span>
+            <span>Air-Gapped Offline Attestation: Compliance keys use Ed25519 asymmetric cryptography verified without internet access.</span>
           </div>
           <p className="text-xs text-zinc-500">
-            Secure checkout with instant digital license key generation.
+            100% free and open source — zero paid tiers or subscriptions.
           </p>
         </div>
 

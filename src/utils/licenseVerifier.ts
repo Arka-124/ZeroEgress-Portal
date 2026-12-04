@@ -3,8 +3,9 @@
  * Matches ZeroEgress app verification logic using ONLY the public key.
  */
 
-export const ROOT_PUBLIC_KEY_HEX =
-  '4016985eab5648a63f8a0be2de00010e4d82e53f40e25b3a7a69502efe99e7c2';
+import rootPublicKeyConfig from './rootPublicKey.json' with { type: 'json' }
+
+export const ROOT_PUBLIC_KEY_HEX: string = rootPublicKeyConfig.publicKeyHex;
 
 export interface PortalLicensePayload {
   id: string;

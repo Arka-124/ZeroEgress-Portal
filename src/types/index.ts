@@ -1,11 +1,11 @@
-export type PlatformKey = 'windows' | 'macos' | 'linux' | 'android'
+export type PlatformKey = 'windows' | 'macos' | 'linux'
 
 export interface PlatformInfo {
   name: string
   label: string
   subtext: string
   primaryExt: string
-  icon: 'windows' | 'apple' | 'linux' | 'smartphone'
+  icon: 'windows' | 'apple' | 'linux'
 }
 
 export interface BinaryRelease {

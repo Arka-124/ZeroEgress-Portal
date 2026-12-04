@@ -1,40 +1,24 @@
 import React, { useState } from 'react'
 import { 
   Download, 
-  Copy, 
-  Check, 
   Search, 
   FileCheck,
   MoveHorizontal 
 } from 'lucide-react'
 import { getBinaryReleases } from '../data/releases'
 import type { BinaryRelease, PlatformKey } from '../types'
-import { useToast } from '../context/ToastContext'
 import { useAppVersion } from '../hooks/useAppVersion'
-import { copyTextToClipboard } from '../utils/clipboard'
 
 interface ChecksumsMatrixProps {
   onDownload: (release: BinaryRelease) => void
 }
 
 export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) => {
-  const { showToast } = useToast()
   const { version } = useAppVersion()
   const releases = getBinaryReleases(version)
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformKey | 'all'>('all')
   const [searchQuery, setSearchQuery] = useState('')
-  const [copiedHashId, setCopiedHashId] = useState<string | null>(null)
   const [activeVerifyTab, setActiveVerifyTab] = useState<'windows' | 'unix' | 'gpg'>('windows')
-
-  const handleCopyHash = async (id: string, hash: string) => {
-    const ok = await copyTextToClipboard(hash)
-    if (!ok) return
-    setCopiedHashId(id)
-    showToast('SHA-256 Hash Copied', hash, 'success')
-    setTimeout(() => {
-      setCopiedHashId(null)
-    }, 2500)
-  }
 
   const filteredReleases = releases.filter((r) => {
     const matchesPlatform = selectedPlatform === 'all' || r.platform === selectedPlatform
@@ -113,16 +97,6 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
             >
               Linux
             </button>
-            <button
-              onClick={() => setSelectedPlatform('android')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer min-h-[34px] ${
-                selectedPlatform === 'android'
-                  ? 'bg-zinc-800 text-white font-medium shadow-sm'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              Android
-            </button>
           </div>
 
           {/* Search Filter */}
@@ -152,8 +126,8 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
                 <tr className="border-b border-zinc-800 bg-zinc-950/80 text-xs font-mono uppercase tracking-wider text-zinc-400">
                   <th className="py-3.5 px-4 sm:px-6 font-semibold">Platform & Architecture</th>
                   <th className="py-3.5 px-4 sm:px-6 font-semibold">File Name</th>
-                  <th className="py-3.5 px-4 sm:px-6 font-semibold">Size</th>
-                  <th className="py-3.5 px-4 sm:px-6 font-semibold">SHA-256 Checksum</th>
+                  <th className="py-3.5 px-4 sm:px-6 font-semibold">Build</th>
+                  <th className="py-3.5 px-4 sm:px-6 font-semibold">Checksum Source</th>
                   <th className="py-3.5 px-4 sm:px-6 font-semibold text-right">Action</th>
                 </tr>
               </thead>
@@ -166,7 +140,6 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
                   </tr>
                 ) : (
                   filteredReleases.map((rel) => {
-                    const isCopied = copiedHashId === rel.id
                     return (
                       <tr key={rel.id} className="hover:bg-zinc-800/40 transition-colors">
                         
@@ -198,28 +171,14 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
                           {rel.fileSize}
                         </td>
 
-                        {/* SHA-256 Hash snippet with copy */}
+                        {/* Checksum Source */}
                         <td className="py-3.5 sm:py-4 px-4 sm:px-6">
-                          <div className="flex items-center gap-2">
-                            <span 
-                              className="font-mono text-zinc-400 bg-zinc-950 px-2 py-1 rounded border border-zinc-800/80 text-[11px] max-w-[140px] sm:max-w-[170px] truncate"
-                              title={rel.sha256}
-                            >
-                              {rel.sha256.substring(0, 10)}...{rel.sha256.substring(rel.sha256.length - 8)}
-                            </span>
-                            <button
-                              onClick={() => handleCopyHash(rel.id, rel.sha256)}
-                              className="p-1.5 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-400 hover:text-white transition-colors cursor-pointer min-h-[32px] min-w-[32px] flex items-center justify-center"
-                              title="Copy full SHA-256 hash"
-                              aria-label="Copy hash"
-                            >
-                              {isCopied ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                              ) : (
-                                <Copy className="w-3.5 h-3.5" />
-                              )}
-                            </button>
-                          </div>
+                          <span
+                            className="font-mono text-zinc-400 bg-zinc-950 px-2 py-1 rounded border border-zinc-800/80 text-[11px] inline-block"
+                            title={rel.sha256}
+                          >
+                            {rel.sha256}
+                          </span>
                         </td>
 
                         {/* Direct Download Link */}

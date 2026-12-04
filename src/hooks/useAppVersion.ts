@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { APP_VERSION } from '../data/releases'
+import { APP_VERSION } from '../data/releases.ts'
 
 export interface VersionState {
   version: string

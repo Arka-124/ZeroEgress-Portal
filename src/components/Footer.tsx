@@ -43,7 +43,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, 
             </div>
 
             <p className="text-xs text-zinc-400 max-w-sm leading-relaxed">
-              Utilitarian, air-gapped file utilities. Free unpaywalled Web App running entirely in your browser, and high-performance ₹99 Native Desktop binaries for heavy OS batch workloads.
+              Utilitarian, air-gapped file utilities. 100% Free &amp; Open Source Web PWA and Tauri v2 Native Desktop builds with zero server uploads.
             </p>
 
             {/* Live Air-Gap Status Indicator */}
@@ -71,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, 
                 <a href="#compare" className="hover:text-white transition-colors">Web vs. Desktop Matrix</a>
               </li>
               <li>
-                <a href="#pricing" className="hover:text-white transition-colors">Pricing (₹99 License)</a>
+                <a href="#pricing" className="hover:text-white transition-colors">Web vs. Desktop Editions</a>
               </li>
               <li>
                 <a href="#downloads" className="hover:text-white transition-colors">Release Binaries</a>
@@ -103,9 +103,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, 
               <li>
                 <a href="#downloads" className="hover:text-white transition-colors">Linux (.AppImage / .deb)</a>
               </li>
-              <li>
-                <a href="#downloads" className="hover:text-white transition-colors">Android (.apk)</a>
-              </li>
             </ul>
           </div>
 
@@ -127,7 +124,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, 
               </li>
               <li>
                 <button onClick={onOpenLicenseModal} className="hover:text-white transition-colors text-left cursor-pointer">
-                  Desktop License Activation (₹99)
+                  Compliance Key Validator (Ed25519)
                 </button>
               </li>
               <li>

@@ -126,9 +126,9 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
 
           {/* Subheading with ground truth clarity */}
           <p className="text-base sm:text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed px-2">
-            Convert, merge, sanitize, and process gigabyte files with{' '}
+            Convert, merge, sanitize, and process files locally with{' '}
             <span className="text-zinc-200 font-medium">zero server uploads</span>. 
-            The Web App is <span className="text-emerald-400 font-medium">100% Free Forever</span> with zero paywalls.
+            Both the Web PWA and Tauri Desktop suite are <span className="text-emerald-400 font-medium">100% Free &amp; Open Source</span>.
           </p>
 
           {/* Primary CTA & Dynamic OS Download Button */}
@@ -165,8 +165,8 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
               {isDropdownOpen && (
                 <div className="absolute left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-auto sm:right-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-80 max-w-sm rounded-xl bg-zinc-900/98 border border-zinc-700/80 shadow-2xl shadow-black/90 backdrop-blur-xl p-2 z-50 animate-in fade-in slide-in-from-top-2 text-left">
                   <div className="px-3 py-2 text-[11px] font-mono uppercase tracking-wider text-zinc-500 border-b border-zinc-800 flex items-center justify-between">
-                    <span>All Native Releases ({version})</span>
-                    <span className="text-emerald-400 font-semibold">₹99 License</span>
+                    <span>Desktop Release Targets ({version})</span>
+                    <span className="text-emerald-400 font-semibold">Open Source</span>
                   </div>
                   <div className="py-1 max-h-72 overflow-y-auto space-y-1 scroll-touch">
                     {releases.map((rel) => {
@@ -207,9 +207,9 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
                   </div>
                   <div className="pt-2 px-2 border-t border-zinc-800 text-[11px] text-zinc-500 flex justify-between items-center">
                     <a href="#downloads" onClick={() => setIsDropdownOpen(false)} className="hover:text-zinc-300 underline underline-offset-2">
-                      View SHA-256 Checksums
+                      View Release Targets
                     </a>
-                    <span>Offline PGP Signed</span>
+                    <span>CI SHA256SUMS</span>
                   </div>
                 </div>
               )}
@@ -235,7 +235,7 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
             </span>
             <span className="text-zinc-700 hidden sm:inline">•</span>
             <span className="flex items-center gap-1">
-              <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0" /> Native Pro: ₹99 Lifetime License
+              <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0" /> Desktop Suite: Free &amp; Open Source
             </span>
             <span className="text-zinc-700 hidden sm:inline">•</span>
             <span className="flex items-center gap-1">
@@ -403,18 +403,18 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
               </div>
             </div>
 
-            {/* CLI Snippet Footer */}
+            {/* Source Build Snippet Footer */}
             <div className="px-3 sm:px-4 py-2.5 bg-zinc-950/90 rounded-b-xl border-t border-zinc-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 text-xs font-mono text-zinc-500">
               <div className="flex items-center gap-2 text-zinc-400 min-w-0">
                 <Terminal className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
                 <span className="text-zinc-500 shrink-0">$</span>
-                <span className="truncate">zeroegress convert source.mov --profile prores-hq --air-gap strict</span>
+                <span className="truncate">npm run build &amp;&amp; npm run tauri build</span>
               </div>
               <a 
                 href="#cli" 
                 className="hover:text-zinc-300 shrink-0 flex items-center gap-1 text-[11px] text-zinc-400 self-end sm:self-auto"
               >
-                <span>CLI Spec</span>
+                <span>Build &amp; Verify</span>
                 <ArrowRight className="w-3 h-3" />
               </a>
             </div>
