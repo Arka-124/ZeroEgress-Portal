@@ -1,5 +1,5 @@
 import type { PlatformKey } from '../types'
-import { APP_VERSION } from '../data/releases.ts'
+import { APP_VERSION, tauriFileName } from '../data/releases.ts'
 
 export interface DetectedOS {
   platform: PlatformKey
@@ -17,7 +17,7 @@ export function detectUserOS(appVersion: string = APP_VERSION): DetectedOS {
       platform: 'windows',
       label: 'Windows',
       sublabel: 'Windows 10 / 11 (x64)',
-      defaultFileName: `ZeroEgress-${ver}-windows-x64-setup.exe`,
+      defaultFileName: tauriFileName('nsis', ver),
       arch: 'x64',
     }
   }
@@ -56,8 +56,8 @@ export function detectUserOS(appVersion: string = APP_VERSION): DetectedOS {
       label: 'macOS',
       sublabel: isAppleSilicon ? 'Apple Silicon (M1–M4)' : 'Apple Silicon & Intel',
       defaultFileName: isAppleSilicon
-        ? `ZeroEgress-${ver}-macos-arm64.dmg`
-        : `ZeroEgress-${ver}-macos-x64.dmg`,
+        ? tauriFileName('dmg-arm64', ver)
+        : tauriFileName('dmg-x64', ver),
       arch: isAppleSilicon ? 'arm64' : 'universal',
     }
   }
@@ -68,7 +68,7 @@ export function detectUserOS(appVersion: string = APP_VERSION): DetectedOS {
       platform: 'linux',
       label: 'Linux',
       sublabel: 'x86_64 (AppImage & Deb)',
-      defaultFileName: `ZeroEgress-${ver}-linux-x86_64.AppImage`,
+      defaultFileName: tauriFileName('appimage', ver),
       arch: 'x86_64',
     }
   }
@@ -78,7 +78,7 @@ export function detectUserOS(appVersion: string = APP_VERSION): DetectedOS {
     platform: 'windows',
     label: 'Windows',
     sublabel: 'Windows 10 / 11 (64-bit)',
-    defaultFileName: `ZeroEgress-${ver}-windows-x64-setup.exe`,
+    defaultFileName: tauriFileName('nsis', ver),
     arch: 'x64',
   }
 }

@@ -19,7 +19,6 @@ import { detectUserOS } from '../utils/osDetection'
 import type { DetectedOS } from '../utils/osDetection'
 import { getBinaryReleases, WEB_APP_URL } from '../data/releases'
 import type { BinaryRelease } from '../types'
-import { useToast } from '../context/ToastContext'
 import { useAppVersion } from '../hooks/useAppVersion'
 
 interface HeroProps {
@@ -27,7 +26,6 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
-  const { showToast } = useToast()
   const { version } = useAppVersion()
   const detectedOS: DetectedOS = detectUserOS(version)
   const releases = getBinaryReleases(version)
@@ -64,13 +62,9 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
     (r) => r.fileName === detectedOS.defaultFileName
   ) || releases.find((r) => r.platform === detectedOS.platform) || releases[0]
 
+  // The parent opens GitHub Releases and shows its own toast; nothing downloads from here.
   const handleDownload = (release: BinaryRelease) => {
     onSelectRelease(release)
-    showToast(
-      `Starting download for ${release.platformName}`,
-      `${release.fileName} (${release.fileSize})`,
-      'info'
-    )
   }
 
   const triggerSimulation = () => {

@@ -11,6 +11,7 @@ import {
 import {
   APP_VERSION,
   BINARY_RELEASES,
+  BUNDLE_VERSION,
   WEB_APP_URL,
   getBinaryReleases,
 } from '../src/data/releases.ts';
@@ -60,7 +61,8 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     const releases = getBinaryReleases(APP_VERSION);
     assert.ok(releases.length >= 4);
     for (const rel of releases) {
-      assert.ok(rel.fileName.includes(APP_VERSION));
+      // Names must match what tauri-action uploads, e.g. ZeroEgress_3.6.0_x64-setup.exe
+      assert.ok(rel.fileName.startsWith(`ZeroEgress_${BUNDLE_VERSION}_`), rel.fileName);
       assert.notEqual(rel.platform, 'android' as string);
     }
     assert.equal(BINARY_RELEASES.some((r) => (r.platform as string) === 'android'), false);
@@ -69,7 +71,7 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
   await t.test('detectUserOS defaults cleanly without browser window', () => {
     const os = detectUserOS(APP_VERSION);
     assert.equal(os.platform, 'windows');
-    assert.ok(os.defaultFileName.includes(APP_VERSION));
+    assert.equal(os.defaultFileName, `ZeroEgress_${BUNDLE_VERSION}_x64-setup.exe`);
   });
 
   await t.test('contains zero external Google Fonts, raw GitHub fetches, or stale ₹99/CLI claims', async () => {
@@ -83,6 +85,8 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     const releasesSrc = await fs.readFile(path.join(PORTAL_ROOT, 'src/data/releases.ts'), 'utf8');
     assert.equal(releasesSrc.includes('zero-egress.vercel.app'), false);
     assert.equal(releasesSrc.includes('zeroegress convert'), false);
+    const licenseModalSrc = await fs.readFile(path.join(__dirname, '../src/components/LicenseModal.tsx'), 'utf8');
+    assert.equal(licenseModalSrc.includes('zeroegress activate'), false);
     assert.equal(releasesSrc.includes('₹99'), false);
   });
 });

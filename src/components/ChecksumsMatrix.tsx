@@ -5,7 +5,7 @@ import {
   FileCheck,
   MoveHorizontal 
 } from 'lucide-react'
-import { getBinaryReleases } from '../data/releases'
+import { getBinaryReleases, tauriFileName } from '../data/releases'
 import type { BinaryRelease, PlatformKey } from '../types'
 import { useAppVersion } from '../hooks/useAppVersion'
 
@@ -242,16 +242,16 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
             {activeVerifyTab === 'windows' && (
               <pre className="text-zinc-300 leading-relaxed">
                 <span className="text-zinc-500"># Verify SHA-256 hash in Windows PowerShell against SHA256SUMS.txt:</span>{'\n'}
-                <span className="text-emerald-400">Get-FileHash</span> .\ZeroEgress-{version}-windows-x64-setup.exe -Algorithm SHA256
+                <span className="text-emerald-400">Get-FileHash</span> .\{tauriFileName('nsis', version)} -Algorithm SHA256
               </pre>
             )}
 
             {activeVerifyTab === 'unix' && (
               <pre className="text-zinc-300 leading-relaxed">
                 <span className="text-zinc-500"># macOS / Linux terminal verification:</span>{'\n'}
-                <span className="text-emerald-400">shasum</span> -a 256 ZeroEgress-{version}-macos-arm64.dmg{'\n'}
+                <span className="text-emerald-400">shasum</span> -a 256 {tauriFileName('dmg-arm64', version)}{'\n'}
                 <span className="text-zinc-500"># or on Linux:</span>{'\n'}
-                <span className="text-emerald-400">sha256sum</span> ZeroEgress-{version}-linux-x86_64.AppImage
+                <span className="text-emerald-400">sha256sum</span> {tauriFileName('appimage', version)}
               </pre>
             )}
 

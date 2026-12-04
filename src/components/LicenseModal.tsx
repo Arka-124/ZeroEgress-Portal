@@ -247,13 +247,6 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
               </div>
             )}
 
-            <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-400 text-left">
-              <span className="text-zinc-300 block mb-1">Activate via CLI:</span>
-              <code className="text-emerald-400 block break-all text-[11px] sm:text-xs">
-                zeroegress activate --key {generatedKey}
-              </code>
-            </div>
-
             <button
               onClick={() => setMode('activation')}
               className="w-full py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-mono transition-colors cursor-pointer min-h-[42px]"
