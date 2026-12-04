@@ -11,6 +11,7 @@ import {
 import { useToast } from '../context/ToastContext'
 import { copyTextToClipboard } from '../utils/clipboard'
 import { useAppVersion } from '../hooks/useAppVersion'
+import { SAMPLE_PRO_KEY, verifyPortalLicenseKey } from '../utils/licenseVerifier'
 
 interface LicenseModalProps {
   isOpen: boolean
@@ -55,23 +56,20 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
 
   if (!isOpen) return null
 
-  const handleTestKeyValidation = (e: React.FormEvent) => {
+  const handleTestKeyValidation = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!inputKey.trim()) return
 
-    const clean = inputKey.trim().toUpperCase()
-    // Accept demo key or pattern ZE-xxxx-xxxx
-    if (clean.startsWith('ZE-') || clean.length >= 10) {
-      setValidationResult({
-        valid: true,
-        message: `Valid Offline Ed25519 Signature. Entitlement: ZeroEgress Pro Perpetual v${majorVersion}.x (Multi-seat Personal)`
-      })
-      showToast('License Key Validated', 'Cryptographic signature verified offline', 'success')
+    const res = await verifyPortalLicenseKey(inputKey)
+    setValidationResult({
+      valid: res.valid,
+      message: res.message,
+    })
+
+    if (res.valid) {
+      showToast('License Key Verified', 'RFC 8032 Ed25519 signature verified offline', 'success')
     } else {
-      setValidationResult({
-        valid: false,
-        message: 'Invalid key format. Valid keys format: ZE-XXXX-XXXX-XXXX'
-      })
+      showToast('Verification Failed', res.message, 'info')
     }
   }
 
@@ -81,12 +79,12 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
 
     setTimeout(() => {
       setIsProcessing(false)
-      const randomSegment = Math.random().toString(36).substring(2, 6).toUpperCase()
-      const newKey = `ZE-${randomSegment}-PRO-AIRGAP-2026`
-      setGeneratedKey(newKey)
+      // Static portal demo issues the real Ed25519-signed evaluation Pro key
+      // (production per-seat keys are signed server-side by the Offline Root Authority).
+      setGeneratedKey(SAMPLE_PRO_KEY)
       setPurchaseComplete(true)
-      showToast('Order Completed!', `License issued: ${newKey}`, 'success')
-    }, 900)
+      showToast('Evaluation Key Issued', 'Pre-signed Ed25519 ZE-PRO key ready for activation', 'success')
+    }, 600)
   }
 
   const copyToClipboard = async (text: string, label: string) => {
@@ -187,10 +185,10 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
               <div className="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 text-[11px] text-zinc-400 space-y-1">
                 <div className="flex items-center gap-1.5 text-zinc-300 font-medium">
                   <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Offline Cryptographic Key Generation</span>
+                  <span>Demo Checkout (Pre-Signed Ed25519 Key)</span>
                 </div>
                 <p>
-                  Instant checkout hook. Your license key is cryptographically signed and valid offline on all your workstations.
+                  This static portal preview issues a pre-signed <code className="text-zinc-300">ZE-PRO.&lt;payload&gt;.&lt;sig&gt;</code> evaluation key accepted directly by the ZeroEgress app. Production per-seat keys are signed offline by the Root Authority.
                 </p>
               </div>
 
@@ -285,10 +283,9 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                 <span>In the Desktop App (GUI)</span>
               </div>
               <ol className="list-decimal list-inside text-zinc-400 space-y-1 pl-1 leading-relaxed">
-                <li>Launch ZeroEgress desktop app on your machine.</li>
-                <li>Click <strong className="text-zinc-200">Settings</strong> (gear icon in the bottom-left).</li>
-                <li>Select the <strong className="text-zinc-200">License</strong> tab.</li>
-                <li>Paste your license key and click <strong className="text-zinc-200">Validate Offline</strong>.</li>
+                <li>Click the <strong className="text-zinc-200">License</strong> key button in the top header.</li>
+                <li>Paste your <code className="text-zinc-300">ZE-PRO.&lt;payload&gt;.&lt;signature&gt;</code> key.</li>
+                <li>Click <strong className="text-zinc-200">Verify &amp; Activate</strong> to verify the Ed25519 signature offline.</li>
               </ol>
             </div>
 
@@ -299,9 +296,9 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                 <span>Via Headless CLI</span>
               </div>
               <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-[11px] text-emerald-400 flex items-center justify-between gap-2 overflow-x-auto scroll-touch">
-                <span className="truncate">zeroegress activate --key ZE-XXXX-XXXX-XXXX</span>
+                <span className="truncate">zeroegress activate --key ZE-PRO.&lt;payload&gt;.&lt;signature&gt;</span>
                 <button
-                  onClick={() => copyToClipboard('zeroegress activate --key ZE-XXXX-XXXX-XXXX', 'CLI command')}
+                  onClick={() => copyToClipboard('zeroegress activate --key ZE-PRO.<payload>.<signature>', 'CLI command')}
                   className="text-zinc-400 hover:text-white p-1 shrink-0"
                 >
                   <Copy className="w-3.5 h-3.5" />
@@ -312,10 +309,10 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             {/* Interactive Key Tester */}
             <div className="pt-2 border-t border-zinc-800 space-y-3">
               <div className="text-xs font-mono text-zinc-400 flex items-center justify-between">
-                <span>Test Offline Key Validator</span>
+                <span>Test Offline Ed25519 Key Validator</span>
                 <button
                   type="button"
-                  onClick={() => setInputKey('ZE-9842-PRO-LOCAL-AIRGAP')}
+                  onClick={() => setInputKey(SAMPLE_PRO_KEY)}
                   className="text-[11px] text-emerald-400 hover:underline cursor-pointer"
                 >
                   Fill sample key
@@ -325,7 +322,7 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
               <form onSubmit={handleTestKeyValidation} className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
-                  placeholder="e.g. ZE-9842-PRO-LOCAL-AIRGAP"
+                  placeholder="ZE-PRO.<payload>.<signature>"
                   value={inputKey}
                   onChange={(e) => setInputKey(e.target.value)}
                   className="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700/80 text-base sm:text-xs text-zinc-100 placeholder-zinc-500 font-mono focus:outline-none focus:border-zinc-500 min-h-[40px]"
