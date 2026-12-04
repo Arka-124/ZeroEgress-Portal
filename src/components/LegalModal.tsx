@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { X, ShieldCheck, Scale } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
+import { useAppVersion } from '../hooks/useAppVersion'
 
 interface LegalModalProps {
   isOpen: boolean
@@ -14,6 +15,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
   onClose
 }) => {
   const [activeTab, setActiveTab] = useState<'privacy' | 'terms'>(initialTab)
+  const { majorVersion } = useAppVersion()
 
   useEffect(() => {
     if (!isOpen) return
@@ -102,7 +104,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2 text-xs">
                 <div><strong className="text-zinc-100">Web App (Free Forever):</strong> All browser utilities on <code className="text-emerald-400 font-mono">zero-egress.vercel.app</code> are 100% free for personal and commercial use with zero paywalls or account requirements.</div>
                 <div><strong className="text-zinc-100">Native Pro License (₹99 INR One-Time):</strong> Grants a perpetual, offline lifetime license for the ZeroEgress Native Desktop (Windows, macOS, Linux) and Android binaries, including up to 3 personal workstations per key.</div>
-                <div><strong className="text-zinc-100">No Subscriptions:</strong> One-time payment covers all v2.x releases and offline CLI/daemon usage indefinitely.</div>
+                <div><strong className="text-zinc-100">No Subscriptions:</strong> One-time payment covers all v{majorVersion}.x releases and offline CLI/daemon usage indefinitely.</div>
               </div>
             </div>
           )}

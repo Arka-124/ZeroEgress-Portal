@@ -7,7 +7,7 @@ import {
   FileCheck,
   MoveHorizontal 
 } from 'lucide-react'
-import { BINARY_RELEASES } from '../data/releases'
+import { getBinaryReleases } from '../data/releases'
 import type { BinaryRelease, PlatformKey } from '../types'
 import { useToast } from '../context/ToastContext'
 import { useAppVersion } from '../hooks/useAppVersion'
@@ -19,7 +19,8 @@ interface ChecksumsMatrixProps {
 
 export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) => {
   const { showToast } = useToast()
-  const { version } = useAppVersion('2.0.0')
+  const { version } = useAppVersion()
+  const releases = getBinaryReleases(version)
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformKey | 'all'>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [copiedHashId, setCopiedHashId] = useState<string | null>(null)
@@ -35,7 +36,7 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
     }, 2500)
   }
 
-  const filteredReleases = BINARY_RELEASES.filter((r) => {
+  const filteredReleases = releases.filter((r) => {
     const matchesPlatform = selectedPlatform === 'all' || r.platform === selectedPlatform
     const matchesSearch = 
       r.fileName.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -80,7 +81,7 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              All ({BINARY_RELEASES.length})
+              All ({releases.length})
             </button>
             <button
               onClick={() => setSelectedPlatform('windows')}

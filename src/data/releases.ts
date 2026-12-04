@@ -1,7 +1,7 @@
 import type { BinaryRelease, FeaturePillar, ComparisonItem, PricingPlan } from '../types'
 
-export const APP_VERSION = 'v2.0.0'
-export const RELEASE_DATE = 'October 2026'
+export const APP_VERSION = 'v3.2'
+export const RELEASE_DATE = 'December 2026'
 export const WEB_APP_URL = 'https://zero-egress.vercel.app/'
 export const GITHUB_REPO_URL = 'https://github.com/Arka-124/ZeroEgress'
 export const PORTAL_REPO_URL = 'https://github.com/Arka-124/ZeroEgress-Portal'
@@ -12,7 +12,7 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'windows',
     platformName: 'Windows',
     arch: 'x86_64',
-    fileName: 'ZeroEgress-v2.0.0-windows-x64-setup.exe',
+    fileName: 'ZeroEgress-v3.2-windows-x64-setup.exe',
     fileSize: '14.2 MB',
     format: '.exe (Installer)',
     sha256: '9f83a21b8c0e1457a4192d6e3f4a9b8c01d4e7f2a5b8c9d0e1f2a3b4c5d6e7f8',
@@ -25,7 +25,7 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'windows',
     platformName: 'Windows',
     arch: 'x86_64',
-    fileName: 'ZeroEgress-v2.0.0-windows-x64.msi',
+    fileName: 'ZeroEgress-v3.2-windows-x64.msi',
     fileSize: '14.8 MB',
     format: '.msi (Enterprise)',
     sha256: '3e4f7a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f',
@@ -38,7 +38,7 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'macos',
     platformName: 'macOS',
     arch: 'Apple Silicon (M1/M2/M3/M4)',
-    fileName: 'ZeroEgress-v2.0.0-macos-arm64.dmg',
+    fileName: 'ZeroEgress-v3.2-macos-arm64.dmg',
     fileSize: '13.6 MB',
     format: '.dmg (Apple Silicon)',
     sha256: 'a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0',
@@ -51,7 +51,7 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'macos',
     platformName: 'macOS',
     arch: 'Intel x86_64',
-    fileName: 'ZeroEgress-v2.0.0-macos-x64.dmg',
+    fileName: 'ZeroEgress-v3.2-macos-x64.dmg',
     fileSize: '15.1 MB',
     format: '.dmg (Intel)',
     sha256: 'f1e2d3c4b5a69780123456789abcdef0123456789abcdef0123456789abcdef0',
@@ -64,7 +64,7 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'linux',
     platformName: 'Linux',
     arch: 'x86_64',
-    fileName: 'ZeroEgress-v2.0.0-linux-x86_64.AppImage',
+    fileName: 'ZeroEgress-v3.2-linux-x86_64.AppImage',
     fileSize: '16.4 MB',
     format: '.AppImage (Standalone)',
     sha256: '7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d',
@@ -77,7 +77,7 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'linux',
     platformName: 'Linux',
     arch: 'amd64',
-    fileName: 'ZeroEgress-v2.0.0-linux-amd64.deb',
+    fileName: 'ZeroEgress-v3.2-linux-amd64.deb',
     fileSize: '12.9 MB',
     format: '.deb (Package)',
     sha256: '2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b',
@@ -90,7 +90,7 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     platform: 'android',
     platformName: 'Android',
     arch: 'ARM64 / x86_64',
-    fileName: 'ZeroEgress-v2.0.0-android-universal.apk',
+    fileName: 'ZeroEgress-v3.2-android-universal.apk',
     fileSize: '11.8 MB',
     format: '.apk (Direct install)',
     sha256: '5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e',
@@ -99,6 +99,14 @@ export const BINARY_RELEASES: BinaryRelease[] = [
     recommendedFor: 'Android 10.0+ Phones & Tablets'
   }
 ]
+
+export function getBinaryReleases(version: string = APP_VERSION): BinaryRelease[] {
+  const normalized = version.startsWith('v') ? version : `v${version}`
+  return BINARY_RELEASES.map((release) => ({
+    ...release,
+    fileName: release.fileName.replace(APP_VERSION, normalized)
+  }))
+}
 
 export const VALUE_PILLARS: FeaturePillar[] = [
   {

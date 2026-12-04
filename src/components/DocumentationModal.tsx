@@ -16,7 +16,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
   onClose
 }) => {
   const [activeTab, setActiveTab] = useState<'architecture' | 'formats' | 'security' | 'cli'>('architecture')
-  const { version } = useAppVersion('2.0.0')
+  const { version } = useAppVersion()
 
   // Keyboard accessibility: Escape to close
   useEffect(() => {

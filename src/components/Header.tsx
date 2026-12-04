@@ -20,7 +20,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ onOpenDocs, onOpenLicenseModal }) => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { version } = useAppVersion('2.0.0')
+  const { version } = useAppVersion()
 
   useEffect(() => {
     const handleScroll = () => {

@@ -17,7 +17,7 @@ import {
 import { BrandLogo } from './BrandLogo'
 import { detectUserOS } from '../utils/osDetection'
 import type { DetectedOS } from '../utils/osDetection'
-import { BINARY_RELEASES, WEB_APP_URL } from '../data/releases'
+import { getBinaryReleases, WEB_APP_URL } from '../data/releases'
 import type { BinaryRelease } from '../types'
 import { useToast } from '../context/ToastContext'
 import { useAppVersion } from '../hooks/useAppVersion'
@@ -28,8 +28,9 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
   const { showToast } = useToast()
-  const { version } = useAppVersion('2.0.0')
-  const [detectedOS] = useState<DetectedOS>(() => detectUserOS())
+  const { version } = useAppVersion()
+  const detectedOS: DetectedOS = detectUserOS(version)
+  const releases = getBinaryReleases(version)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
@@ -59,9 +60,9 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
   }, [isDropdownOpen])
 
   // Find the primary release matching the detected OS
-  const primaryRelease = BINARY_RELEASES.find(
+  const primaryRelease = releases.find(
     (r) => r.fileName === detectedOS.defaultFileName
-  ) || BINARY_RELEASES.find((r) => r.platform === detectedOS.platform) || BINARY_RELEASES[0]
+  ) || releases.find((r) => r.platform === detectedOS.platform) || releases[0]
 
   const handleDownload = (release: BinaryRelease) => {
     onSelectRelease(release)
@@ -168,7 +169,7 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
                     <span className="text-emerald-400 font-semibold">₹99 License</span>
                   </div>
                   <div className="py-1 max-h-72 overflow-y-auto space-y-1 scroll-touch">
-                    {BINARY_RELEASES.map((rel) => {
+                    {releases.map((rel) => {
                       const isCurrent = rel.id === primaryRelease.id
                       return (
                         <button

@@ -24,7 +24,7 @@ function PortalContent() {
   const [isLegalModalOpen, setIsLegalModalOpen] = useState(false)
   const [legalModalTab, setLegalModalTab] = useState<'privacy' | 'terms'>('privacy')
 
-  const { version } = useAppVersion('2.0.0')
+  const { version } = useAppVersion()
 
   const handleDownloadRelease = (release: BinaryRelease) => {
     showToast(

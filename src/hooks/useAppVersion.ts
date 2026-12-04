@@ -1,126 +1,110 @@
-import { useState, useEffect } from 'react'
+import { useSyncExternalStore } from 'react'
 
-const CACHE_KEY = 'zeroegress_app_version_cache'
-const CACHE_EXPIRY_MS = 10 * 60 * 1000 // 10 minutes
+const FALLBACK_VERSION = '3.2'
+const LAST_KNOWN_KEY = 'zeroegress_last_known_version'
 const RAW_PACKAGE_JSON_URL = 'https://raw.githubusercontent.com/Arka-124/ZeroEgress/main/package.json'
 
-interface CachedVersionData {
+export interface VersionState {
   version: string
-  timestamp: number
+  rawVersion: string
+  majorVersion: string
+  isLive: boolean
+  isLoading: boolean
 }
 
 export function formatVersionString(ver: string): string {
   const clean = ver.trim().replace(/^v/i, '')
-  return clean ? `v${clean}` : 'v2.0.0'
+  return clean ? `v${clean}` : `v${FALLBACK_VERSION}`
 }
 
-function getInitialCachedVersion(fallback: string): { version: string; isLive: boolean } {
-  try {
-    const cached = sessionStorage.getItem(CACHE_KEY)
-    if (cached) {
-      const parsed: CachedVersionData = JSON.parse(cached)
-      if (Date.now() - parsed.timestamp < CACHE_EXPIRY_MS && parsed.version) {
-        return {
-          version: formatVersionString(parsed.version),
-          isLive: true
-        }
-      }
-    }
-  } catch {
-    // Ignore sessionStorage read errors
-  }
+function buildState(raw: string, isLive: boolean, isLoading: boolean): VersionState {
+  const clean = raw.trim().replace(/^v/i, '') || FALLBACK_VERSION
+  const majorVersion = clean.split('.')[0] || FALLBACK_VERSION.split('.')[0]
   return {
-    version: formatVersionString(fallback),
-    isLive: false
-  }
-}
-
-export function useAppVersion(fallbackVersion = '2.0.0'): {
-  version: string
-  rawVersion: string
-  isLive: boolean
-  isLoading: boolean
-} {
-  const initial = getInitialCachedVersion(fallbackVersion)
-
-  const [version, setVersion] = useState<string>(initial.version)
-  const [isLive, setIsLive] = useState<boolean>(initial.isLive)
-  const [isLoading, setIsLoading] = useState<boolean>(false)
-
-  useEffect(() => {
-    let isMounted = true
-
-    // If already live from cache, do not re-fetch
-    try {
-      const cached = sessionStorage.getItem(CACHE_KEY)
-      if (cached) {
-        const parsed: CachedVersionData = JSON.parse(cached)
-        if (Date.now() - parsed.timestamp < CACHE_EXPIRY_MS && parsed.version) {
-          return
-        }
-      }
-    } catch {
-      // Continue to fetch
-    }
-
-    const fetchLiveVersion = async () => {
-      setIsLoading(true)
-      try {
-        const controller = new AbortController()
-        const timeoutId = setTimeout(() => controller.abort(), 4000)
-
-        const response = await fetch(RAW_PACKAGE_JSON_URL, {
-          signal: controller.signal,
-          headers: {
-            Accept: 'application/json'
-          }
-        })
-        clearTimeout(timeoutId)
-
-        if (!response.ok) {
-          throw new Error(`Failed to fetch package.json: ${response.status}`)
-        }
-
-        const data = await response.json()
-        if (data && typeof data.version === 'string' && data.version.trim()) {
-          const raw = data.version.trim()
-          const formatted = formatVersionString(raw)
-
-          if (isMounted) {
-            setVersion(formatted)
-            setIsLive(true)
-          }
-
-          try {
-            const cacheData: CachedVersionData = {
-              version: raw,
-              timestamp: Date.now()
-            }
-            sessionStorage.setItem(CACHE_KEY, JSON.stringify(cacheData))
-          } catch {
-            // sessionStorage write failure
-          }
-        }
-      } catch {
-        // Fallback gracefully on error
-      } finally {
-        if (isMounted) {
-          setIsLoading(false)
-        }
-      }
-    }
-
-    fetchLiveVersion()
-
-    return () => {
-      isMounted = false
-    }
-  }, [fallbackVersion])
-
-  return {
-    version,
-    rawVersion: version.replace(/^v/, ''),
+    version: `v${clean}`,
+    rawVersion: clean,
+    majorVersion,
     isLive,
     isLoading
   }
+}
+
+function readOfflineFallback(fallback: string): string {
+  try {
+    const saved = localStorage.getItem(LAST_KNOWN_KEY)
+    if (saved && saved.trim()) {
+      return saved.trim()
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return fallback
+}
+
+let currentState: VersionState = buildState(readOfflineFallback(FALLBACK_VERSION), false, true)
+let hasStartedFetch = false
+const listeners = new Set<() => void>()
+
+function emit() {
+  listeners.forEach((listener) => listener())
+}
+
+async function fetchLatestVersionOnce(): Promise<void> {
+  if (hasStartedFetch || typeof window === 'undefined') return
+  hasStartedFetch = true
+
+  try {
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), 5000)
+
+    // Always bypass browser & CDN caches so every page load gets the latest version from main
+    const cacheBustedUrl = `${RAW_PACKAGE_JSON_URL}?t=${Date.now()}`
+    const response = await fetch(cacheBustedUrl, {
+      signal: controller.signal,
+      cache: 'no-store',
+      headers: {
+        Accept: 'application/json'
+      }
+    })
+    clearTimeout(timeoutId)
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch package.json: ${response.status}`)
+    }
+
+    const data = await response.json()
+    if (data && typeof data.version === 'string' && data.version.trim()) {
+      const raw = data.version.trim()
+      currentState = buildState(raw, true, false)
+
+      try {
+        localStorage.setItem(LAST_KNOWN_KEY, raw)
+      } catch {
+        // Ignore storage write errors
+      }
+      emit()
+      return
+    }
+  } catch {
+    // Fall back to last known / default version when offline or unreachable
+  }
+
+  currentState = { ...currentState, isLoading: false }
+  emit()
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener)
+  void fetchLatestVersionOnce()
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+function getSnapshot(): VersionState {
+  return currentState
+}
+
+export function useAppVersion(): VersionState {
+  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
 }

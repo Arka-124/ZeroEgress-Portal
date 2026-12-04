@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useToast } from '../context/ToastContext'
 import { copyTextToClipboard } from '../utils/clipboard'
+import { useAppVersion } from '../hooks/useAppVersion'
 
 interface LicenseModalProps {
   isOpen: boolean
@@ -23,6 +24,7 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
   onClose
 }) => {
   const { showToast } = useToast()
+  const { majorVersion } = useAppVersion()
   const [mode, setMode] = useState<'checkout' | 'activation'>(initialMode)
   const [email, setEmail] = useState('')
   const [inputKey, setInputKey] = useState('')
@@ -62,7 +64,7 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
     if (clean.startsWith('ZE-') || clean.length >= 10) {
       setValidationResult({
         valid: true,
-        message: 'Valid Offline Ed25519 Signature. Entitlement: ZeroEgress Pro Perpetual v2.x (Multi-seat Personal)'
+        message: `Valid Offline Ed25519 Signature. Entitlement: ZeroEgress Pro Perpetual v${majorVersion}.x (Multi-seat Personal)`
       })
       showToast('License Key Validated', 'Cryptographic signature verified offline', 'success')
     } else {
@@ -231,7 +233,7 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-emerald-500/40 space-y-2 text-left">
               <div className="text-[10px] font-mono uppercase text-emerald-400 flex justify-between">
                 <span>ZeroEgress Pro License Key</span>
-                <span>v2.x Lifetime</span>
+                <span>v{majorVersion}.x Lifetime</span>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <code className="text-xs sm:text-sm font-mono font-bold text-white tracking-wider break-all">

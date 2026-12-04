@@ -10,6 +10,7 @@ import {
   ExternalLink
 } from 'lucide-react'
 import { PRICING_PLANS, WEB_APP_URL } from '../data/releases'
+import { useAppVersion } from '../hooks/useAppVersion'
 
 interface PricingSectionProps {
   onOpenCheckout: () => void
@@ -20,6 +21,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   onOpenCheckout,
   onOpenActivationGuide
 }) => {
+  const { majorVersion } = useAppVersion()
   return (
     <section id="pricing" className="py-16 sm:py-24 border-t border-zinc-800/80 bg-zinc-950/60 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -117,7 +119,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight flex items-center gap-2">
                     <span>{PRICING_PLANS[1].name}</span>
-                    <span className="text-emerald-400 text-xs font-mono font-normal">v2.x Lifetime</span>
+                    <span className="text-emerald-400 text-xs font-mono font-normal">v{majorVersion}.x Lifetime</span>
                   </h3>
                   <p className="text-xs text-zinc-400 mt-0.5">
                     {PRICING_PLANS[1].tagline}

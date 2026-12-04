@@ -21,7 +21,7 @@ const GitHubIcon = () => (
 )
 
 export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, onOpenLegalModal }) => {
-  const { version } = useAppVersion('2.0.0')
+  const { version } = useAppVersion()
 
   return (
     <footer className="border-t border-zinc-800 bg-[#09090b] text-zinc-400 pt-12 sm:pt-16 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1.5rem))] text-sm">
