@@ -135,27 +135,27 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1">
-                  <div className="font-semibold text-zinc-100">Video & Cinema Formats</div>
-                  <div className="text-zinc-400 font-mono">ProRes 422/4444, MP4 (H.264/H.265/AV1), MKV, MOV, WebM (VP9/AV1)</div>
-                  <div className="text-[11px] text-emerald-400 font-mono">Hardware: NVENC, VideoToolbox, QSV, VA-API</div>
+                  <div className="font-semibold text-zinc-100">Video</div>
+                  <div className="text-zinc-400 font-mono">MP4, WebM, MKV, MOV, AVI, WMV, FLV, 3GP, M4V, MPEG, TS, OGV, animated GIF</div>
+                  <div className="text-[11px] text-emerald-400 font-mono">Engine: FFmpeg. Desktop H.264 on NVIDIA, Intel, AMD or Apple GPUs</div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1">
                   <div className="font-semibold text-zinc-100">Documents & PDFs</div>
                   <div className="text-zinc-400 font-mono">PDF (Flatten, Sanitize, Strip Metadata), DOCX, XLSX, EPUB, TXT</div>
-                  <div className="text-[11px] text-emerald-400 font-mono">Engine: Local Poppler & Neural OCR</div>
+                  <div className="text-[11px] text-emerald-400 font-mono">Engine: pdf-lib, pdf.js &amp; Tesseract OCR</div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1">
-                  <div className="font-semibold text-zinc-100">High-Resolution Images</div>
-                  <div className="text-zinc-400 font-mono">AVIF, WebP, PNG, JPEG, SVG, TIFF, HEIC, RAW (CR3, ARW, NEF)</div>
-                  <div className="text-[11px] text-emerald-400 font-mono">Engine: libvips SIMD vectorizer</div>
+                  <div className="font-semibold text-zinc-100">Images</div>
+                  <div className="text-zinc-400 font-mono">PNG, JPEG, WebP, AVIF, GIF, BMP, ICO, TIFF; reads PSD, HEIC (where the system can decode it) and camera RAW (CR3, ARW, NEF)</div>
+                  <div className="text-[11px] text-emerald-400 font-mono">Engine: canvas, UTIF and a built-in PSD decoder</div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1">
-                  <div className="font-semibold text-zinc-100">Data & Datasets</div>
-                  <div className="text-zinc-400 font-mono">JSON, CSV, TSV, Parquet, SQLite, Zstandard (.zst), Gzip (.gz)</div>
-                  <div className="text-[11px] text-emerald-400 font-mono">Engine: Multi-threaded Rust stream engine</div>
+                  <div className="font-semibold text-zinc-100">Data & archives</div>
+                  <div className="text-zinc-400 font-mono">JSON, CSV, YAML, XLSX; ZIP, TAR, GZ (the desktop app adds 7z, RAR, ISO, ZST and more)</div>
+                  <div className="text-[11px] text-emerald-400 font-mono">Engine: fflate and 7-Zip (WebAssembly)</div>
                 </div>
               </div>
             </div>
@@ -172,7 +172,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
                 <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex items-start gap-3">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-zinc-200">Zero Analytics or Crashlytics:</strong> No bugsnag, no sentry, no google analytics, no segment pings. When an unexpected error occurs, a local crash dump is written to disk only.
+                    <strong className="text-zinc-200">Zero Analytics or Crashlytics:</strong> No Bugsnag, Sentry, Google Analytics or Segment. Errors are never reported anywhere: nothing about your usage leaves your device.
                   </div>
                 </div>
 

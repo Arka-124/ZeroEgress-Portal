@@ -4,14 +4,8 @@ import {
   ChevronDown, 
   ExternalLink, 
   ShieldCheck, 
-  HardDrive, 
-  Cpu, 
-  Network, 
   Check, 
   Sparkles, 
-  ArrowRight, 
-  Terminal, 
-  Activity,
   Zap
 } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
@@ -31,11 +25,6 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
   const releases = BINARY_RELEASES
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
-
-  // Interactive local pipeline simulator state
-  const [selectedPreset, setSelectedPreset] = useState<'video' | 'pdf' | 'archive'>('video')
-  const [isSimulating, setIsSimulating] = useState(false)
-  const [simProgress, setSimProgress] = useState(100)
 
   // Close dropdown when clicking outside or pressing Escape
   useEffect(() => {
@@ -65,23 +54,6 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
   // The parent starts the download of the file itself and shows a toast.
   const handleDownload = (release: BinaryRelease) => {
     onSelectRelease(release)
-  }
-
-  const triggerSimulation = () => {
-    if (isSimulating) return
-    setIsSimulating(true)
-    setSimProgress(0)
-    let p = 0
-    const interval = setInterval(() => {
-      p += 15
-      if (p >= 100) {
-        setSimProgress(100)
-        setIsSimulating(false)
-        clearInterval(interval)
-      } else {
-        setSimProgress(p)
-      }
-    }, 120)
   }
 
   return (
@@ -240,182 +212,38 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
 
         </div>
 
-        {/* Verifiable Local Pipeline Card (Interactive Developer Showcase) */}
-        <div className="mt-12 sm:mt-14 max-w-4xl mx-auto">
-          <div className="relative rounded-2xl bg-zinc-900/80 border border-zinc-800 p-1 shadow-2xl shadow-black/80">
-            {/* Header bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 px-3 sm:px-4 py-3 border-b border-zinc-800/80 bg-zinc-950/60 rounded-t-xl text-xs font-mono">
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="flex items-center gap-1.5 mr-1 shrink-0">
-                  <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                </div>
-                <BrandLogo size={16} />
-                <span className="text-zinc-400 font-medium truncate">zeroegress-runtime-{version}</span>
-                <span className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[10px] hidden sm:inline shrink-0">LOCAL ONLY</span>
+        {/* A real screenshot of the web app (docs/screenshots in the app repo), not a mock-up. */}
+        <figure className="mt-12 sm:mt-14 max-w-5xl mx-auto">
+          <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-1 shadow-2xl shadow-black/80">
+            <div className="flex items-center gap-2 px-3 sm:px-4 py-2.5 border-b border-zinc-800/80 bg-zinc-950/60 rounded-t-xl text-xs font-mono">
+              <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
               </div>
-
-              {/* Upload counter */}
-              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] sm:text-[11px]">
-                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">Uploads: 0 B</span>
-                </div>
-                <button
-                  onClick={triggerSimulation}
-                  disabled={isSimulating}
-                  className="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer flex items-center gap-1 text-[11px] sm:text-xs"
-                >
-                  <Activity className={`w-3 h-3 ${isSimulating ? 'animate-spin text-emerald-400' : 'text-zinc-400'}`} />
-                  <span>{isSimulating ? 'Processing...' : 'Run Pipeline'}</span>
-                </button>
-              </div>
+              <span className="flex-1 min-w-0 text-center truncate text-zinc-400">zero-egress.vercel.app</span>
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] shrink-0">
+                <ShieldCheck className="w-3.5 h-3.5" /> Uploads: 0 B
+              </span>
             </div>
-
-            {/* Interactive Test Configuration Tabs */}
-            <div className="p-3 sm:p-5 md:p-6 bg-zinc-950/40">
-              <div className="flex items-center gap-2 mb-4 overflow-x-auto scroll-touch pb-1.5 text-xs font-mono no-scrollbar">
-                <span className="text-zinc-500 mr-1 shrink-0 text-[11px] sm:text-xs">Workload Preset:</span>
-                <button
-                  onClick={() => setSelectedPreset('video')}
-                  className={`px-3 py-1.5 rounded-lg border transition-all cursor-pointer shrink-0 text-xs ${
-                    selectedPreset === 'video'
-                      ? 'bg-zinc-800 text-white border-zinc-600 font-medium'
-                      : 'bg-zinc-900/50 text-zinc-400 border-zinc-800 hover:text-zinc-200'
-                  }`}
-                >
-                  4K ProRes Transcode (4.2 GB)
-                </button>
-                <button
-                  onClick={() => setSelectedPreset('pdf')}
-                  className={`px-3 py-1.5 rounded-lg border transition-all cursor-pointer shrink-0 text-xs ${
-                    selectedPreset === 'pdf'
-                      ? 'bg-zinc-800 text-white border-zinc-600 font-medium'
-                      : 'bg-zinc-900/50 text-zinc-400 border-zinc-800 hover:text-zinc-200'
-                  }`}
-                >
-                  Neural OCR & Sanitize (850 MB)
-                </button>
-                <button
-                  onClick={() => setSelectedPreset('archive')}
-                  className={`px-3 py-1.5 rounded-lg border transition-all cursor-pointer shrink-0 text-xs ${
-                    selectedPreset === 'archive'
-                      ? 'bg-zinc-800 text-white border-zinc-600 font-medium'
-                      : 'bg-zinc-900/50 text-zinc-400 border-zinc-800 hover:text-zinc-200'
-                  }`}
-                >
-                  Batch Zstd Compress (12.4 GB)
-                </button>
-              </div>
-
-              {/* Pipeline Step Grid (Display Size Responsive: 1 col phone, 2 col tablet, 4 col desktop) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
-                {/* Step 1: Input */}
-                <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800/80 space-y-1.5 min-w-0">
-                  <div className="flex items-center justify-between text-zinc-500 text-xs font-mono">
-                    <span className="flex items-center gap-1.5">
-                      <HardDrive className="w-3.5 h-3.5 text-zinc-400 shrink-0" /> Source File
-                    </span>
-                    <span className="text-zinc-400">Step 1</span>
-                  </div>
-                  <div className="font-mono text-sm text-zinc-200 truncate font-semibold">
-                    {selectedPreset === 'video' && 'raw_4k_cinematic.mov'}
-                    {selectedPreset === 'pdf' && 'merger_nda_scanned.pdf'}
-                    {selectedPreset === 'archive' && 'database_dump_2026.sql'}
-                  </div>
-                  <div className="text-xs text-zinc-500 font-mono truncate">
-                    {selectedPreset === 'video' && 'Size: 4.21 GB • Read from disk'}
-                    {selectedPreset === 'pdf' && 'Size: 849.2 MB • Scanned 300DPI'}
-                    {selectedPreset === 'archive' && 'Size: 12.40 GB • Raw SQL Dump'}
-                  </div>
-                </div>
-
-                {/* Step 2: Local Hardware Engine */}
-                <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800/80 space-y-1.5 min-w-0">
-                  <div className="flex items-center justify-between text-zinc-500 text-xs font-mono">
-                    <span className="flex items-center gap-1.5">
-                      <Cpu className="w-3.5 h-3.5 text-sky-400 shrink-0" /> Acceleration
-                    </span>
-                    <span className="text-sky-400">Step 2</span>
-                  </div>
-                  <div className="font-mono text-sm text-zinc-200 truncate font-semibold">
-                    {selectedPreset === 'video' && 'NVENC / VideoToolbox'}
-                    {selectedPreset === 'pdf' && 'SIMD Neural OCR Vector'}
-                    {selectedPreset === 'archive' && 'Multi-threaded Zstd 16c'}
-                  </div>
-                  <div className="text-xs text-zinc-500 font-mono truncate">
-                    RAM Pinned: 48.2 MB
-                  </div>
-                </div>
-
-                {/* Step 3: Air-Gap Verification */}
-                <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-emerald-900/40 space-y-1.5 min-w-0">
-                  <div className="flex items-center justify-between text-zinc-500 text-xs font-mono">
-                    <span className="flex items-center gap-1.5">
-                      <Network className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Telemetry Egress
-                    </span>
-                    <span className="text-emerald-400">Step 3</span>
-                  </div>
-                  <div className="font-mono text-sm text-emerald-400 truncate font-semibold flex items-center gap-1">
-                    <Check className="w-4 h-4 shrink-0" /> 0.00 Bytes Egress
-                  </div>
-                  <div className="text-xs text-zinc-500 font-mono truncate">
-                    Socket state: CLOSED
-                  </div>
-                </div>
-
-                {/* Step 4: Output Destination */}
-                <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800/80 space-y-1.5 min-w-0">
-                  <div className="flex items-center justify-between text-zinc-500 text-xs font-mono">
-                    <span className="flex items-center gap-1.5">
-                      <HardDrive className="w-3.5 h-3.5 text-amber-400 shrink-0" /> Output Target
-                    </span>
-                    <span className="text-zinc-400">Step 4</span>
-                  </div>
-                  <div className="font-mono text-sm text-zinc-200 truncate font-semibold">
-                    {selectedPreset === 'video' && 'cinematic_prores.mov'}
-                    {selectedPreset === 'pdf' && 'merger_nda_sanitized.pdf'}
-                    {selectedPreset === 'archive' && 'database_2026.zst'}
-                  </div>
-                  <div className="text-xs text-emerald-400 font-mono truncate flex items-center gap-1">
-                    {simProgress === 100 ? 'Status: Ready on Disk' : `Processing: ${simProgress}%`}
-                  </div>
-                </div>
-              </div>
-
-              {/* Progress bar */}
-              <div className="mt-4 pt-3 border-t border-zinc-800/60 flex items-center justify-between gap-3 text-xs font-mono">
-                <div className="flex-1 bg-zinc-800/80 h-1.5 rounded-full overflow-hidden">
-                  <div 
-                    className="bg-emerald-400 h-full transition-all duration-200 rounded-full"
-                    style={{ width: `${simProgress}%` }}
-                  />
-                </div>
-                <span className="text-zinc-400 shrink-0 text-[11px] sm:text-xs">
-                  {simProgress === 100 ? 'Done, nothing uploaded' : `Streaming ${simProgress}%`}
-                </span>
-              </div>
-            </div>
-
-            {/* Source Build Snippet Footer */}
-            <div className="px-3 sm:px-4 py-2.5 bg-zinc-950/90 rounded-b-xl border-t border-zinc-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 text-xs font-mono text-zinc-500">
-              <div className="flex items-center gap-2 text-zinc-400 min-w-0">
-                <Terminal className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
-                <span className="text-zinc-500 shrink-0">$</span>
-                <span className="truncate">npm run build &amp;&amp; npm run tauri build</span>
-              </div>
-              <a 
-                href="#cli" 
-                className="hover:text-zinc-300 shrink-0 flex items-center gap-1 text-[11px] text-zinc-400 self-end sm:self-auto"
-              >
-                <span>Build &amp; Verify</span>
-                <ArrowRight className="w-3 h-3" />
-              </a>
-            </div>
-
+            <img
+              src="/screenshots/web-app-converter.png"
+              width={1440}
+              height={1060}
+              loading="lazy"
+              decoding="async"
+              className="block w-full h-auto rounded-b-xl"
+              alt="The ZeroEgress web app after converting four files in the browser: a PDF to Word, a PNG to WebP, a CSV to Excel and a Markdown file to PDF"
+            />
           </div>
-        </div>
+          <figcaption className="mt-3 text-center text-xs text-zinc-500">
+            The web app, converting four files inside the browser tab.{' '}
+            <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-white underline underline-offset-2">
+              Try it yourself
+            </a>{' '}
+            and watch your browser&rsquo;s Network tab stay empty.
+          </figcaption>
+        </figure>
 
       </div>
     </section>

@@ -65,14 +65,21 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     await assert.rejects(fs.access(path.join(PORTAL_ROOT, 'src/components/PricingSection.tsx')));
   });
 
-  await t.test('makes no air-gapped or certification claims, and shares a PNG link preview', async () => {
+  await t.test('makes no air-gapped, certification or made-up engine claims, and shares a PNG link preview', async () => {
     const html = await fs.readFile(path.join(PORTAL_ROOT, 'index.html'), 'utf8');
     assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\.png" \/>/);
     const files = ['index.html', 'src/data/releases.ts', 'src/components/Hero.tsx', 'src/components/Header.tsx', 'src/components/Footer.tsx', 'src/components/DocumentationModal.tsx', 'src/components/LegalModal.tsx', 'src/components/ChecksumsMatrix.tsx'];
     for (const file of files) {
       const src = await fs.readFile(path.join(PORTAL_ROOT, file), 'utf8');
       assert.equal(/air-gapped (file|core|local|&)|true air-gapped|SOC 2|ITAR/i.test(src), false, file);
+      // Engines and formats the app does not use or write, and the old simulated pipeline demo.
+      assert.equal(/Poppler|Neural OCR|crash dump|libvips|Parquet|SQLite|ProRes|RAM Pinned|Run Pipeline|SIMD/i.test(src), false, file);
     }
+    // The hero shows a real screenshot that ships with the site.
+    const hero = await fs.readFile(path.join(PORTAL_ROOT, 'src/components/Hero.tsx'), 'utf8');
+    const shot = hero.match(/src="\/(screenshots\/[^"]+\.png)"/)?.[1];
+    assert.ok(shot, 'hero screenshot');
+    await fs.access(path.join(PORTAL_ROOT, 'public', shot));
   });
 
   await t.test('states the web app limits, and claims bundled FFmpeg only once that release is published', () => {

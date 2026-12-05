@@ -339,7 +339,7 @@ export const COMPARISON_DATA: ComparisonItem[] = [
   },
   {
     category: 'Performance & Scale',
-    feature: 'Multi-threaded SIMD Vector Parallelism',
+    feature: 'Multi-core processing',
     webPwa: 'Browser Web Workers',
     nativePro: 'All CPU cores through native FFmpeg and Rust',
   },
