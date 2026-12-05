@@ -3,22 +3,38 @@ import {
   Download, 
   Search, 
   FileCheck,
-  MoveHorizontal 
+  MoveHorizontal,
+  Copy,
+  Check
 } from 'lucide-react'
-import { getBinaryReleases, tauriFileName } from '../data/releases'
+import { BINARY_RELEASES, CHECKSUMS_URL, RELEASE_VERSION } from '../data/releases'
 import type { BinaryRelease, PlatformKey } from '../types'
-import { useAppVersion } from '../hooks/useAppVersion'
+import { useToast } from '../context/ToastContext'
+import { copyTextToClipboard } from '../utils/clipboard'
 
 interface ChecksumsMatrixProps {
   onDownload: (release: BinaryRelease) => void
 }
 
 export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) => {
-  const { version } = useAppVersion()
-  const releases = getBinaryReleases(version)
+  const releases = BINARY_RELEASES
+  const version = `v${RELEASE_VERSION}`
+  const { showToast } = useToast()
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformKey | 'all'>('all')
   const [searchQuery, setSearchQuery] = useState('')
-  const [activeVerifyTab, setActiveVerifyTab] = useState<'windows' | 'unix' | 'gpg'>('windows')
+  const [activeVerifyTab, setActiveVerifyTab] = useState<'windows' | 'unix' | 'sums'>('windows')
+  const [copiedId, setCopiedId] = useState<string | null>(null)
+  const byId = (id: string) => releases.find((r) => r.id === id) ?? releases[0]
+  const winExe = byId('win-exe')
+  const macArm = byId('mac-arm64')
+  const appImage = byId('linux-appimage')
+
+  const copyHash = async (rel: BinaryRelease) => {
+    if (!(await copyTextToClipboard(rel.sha256))) return
+    setCopiedId(rel.id)
+    showToast('SHA-256 copied', rel.fileName, 'success')
+    setTimeout(() => setCopiedId(null), 2000)
+  }
 
   const filteredReleases = releases.filter((r) => {
     const matchesPlatform = selectedPlatform === 'all' || r.platform === selectedPlatform
@@ -48,8 +64,8 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
           </h2>
 
           <p className="text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed max-w-2xl mx-auto">
-            All production builds of ZeroEgress <span className="font-mono text-zinc-200">{version}</span> are deterministically compiled and signed. 
-            Verify the SHA-256 hash before running on air-gapped workstations.
+            The ZeroEgress <span className="font-mono text-zinc-200">{version}</span> installers, built in public by the release workflow on GitHub Actions.
+            Check the SHA-256 before running one on an air-gapped workstation.
           </p>
         </div>
 
@@ -126,9 +142,9 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
                 <tr className="border-b border-zinc-800 bg-zinc-950/80 text-xs font-mono uppercase tracking-wider text-zinc-400">
                   <th className="py-3.5 px-4 sm:px-6 font-semibold">Platform & Architecture</th>
                   <th className="py-3.5 px-4 sm:px-6 font-semibold">File Name</th>
-                  <th className="py-3.5 px-4 sm:px-6 font-semibold">Build</th>
-                  <th className="py-3.5 px-4 sm:px-6 font-semibold">Checksum Source</th>
-                  <th className="py-3.5 px-4 sm:px-6 font-semibold text-right">Action</th>
+                  <th className="py-3.5 px-4 sm:px-6 font-semibold">Size</th>
+                  <th className="py-3.5 px-4 sm:px-6 font-semibold">SHA-256</th>
+                  <th className="py-3.5 px-4 sm:px-6 font-semibold text-right">Download</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-800/60 text-xs font-mono">
@@ -171,14 +187,18 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
                           {rel.fileSize}
                         </td>
 
-                        {/* Checksum Source */}
+                        {/* SHA-256 of the uploaded file */}
                         <td className="py-3.5 sm:py-4 px-4 sm:px-6">
-                          <span
-                            className="font-mono text-zinc-400 bg-zinc-950 px-2 py-1 rounded border border-zinc-800/80 text-[11px] inline-block"
-                            title={rel.sha256}
+                          <button
+                            type="button"
+                            onClick={() => void copyHash(rel)}
+                            className="inline-flex items-center gap-1.5 font-mono text-zinc-400 hover:text-zinc-200 bg-zinc-950 px-2 py-1 rounded border border-zinc-800/80 text-[11px] cursor-pointer transition-colors"
+                            title={`${rel.sha256} (click to copy)`}
+                            aria-label={`Copy SHA-256 of ${rel.fileName}`}
                           >
-                            {rel.sha256}
-                          </span>
+                            <span>{rel.sha256.slice(0, 10)}…{rel.sha256.slice(-6)}</span>
+                            {copiedId === rel.id ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                          </button>
                         </td>
 
                         {/* Direct Download Link */}
@@ -206,7 +226,7 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4">
             <div className="flex items-center gap-2">
               <FileCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <h4 className="text-sm font-semibold text-white">How to Verify Signatures & Checksums</h4>
+              <h4 className="text-sm font-semibold text-white">How to check a download</h4>
             </div>
 
             {/* Platform tabs for verification commands */}
@@ -228,12 +248,12 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
                 macOS / Linux
               </button>
               <button
-                onClick={() => setActiveVerifyTab('gpg')}
+                onClick={() => setActiveVerifyTab('sums')}
                 className={`px-2.5 py-1 rounded transition-colors cursor-pointer shrink-0 min-h-[30px] ${
-                  activeVerifyTab === 'gpg' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-zinc-200'
+                  activeVerifyTab === 'sums' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
-                GPG Signature
+                SHA256SUMS.txt
               </button>
             </div>
           </div>
@@ -241,23 +261,23 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
           <div className="rounded-xl bg-zinc-950 border border-zinc-800/80 p-3 sm:p-4 font-mono text-xs text-zinc-300 overflow-x-auto scroll-touch">
             {activeVerifyTab === 'windows' && (
               <pre className="text-zinc-300 leading-relaxed">
-                <span className="text-zinc-500"># Verify SHA-256 hash in Windows PowerShell against SHA256SUMS.txt:</span>{'\n'}
-                <span className="text-emerald-400">Get-FileHash</span> .\{tauriFileName('nsis', version)} -Algorithm SHA256
+                <span className="text-zinc-500"># In the Downloads folder; prints True when the file is intact:</span>{'\n'}
+                (<span className="text-emerald-400">Get-FileHash</span> .\{winExe.fileName} -Algorithm SHA256).Hash -eq '{winExe.sha256}'
               </pre>
             )}
 
             {activeVerifyTab === 'unix' && (
               <pre className="text-zinc-300 leading-relaxed">
-                <span className="text-zinc-500"># macOS / Linux terminal verification:</span>{'\n'}
-                <span className="text-emerald-400">shasum</span> -a 256 {tauriFileName('dmg-arm64', version)}{'\n'}
-                <span className="text-zinc-500"># or on Linux:</span>{'\n'}
-                <span className="text-emerald-400">sha256sum</span> {tauriFileName('appimage', version)}
+                <span className="text-zinc-500"># macOS; prints OK when the file is intact:</span>{'\n'}
+                echo '{macArm.sha256}  {macArm.fileName}' | <span className="text-emerald-400">shasum</span> -a 256 -c{'\n'}
+                <span className="text-zinc-500"># Linux:</span>{'\n'}
+                echo '{appImage.sha256}  {appImage.fileName}' | <span className="text-emerald-400">sha256sum</span> -c
               </pre>
             )}
 
-            {activeVerifyTab === 'gpg' && (
+            {activeVerifyTab === 'sums' && (
               <pre className="text-zinc-300 leading-relaxed">
-                <span className="text-zinc-500"># Verify release checksums manifest from GitHub Releases:</span>{'\n'}
+                <span className="text-zinc-500"># Download </span><a href={CHECKSUMS_URL} className="text-emerald-400 underline underline-offset-2">SHA256SUMS.txt</a><span className="text-zinc-500"> next to the installers, then:</span>{'\n'}
                 <span className="text-emerald-400">sha256sum</span> -c SHA256SUMS.txt --ignore-missing
               </pre>
             )}

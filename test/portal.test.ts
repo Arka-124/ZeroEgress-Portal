@@ -11,13 +11,16 @@ import {
 import {
   APP_VERSION,
   BINARY_RELEASES,
-  BUNDLE_VERSION,
+  CHECKSUMS_URL,
   COMPARISON_DATA,
   PRICING_PLANS,
+  RELEASE_VERSION,
   VALUE_PILLARS,
   WEB_APP_URL,
-  getBinaryReleases,
+  formatFileSize,
+  tauriFileName,
 } from '../src/data/releases.ts';
+import { PUBLISHED_RELEASE } from '../src/data/publishedRelease.ts';
 import { detectUserOS } from '../src/utils/osDetection.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -61,20 +64,36 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     assert.equal(WEB_APP_URL, 'https://zeroegress.is-a.dev/');
     assert.match(APP_VERSION, /^v\d+\.\d+$/);
 
-    const releases = getBinaryReleases(APP_VERSION);
-    assert.ok(releases.length >= 4);
-    for (const rel of releases) {
-      // Names must match what tauri-action uploads, e.g. ZeroEgress_3.6.0_x64-setup.exe
-      assert.ok(rel.fileName.startsWith(`ZeroEgress_${BUNDLE_VERSION}_`), rel.fileName);
-      assert.notEqual(rel.platform, 'android' as string);
-    }
     assert.equal(BINARY_RELEASES.some((r) => (r.platform as string) === 'android'), false);
   });
 
+  await t.test('download rows are the files of the published release, with direct links and hashes', () => {
+    assert.equal(PUBLISHED_RELEASE.tag, `v${RELEASE_VERSION}`);
+    assert.match(RELEASE_VERSION, /^\d+\.\d+\.\d+$/);
+    // Every installer the release workflow builds is listed, Windows first.
+    assert.deepEqual(
+      BINARY_RELEASES.map((r) => r.id),
+      ['win-exe', 'win-msi', 'mac-arm64', 'mac-x64', 'linux-appimage', 'linux-deb']
+    );
+    const base = `https://github.com/Arka-124/ZeroEgress/releases/download/${PUBLISHED_RELEASE.tag}/`;
+    for (const rel of BINARY_RELEASES) {
+      const asset = PUBLISHED_RELEASE.assets.find((a) => a.name === rel.fileName);
+      assert.ok(asset, `${rel.fileName} is an uploaded file`);
+      assert.equal(rel.downloadUrl, base + encodeURIComponent(rel.fileName), 'downloads the file itself, not the releases page');
+      assert.equal(rel.sha256, asset.sha256);
+      assert.match(rel.sha256, /^[0-9a-f]{64}$/);
+      assert.equal(rel.fileSize, formatFileSize(asset.size));
+    }
+    assert.equal(BINARY_RELEASES[0].fileName, tauriFileName('nsis', RELEASE_VERSION));
+    assert.equal(CHECKSUMS_URL, `${base}SHA256SUMS.txt`);
+    assert.equal(formatFileSize(20813215), '19.8 MB');
+  });
+
   await t.test('detectUserOS defaults cleanly without browser window', () => {
-    const os = detectUserOS(APP_VERSION);
+    const os = detectUserOS();
     assert.equal(os.platform, 'windows');
-    assert.equal(os.defaultFileName, `ZeroEgress_${BUNDLE_VERSION}_x64-setup.exe`);
+    assert.equal(os.releaseId, 'win-exe');
+    assert.ok(BINARY_RELEASES.some((r) => r.id === os.releaseId));
   });
 
   await t.test('contains zero external Google Fonts, raw GitHub fetches, or stale ₹99/CLI claims', async () => {

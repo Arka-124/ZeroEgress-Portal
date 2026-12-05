@@ -17,7 +17,7 @@ import {
 import { BrandLogo } from './BrandLogo'
 import { detectUserOS } from '../utils/osDetection'
 import type { DetectedOS } from '../utils/osDetection'
-import { getBinaryReleases, WEB_APP_URL } from '../data/releases'
+import { BINARY_RELEASES, RELEASE_VERSION, WEB_APP_URL } from '../data/releases'
 import type { BinaryRelease } from '../types'
 import { useAppVersion } from '../hooks/useAppVersion'
 
@@ -27,8 +27,8 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
   const { version } = useAppVersion()
-  const detectedOS: DetectedOS = detectUserOS(version)
-  const releases = getBinaryReleases(version)
+  const detectedOS: DetectedOS = detectUserOS()
+  const releases = BINARY_RELEASES
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
@@ -59,10 +59,10 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
 
   // Find the primary release matching the detected OS
   const primaryRelease = releases.find(
-    (r) => r.fileName === detectedOS.defaultFileName
+    (r) => r.id === detectedOS.releaseId
   ) || releases.find((r) => r.platform === detectedOS.platform) || releases[0]
 
-  // The parent opens GitHub Releases and shows its own toast; nothing downloads from here.
+  // The parent starts the download of the file itself and shows a toast.
   const handleDownload = (release: BinaryRelease) => {
     onSelectRelease(release)
   }
@@ -159,7 +159,7 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
               {isDropdownOpen && (
                 <div className="absolute left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-auto sm:right-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-80 max-w-sm rounded-xl bg-zinc-900/98 border border-zinc-700/80 shadow-2xl shadow-black/90 backdrop-blur-xl p-2 z-50 animate-in fade-in slide-in-from-top-2 text-left">
                   <div className="px-3 py-2 text-[11px] font-mono uppercase tracking-wider text-zinc-500 border-b border-zinc-800 flex items-center justify-between">
-                    <span>Desktop Release Targets ({version})</span>
+                    <span>Desktop installers (v{RELEASE_VERSION})</span>
                     <span className="text-emerald-400 font-semibold">Open Source</span>
                   </div>
                   <div className="py-1 max-h-72 overflow-y-auto space-y-1 scroll-touch">

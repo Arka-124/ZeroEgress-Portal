@@ -1,23 +1,21 @@
 import type { PlatformKey } from '../types'
-import { APP_VERSION, tauriFileName } from '../data/releases.ts'
 
 export interface DetectedOS {
   platform: PlatformKey
   label: string
   sublabel: string
-  defaultFileName: string
+  /** id of the matching row in BINARY_RELEASES */
+  releaseId: string
   arch: string
 }
 
-export function detectUserOS(appVersion: string = APP_VERSION): DetectedOS {
-  const ver = appVersion
-
+export function detectUserOS(): DetectedOS {
   if (typeof window === 'undefined') {
     return {
       platform: 'windows',
       label: 'Windows',
       sublabel: 'Windows 10 / 11 (x64)',
-      defaultFileName: tauriFileName('nsis', ver),
+      releaseId: 'win-exe',
       arch: 'x64',
     }
   }
@@ -55,9 +53,7 @@ export function detectUserOS(appVersion: string = APP_VERSION): DetectedOS {
       platform: 'macos',
       label: 'macOS',
       sublabel: isAppleSilicon ? 'Apple Silicon (M1–M4)' : 'Apple Silicon & Intel',
-      defaultFileName: isAppleSilicon
-        ? tauriFileName('dmg-arm64', ver)
-        : tauriFileName('dmg-x64', ver),
+      releaseId: isAppleSilicon ? 'mac-arm64' : 'mac-x64',
       arch: isAppleSilicon ? 'arm64' : 'universal',
     }
   }
@@ -68,7 +64,7 @@ export function detectUserOS(appVersion: string = APP_VERSION): DetectedOS {
       platform: 'linux',
       label: 'Linux',
       sublabel: 'x86_64 (AppImage & Deb)',
-      defaultFileName: tauriFileName('appimage', ver),
+      releaseId: 'linux-appimage',
       arch: 'x86_64',
     }
   }
@@ -78,7 +74,7 @@ export function detectUserOS(appVersion: string = APP_VERSION): DetectedOS {
     platform: 'windows',
     label: 'Windows',
     sublabel: 'Windows 10 / 11 (64-bit)',
-    defaultFileName: tauriFileName('nsis', ver),
+    releaseId: 'win-exe',
     arch: 'x64',
   }
 }

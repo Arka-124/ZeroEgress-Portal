@@ -12,8 +12,16 @@ Official showcase and release portal for **ZeroEgress** desktop and web distribu
 ## ⚡ Core Architecture & Guarantees
 
 - **Zero Outbound Requests**: Self-hosted Geist & Geist Mono fonts (`@fontsource`), bundled release metadata, zero external version fetches, and zero analytics SDKs.
-- **Dynamic OS Detection**: Identifies Windows, macOS (Apple Silicon / Intel), and Linux visitors and points to the matching Tauri desktop release target on GitHub Releases.
-- **Release & Checksums Guide**: Searchable desktop release matrix with PowerShell (`Get-FileHash`) and Unix (`shasum` / `sha256sum`) verification commands against CI-generated `SHA256SUMS.txt`.
+- **Dynamic OS Detection**: Identifies Windows, macOS (Apple Silicon / Intel), and Linux visitors and downloads the matching desktop installer directly.
+- **Release & Checksums Matrix**: Every installer of the latest published release with its exact file name, size, SHA-256 and a direct download, plus ready-to-paste PowerShell (`Get-FileHash`) and Unix (`shasum` / `sha256sum`) checks. The data comes from `src/data/publishedRelease.ts`.
+
+### After publishing a desktop release
+
+```bash
+npm run sync-release   # rewrites src/data/publishedRelease.ts from the latest GitHub release and its SHA256SUMS.txt
+```
+
+Commit the result. The portal never calls GitHub at runtime; this script runs only on a developer machine.
 - **Offline Ed25519 Compliance Validator**: Verifies `ZE-PRO.<payload>.<signature>` keys client-side using WebCrypto RFC 8032 Ed25519 against the shared ZeroEgress root public key (`src/utils/rootPublicKey.json`).
 
 ---

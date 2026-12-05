@@ -8,6 +8,23 @@ export interface PlatformInfo {
   icon: 'windows' | 'apple' | 'linux'
 }
 
+/** One installer of the published GitHub release (see scripts/sync-release.mjs). */
+export interface PublishedAsset {
+  name: string
+  size: number
+  sha256: string
+  url: string
+}
+
+export interface PublishedRelease {
+  tag: string
+  version: string
+  publishedAt: string
+  pageUrl: string
+  checksumsUrl: string
+  assets: PublishedAsset[]
+}
+
 export interface BinaryRelease {
   id: string
   platform: PlatformKey

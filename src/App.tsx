@@ -12,7 +12,6 @@ import { Footer } from './components/Footer'
 import { LicenseModal } from './components/LicenseModal'
 import { DocumentationModal } from './components/DocumentationModal'
 import { LegalModal } from './components/LegalModal'
-import { GITHUB_RELEASES_URL } from './data/releases'
 import type { BinaryRelease } from './types'
 
 function PortalContent() {
@@ -23,13 +22,20 @@ function PortalContent() {
   const [isLegalModalOpen, setIsLegalModalOpen] = useState(false)
   const [legalModalTab, setLegalModalTab] = useState<'privacy' | 'terms'>('privacy')
 
+  // GitHub serves release files as attachments, so following the link downloads the file
+  // and the portal stays open.
   const handleDownloadRelease = (release: BinaryRelease) => {
+    const link = document.createElement('a')
+    link.href = release.downloadUrl
+    link.rel = 'noopener'
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
     showToast(
-      `Opening GitHub Releases for ${release.fileName}`,
-      'Official Tauri builds & SHA256SUMS are published on GitHub Releases (or build locally via npm run tauri build).',
-      'info'
+      `Downloading ${release.fileName} (${release.fileSize})`,
+      `SHA-256 ${release.sha256.slice(0, 12)}…${release.sha256.slice(-6)}: check it against the table under Downloads before installing.`,
+      'success'
     )
-    window.open(GITHUB_RELEASES_URL, '_blank', 'noopener,noreferrer')
   }
 
   const handleOpenActivationGuide = () => {
