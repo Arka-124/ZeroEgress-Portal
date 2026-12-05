@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
 import { useAppVersion } from '../hooks/useAppVersion'
+import { DESKTOP_BUNDLES_FFMPEG } from '../data/releases'
 
 interface DocumentationModalProps {
   isOpen: boolean
@@ -116,8 +117,8 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
               <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1.5 sm:space-y-2 text-xs font-mono overflow-x-auto scroll-touch">
                 <div className="text-emerald-400 font-semibold">// The ZeroEgress Execution Chain:</div>
                 <div>1. File read from the browser file picker or the local disk; nothing is uploaded</div>
-                <div>2. Processed by WebAssembly (browser) or Rust and system FFmpeg (desktop)</div>
-                <div>3. GPU encoders (NVENC, VideoToolbox, QuickSync) used when FFmpeg reports them</div>
+                <div>2. Processed by WebAssembly (browser) or Rust and {DESKTOP_BUNDLES_FFMPEG ? 'the bundled' : 'system'} FFmpeg (desktop)</div>
+                <div>3. {DESKTOP_BUNDLES_FFMPEG ? 'GPU H.264 encoders (NVENC, Quick Sync, AMF, VideoToolbox) used when a test encode works' : 'GPU encoders (NVENC, VideoToolbox, QuickSync) used when FFmpeg reports them'}</div>
                 <div>4. Result saved to a local path or downloaded from an in-memory blob URL</div>
                 <div>5. Content-Security-Policy (default-src 'self') blocks requests to any other origin</div>
               </div>

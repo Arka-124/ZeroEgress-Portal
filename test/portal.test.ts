@@ -13,13 +13,16 @@ import {
   BINARY_RELEASES,
   CHECKSUMS_URL,
   COMPARISON_DATA,
+  DESKTOP_BUNDLES_FFMPEG,
   PRICING_PLANS,
   RELEASE_VERSION,
   SHOW_PRICING,
   VALUE_PILLARS,
+  WEB_APP_LIMITS,
   WEB_APP_URL,
   formatFileSize,
   tauriFileName,
+  versionAtLeast,
 } from '../src/data/releases.ts';
 import { PUBLISHED_RELEASE } from '../src/data/publishedRelease.ts';
 import { detectUserOS } from '../src/utils/osDetection.ts';
@@ -101,6 +104,23 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
         assert.ok(src.slice(Math.max(0, at - 120), at + line.length).includes('SHOW_PRICING'), `${file}: ${line.trim()}`);
       }
     }
+  });
+
+  await t.test('states the web app limits, and claims bundled FFmpeg only once that release is published', () => {
+    assert.deepEqual(WEB_APP_LIMITS, { maxFileSize: '512 MB', maxVideo: '720p', maxFiles: 20 });
+    const size = COMPARISON_DATA.find((c) => c.feature === 'Maximum Single File Size');
+    assert.equal(size?.webPwa, '512 MB per file, 20 files at a time');
+    assert.ok(COMPARISON_DATA.some((c) => c.feature === 'Video Output Resolution' && String(c.webPwa).includes('720p')));
+
+    assert.equal(versionAtLeast('3.8.0', '3.9.0'), false);
+    assert.equal(versionAtLeast('3.9.0', '3.9.0'), true);
+    assert.equal(versionAtLeast('3.10.0', '3.9.0'), true);
+    assert.equal(versionAtLeast('4.0', '3.9.0'), true);
+    assert.equal(DESKTOP_BUNDLES_FFMPEG, versionAtLeast(RELEASE_VERSION, '3.9.0'));
+
+    const copy = JSON.stringify({ VALUE_PILLARS, COMPARISON_DATA, PRICING_PLANS });
+    assert.equal(copy.includes('FFmpeg included'), DESKTOP_BUNDLES_FFMPEG);
+    assert.equal(copy.includes('~2 GB'), false, 'the old web size claim is gone');
   });
 
   await t.test('detectUserOS defaults cleanly without browser window', () => {

@@ -1,7 +1,7 @@
 import type { BinaryRelease, FeaturePillar, ComparisonItem, PricingPlan } from '../types'
 import { PUBLISHED_RELEASE } from './publishedRelease.ts'
 
-export const APP_VERSION = 'v3.8'
+export const APP_VERSION = 'v3.9'
 
 /**
  * Tauri bundles use the three-part version from tauri.conf.json (3.6 -> 3.6.0),
@@ -42,6 +42,24 @@ export const SHOW_PRICING = false
 /** The newest published desktop release; may trail APP_VERSION until its installers are out. */
 export const RELEASE_VERSION = PUBLISHED_RELEASE.version
 export const CHECKSUMS_URL = PUBLISHED_RELEASE.checksumsUrl
+
+/** Limits of the web app, as src/engine/webLimits.ts in the app sets them. The desktop app has none. */
+export const WEB_APP_LIMITS = { maxFileSize: '512 MB', maxVideo: '720p', maxFiles: 20 } as const
+
+export function versionAtLeast(version: string, minimum: string): boolean {
+  const a = toBundleVersion(version).split('.').map(Number)
+  const b = toBundleVersion(minimum).split('.').map(Number)
+  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]
+  return true
+}
+
+/**
+ * Installers carry their own FFmpeg (and test GPU encoders with a real encode) from v3.9.0 on.
+ * Copy about the desktop app follows the published release, so it never promises more than the
+ * download buttons deliver.
+ */
+export const DESKTOP_BUNDLES_FFMPEG = versionAtLeast(RELEASE_VERSION, '3.9.0')
+const DESKTOP_FFMPEG = DESKTOP_BUNDLES_FFMPEG ? 'the FFmpeg included with the app' : 'your system FFmpeg'
 
 export function formatFileSize(bytes: number): string {
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
@@ -167,14 +185,14 @@ export const VALUE_PILLARS: FeaturePillar[] = [
     id: 'bypass-limits',
     badge: 'Scale Without Bounds',
     title: 'Desktop Disk Streaming',
-    tagline: 'Process multi-gigabyte media and files natively without browser WASM heap limits.',
-    description: 'Web browsers enforce WebAssembly memory limits on large inputs. The Tauri Rust desktop app reads and processes files directly from local disk via native FFmpeg and Rust pipelines.',
+    tagline: 'Quick jobs in the browser; no size, count or resolution limit in the desktop app.',
+    description: `The web app works inside one browser tab, so it opens files up to ${WEB_APP_LIMITS.maxFileSize}, takes ${WEB_APP_LIMITS.maxFiles} at a time and saves video at up to ${WEB_APP_LIMITS.maxVideo}. The Tauri desktop app streams files to disk and converts them with ${DESKTOP_FFMPEG}, keeping 4K as 4K, with no size or count limit.`,
     stats: [
-      { label: 'Web PWA Scope', value: 'In-Browser RAM' },
-      { label: 'Desktop I/O', value: 'Direct Disk Path' },
+      { label: 'Web app', value: `${WEB_APP_LIMITS.maxFileSize} · ${WEB_APP_LIMITS.maxVideo}` },
+      { label: 'Desktop app', value: 'No limit' },
       { label: 'Server Uploads', value: '0 bytes' }
     ],
-    codeSnippet: '// Tauri IPC: invoke("execute_native_conversion", { operation: "media_transcode", input_path })\n[i] Streams via native system FFmpeg / Rust crates',
+    codeSnippet: 'invoke("media_job_run", { jobId, options: { targetFormat: "mp4" } })\n[i] Read from disk by native FFmpeg; source resolution kept',
     icon: 'Cpu'
   },
   {
@@ -182,7 +200,7 @@ export const VALUE_PILLARS: FeaturePillar[] = [
     badge: 'Native Workflow',
     title: 'Watch Folders',
     tagline: 'Drop files into a folder and find them converted in another.',
-    description: 'Point the desktop app at an input and an output folder and pick a rule. Each file is converted as soon as it finishes copying in: images to lossless WebP, images with their EXIF/XMP/ICC metadata stripped, or video and audio to MP3 through your system FFmpeg. A live log shows every file, and nothing leaves the machine.',
+    description: `Point the desktop app at an input and an output folder and pick a rule. Each file is converted as soon as it finishes copying in: images to lossless WebP, images with their EXIF/XMP/ICC metadata stripped, or video and audio to MP3 through ${DESKTOP_FFMPEG}. A live log shows every file, and nothing leaves the machine.`,
     stats: [
       { label: 'Rules', value: 'WebP / Strip / MP3' },
       { label: 'Trigger', value: 'File finished copying' },
@@ -195,14 +213,18 @@ export const VALUE_PILLARS: FeaturePillar[] = [
     id: 'hardware-acceleration',
     badge: 'Native Silicon Speed',
     title: 'Hardware Acceleration',
-    tagline: 'Uses the GPU video encoders your system FFmpeg reports.',
-    description: 'In the browser, video runs in a single WebAssembly worker. The desktop app hands media to your installed FFmpeg instead, using every CPU core and the hardware encoder it finds: NVIDIA NVENC, Apple VideoToolbox, or Intel QuickSync, with multi-threaded libx264 as the fallback. If FFmpeg is missing, the app says so and how to install it.',
+    tagline: DESKTOP_BUNDLES_FFMPEG
+      ? 'Encodes H.264 on your GPU when a test encode shows it works.'
+      : 'Uses the GPU video encoders your system FFmpeg reports.',
+    description: DESKTOP_BUNDLES_FFMPEG
+      ? 'In the browser, video runs in a single WebAssembly worker. The desktop app hands media to the FFmpeg included with it, using every CPU core, and tries each hardware H.264 encoder with a short test encode: NVIDIA NVENC, Intel Quick Sync and AMD AMF on Windows, VideoToolbox on Apple silicon. If none works, or one refuses a file, multi-threaded libx264 does the job.'
+      : 'In the browser, video runs in a single WebAssembly worker. The desktop app hands media to your installed FFmpeg instead, using every CPU core and the hardware encoder it finds: NVIDIA NVENC, Apple VideoToolbox, or Intel QuickSync, with multi-threaded libx264 as the fallback. If FFmpeg is missing, the app says so and how to install it.',
     stats: [
-      { label: 'GPU Encoders', value: 'NVENC / VideoToolbox / QSV' },
-      { label: 'Detection', value: 'Automatic' },
+      { label: 'GPU Encoders', value: DESKTOP_BUNDLES_FFMPEG ? 'NVENC / QSV / AMF / VideoToolbox' : 'NVENC / VideoToolbox / QSV' },
+      { label: 'Detection', value: DESKTOP_BUNDLES_FFMPEG ? 'Test encode' : 'Automatic' },
       { label: 'Fallback', value: 'libx264 (CPU)' }
     ],
-    codeSnippet: 'invoke("get_system_capabilities")\n{ ffmpeg_cli_available: true, headless_browser_available: true,\n  hardware_acceleration: { nvenc: true, best_encoder: "h264_nvenc (NVIDIA NVENC GPU)" } }',
+    codeSnippet: 'invoke("get_system_capabilities")\n{ ffmpeg_cli_available: true, headless_browser_available: true,\n  hardware_acceleration: { nvenc: true, best_encoder: "h264_nvenc (NVIDIA GPU)" } }',
     icon: 'Zap'
   }
 ]
@@ -217,8 +239,8 @@ export const COMPARISON_DATA: ComparisonItem[] = [
   {
     category: 'Tools',
     feature: 'Universal Converter',
-    webPwa: '114 formats, about 1,700 conversion pairs',
-    nativePro: 'Same formats; large media through system FFmpeg',
+    webPwa: `114 formats, about 1,700 conversion pairs; files up to ${WEB_APP_LIMITS.maxFileSize}`,
+    nativePro: DESKTOP_BUNDLES_FFMPEG ? 'Same formats, no size limit; FFmpeg included' : 'Same formats; large media through system FFmpeg',
   },
   {
     category: 'Tools',
@@ -256,15 +278,22 @@ export const COMPARISON_DATA: ComparisonItem[] = [
   {
     category: 'Performance & Scale',
     feature: 'Maximum Single File Size',
-    webPwa: '~2 GB (Browser WebAssembly memory ceiling)',
-    nativePro: 'No browser memory cap (FFmpeg reads files from disk)',
-    tooltip: 'Web browsers enforce 2GB WebAssembly memory buffer limits. Native FFmpeg jobs read and write files by path.'
+    webPwa: `${WEB_APP_LIMITS.maxFileSize} per file, ${WEB_APP_LIMITS.maxFiles} files at a time`,
+    nativePro: 'No limit (files are streamed to disk)',
+    tooltip: 'The web app keeps each file in browser memory, so it caps size and count to stay responsive. The desktop app hands files to native FFmpeg on disk.'
+  },
+  {
+    category: 'Performance & Scale',
+    feature: 'Video Output Resolution',
+    webPwa: `Up to ${WEB_APP_LIMITS.maxVideo} (larger video is scaled down)`,
+    nativePro: 'Source resolution kept (4K stays 4K)',
+    tooltip: 'Re-encoding 1080p or 4K on single-threaded WebAssembly takes many minutes, so the web app scales video to 720p. Lossless trims keep the source in both.'
   },
   {
     category: 'Performance & Scale',
     feature: 'Hardware Video & Media Acceleration',
     webPwa: 'In-browser WebAssembly worker',
-    nativePro: 'NVENC, Apple VideoToolbox, Intel QSV, VA-API',
+    nativePro: DESKTOP_BUNDLES_FFMPEG ? 'NVENC, Intel Quick Sync, AMD AMF, Apple VideoToolbox' : 'NVENC, Apple VideoToolbox, Intel QSV',
   },
   {
     category: 'Performance & Scale',
@@ -290,7 +319,7 @@ export const COMPARISON_DATA: ComparisonItem[] = [
     category: 'OS Integration',
     feature: 'Tauri Native Rust Backend',
     webPwa: false,
-    nativePro: 'Compiled Rust IPC + native system FFmpeg execution',
+    nativePro: DESKTOP_BUNDLES_FFMPEG ? 'Compiled Rust IPC + bundled native FFmpeg' : 'Compiled Rust IPC + native system FFmpeg execution',
   },
   {
     category: 'Licensing & Updates',
@@ -330,9 +359,9 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Windows (.exe/.msi), macOS (.dmg), and Linux (.AppImage/.deb) CI builds',
       '"Open in ZeroEgress" context-menu scripts in src-tauri/scripts/',
       'Direct local disk processing without browser WASM heap caps',
-      'Native FFmpeg hardware acceleration detection (NVENC / VideoToolbox / QSV)',
+      DESKTOP_BUNDLES_FFMPEG ? 'FFmpeg included: nothing else to install for audio and video' : 'Native FFmpeg hardware acceleration detection (NVENC / VideoToolbox / QSV)',
       'Watch Folders: images to WebP, metadata strip, media to MP3',
-      'Explains how to install FFmpeg or a headless browser when one is missing',
+      DESKTOP_BUNDLES_FFMPEG ? 'GPU H.264 encoding checked with a test encode (NVENC / QSV / AMF / VideoToolbox)' : 'Explains how to install FFmpeg or a headless browser when one is missing',
       'Strict Tauri CSP blocking inline scripts and external origins',
       'Offline Ed25519 compliance attestation & JSON/HTML audit export',
       '100% Free & Open Source — build from source or download from GitHub Releases'
