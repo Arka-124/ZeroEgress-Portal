@@ -120,8 +120,8 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
 
           {/* Subheading with ground truth clarity */}
           <p className="text-base sm:text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed px-2">
-            Convert, merge, sanitize, and process files locally with{' '}
-            <span className="text-zinc-200 font-medium">zero server uploads</span>. 
+            36 PDF tools and 114 file formats, the work of an online PDF suite and a cloud converter, run locally with{' '}
+            <span className="text-zinc-200 font-medium">zero server uploads</span>, plus verified redaction, workflows and processing receipts you can check.
             Both the Web PWA and Tauri Desktop suite are <span className="text-emerald-400 font-medium">100% Free &amp; Open Source</span>.
           </p>
 

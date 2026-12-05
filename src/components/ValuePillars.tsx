@@ -7,7 +7,9 @@ import {
   Copy, 
   Check, 
   Terminal,
-  ArrowUpRight
+  ArrowUpRight,
+  LayoutGrid,
+  ReceiptText
 } from 'lucide-react'
 import { VALUE_PILLARS } from '../data/releases'
 import { useToast } from '../context/ToastContext'
@@ -37,6 +39,10 @@ export const ValuePillars: React.FC = () => {
         return <Layers className="w-5 h-5 text-violet-400" />
       case 'Zap':
         return <Zap className="w-5 h-5 text-amber-400" />
+      case 'LayoutGrid':
+        return <LayoutGrid className="w-5 h-5 text-red-400" />
+      case 'ReceiptText':
+        return <ReceiptText className="w-5 h-5 text-emerald-400" />
       default:
         return <ShieldCheck className="w-5 h-5 text-emerald-400" />
     }

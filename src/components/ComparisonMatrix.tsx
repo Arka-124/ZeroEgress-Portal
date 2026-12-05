@@ -14,7 +14,7 @@ import { COMPARISON_DATA, WEB_APP_URL } from '../data/releases'
 export const ComparisonMatrix: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All')
 
-  const categories = ['All', 'Privacy & Security', 'Performance & Scale', 'OS Integration', 'Licensing & Updates']
+  const categories = ['All', 'Tools', 'Privacy & Security', 'Performance & Scale', 'OS Integration', 'Licensing & Updates']
 
   const filteredData = activeCategory === 'All' 
     ? COMPARISON_DATA 

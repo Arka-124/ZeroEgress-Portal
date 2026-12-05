@@ -95,6 +95,9 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
 
   await t.test('describes shipped features only, without unmeasured benchmarks', () => {
     assert.ok(VALUE_PILLARS.some((p) => p.id === 'watch-folders'));
+    assert.ok(VALUE_PILLARS.some((p) => p.id === 'all-in-one'));
+    assert.ok(VALUE_PILLARS.some((p) => p.id === 'receipts'));
+    assert.ok(COMPARISON_DATA.some((c) => c.category === 'Tools'));
     const copy = JSON.stringify({ VALUE_PILLARS, COMPARISON_DATA, PRICING_PLANS });
     for (const claim of ['18x', '10,000 files', 'Unlimited', 'AVX-512', 'Instant Convert']) {
       assert.equal(copy.includes(claim), false, `unverified claim: ${claim}`);

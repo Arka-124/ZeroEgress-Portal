@@ -1,6 +1,6 @@
 import type { BinaryRelease, FeaturePillar, ComparisonItem, PricingPlan } from '../types'
 
-export const APP_VERSION = 'v3.7'
+export const APP_VERSION = 'v3.8'
 
 /**
  * Tauri bundles use the three-part version from tauri.conf.json (3.6 -> 3.6.0),
@@ -140,6 +140,34 @@ export const VALUE_PILLARS: FeaturePillar[] = [
     icon: 'ShieldCheck'
   },
   {
+    id: 'all-in-one',
+    badge: 'One Suite, Offline',
+    title: 'PDF Studio + Universal Converter',
+    tagline: 'Every tool of an online PDF suite and a cloud converter, without the upload.',
+    description: 'PDF Studio has 36 tools: merge, split, organize, crop, page numbers, compress, repair, OCR, Office and image conversion both ways, PDF/A, edit, sign, forms, watermark, protect, unlock and compare. The Universal Converter reads 114 formats, from HEIC and PSD to 7z, RAR and EPUB, with about 1,700 conversion pairs. Everything runs in WebAssembly on your device.',
+    stats: [
+      { label: 'PDF tools', value: '36' },
+      { label: 'Formats', value: '114' },
+      { label: 'Uploads', value: '0' }
+    ],
+    codeSnippet: 'PDF Studio → Organize · Optimize · Convert to PDF · Convert from PDF\n             Edit & sign · Security · Intelligence & automation\nUniversal Converter → 9 categories, ~1,700 format pairs',
+    icon: 'LayoutGrid'
+  },
+  {
+    id: 'receipts',
+    badge: 'Only in ZeroEgress',
+    title: 'Verified Redaction & Processing Receipts',
+    tagline: 'Proof of what happened to a file, not just a promise.',
+    description: 'Redaction removes words and personal data (emails, phone and card numbers, IBAN, Aadhaar, PAN, SSN) from the page content, then re-reads the result to prove nothing is left. Every job can produce a receipt with the SHA-256 of each input and output, the settings (never passwords) and the number of network requests made while it ran. Verify a receipt shows whether a file is exactly what a job produced, and whether the receipt was edited. Workflows chain 22 steps into recipes for whole batches, and offline summaries need no AI service.',
+    stats: [
+      { label: 'Redaction', value: 'Re-read & verified' },
+      { label: 'Receipts', value: 'SHA-256 per file' },
+      { label: 'Workflow steps', value: '22' }
+    ],
+    codeSnippet: '{ "tool": "Redact PDF", "network": { "externalRequests": 0 },\n  "inputs":  [{ "name": "contract.pdf", "sha256": "9f2c…" }],\n  "outputs": [{ "name": "contract-redacted.pdf", "sha256": "41ab…" }] }',
+    icon: 'ReceiptText'
+  },
+  {
     id: 'bypass-limits',
     badge: 'Scale Without Bounds',
     title: 'Desktop Disk Streaming',
@@ -184,6 +212,31 @@ export const VALUE_PILLARS: FeaturePillar[] = [
 ]
 
 export const COMPARISON_DATA: ComparisonItem[] = [
+  {
+    category: 'Tools',
+    feature: 'PDF Studio (merge, split, OCR, Office conversion, edit, sign, forms, PDF/A, compare…)',
+    webPwa: '36 tools in the browser',
+    nativePro: 'The same 36 tools in the desktop app',
+  },
+  {
+    category: 'Tools',
+    feature: 'Universal Converter',
+    webPwa: '114 formats, about 1,700 conversion pairs',
+    nativePro: 'Same formats; large media through system FFmpeg',
+  },
+  {
+    category: 'Tools',
+    feature: 'Verified redaction of words and personal data',
+    webPwa: 'Removed from page content, then re-read to prove it',
+    nativePro: 'Same, in the desktop app',
+  },
+  {
+    category: 'Tools',
+    feature: 'Workflows & processing receipts',
+    webPwa: '22-step recipes on batches; SHA-256 receipts you can verify',
+    nativePro: 'Same, plus Watch Folders',
+    tooltip: 'A receipt lists the SHA-256 of every input and output and the network requests made while the job ran.'
+  },
   {
     category: 'Privacy & Security',
     feature: 'Web Utility Suite Access (Images, PDFs, Media, Hashes)',
@@ -257,7 +310,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     tagline: '100% Free Forever. Zero paywalls, zero accounts, zero limits.',
     price: '₹0',
     period: 'Free & Open Source',
-    description: 'Every utility (Universal Converter, PDF Studio, Metadata Stripper, Media Studio, Hashes & Data, Spreadsheets, Archives) runs locally in your browser with bundled WASM assets.',
+    description: 'Every utility (Universal Converter, the 36-tool PDF Studio, Workflows and receipts, Metadata Stripper, Media Studio, Hashes & Data, Spreadsheets, Archives) runs locally in your browser with bundled WASM assets.',
     features: [
       '100% Free forever with ZERO paywalls',
       'Zero accounts, logins, or tracking required',

@@ -35,7 +35,7 @@ export interface FeaturePillar {
 
 export interface ComparisonItem {
   feature: string
-  category: 'Privacy & Security' | 'Performance & Scale' | 'OS Integration' | 'Licensing & Updates'
+  category: 'Tools' | 'Privacy & Security' | 'Performance & Scale' | 'OS Integration' | 'Licensing & Updates'
   webPwa: string | boolean
   nativePro: string | boolean
   tooltip?: string
