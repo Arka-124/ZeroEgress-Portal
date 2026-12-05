@@ -65,8 +65,18 @@ export const ChecksumsMatrix: React.FC<ChecksumsMatrixProps> = ({ onDownload }) 
 
           <p className="text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed max-w-2xl mx-auto">
             The ZeroEgress <span className="font-mono text-zinc-200">{version}</span> installers, built in public by the release workflow on GitHub Actions.
-            Check the SHA-256 before running one on an air-gapped workstation.
+            Check the SHA-256 before installing.
           </p>
+          <div className="text-left max-w-2xl mx-auto p-4 rounded-xl border border-amber-900/60 bg-amber-950/20 text-xs sm:text-sm text-zinc-300 space-y-1.5">
+            <p className="font-semibold text-amber-300">The installers are not code-signed yet</p>
+            <p>
+              <span className="text-zinc-100 font-medium">Windows:</span> SmartScreen may say it protected your PC. Click <span className="font-mono">More info</span>, then <span className="font-mono">Run anyway</span>.{' '}
+              <span className="text-zinc-100 font-medium">macOS:</span> if it says the app can&apos;t be verified, open <span className="font-mono">System Settings → Privacy &amp; Security</span> and click <span className="font-mono">Open Anyway</span>.
+            </p>
+            <p className="text-zinc-400">
+              Signing certificates cost money; until then, compare the file&apos;s SHA-256 with the table below (<span className="font-mono">Get-FileHash</span> on Windows, <span className="font-mono">shasum -a 256</span> on macOS and Linux). The installers are built in public by GitHub Actions from the source code.
+            </p>
+          </div>
         </div>
 
         {/* Filter Tabs & Search Bar */}

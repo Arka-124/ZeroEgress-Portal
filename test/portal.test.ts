@@ -1,22 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  ROOT_PUBLIC_KEY_HEX,
-  verifyPortalLicenseKey,
-} from '../src/utils/licenseVerifier.ts';
 import {
   APP_VERSION,
   BINARY_RELEASES,
   CHECKSUMS_URL,
   COMPARISON_DATA,
   DESKTOP_BUNDLES_FFMPEG,
-  PRICING_PLANS,
   RELEASE_VERSION,
-  SHOW_PRICING,
   VALUE_PILLARS,
   WEB_APP_LIMITS,
   WEB_APP_URL,
@@ -31,39 +24,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORTAL_ROOT = path.resolve(__dirname, '..');
 
 test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) => {
-  await t.test('verifies Ed25519 keys strictly and rejects legacy/forged formats', async () => {
-    assert.equal(ROOT_PUBLIC_KEY_HEX.length, 64);
-    assert.notEqual(
-      ROOT_PUBLIC_KEY_HEX,
-      '077aa4b7fc3a0e4eee848f5a74f885545ab50b96fe8c97bf8f92a90edcdac624',
-      'Rotated public key must not match old leaked key'
-    );
-
-    const badFormat = await verifyPortalLicenseKey('ZE-9842-PRO-LOCAL-AIRGAP');
-    assert.equal(badFormat.valid, false);
-    assert.equal(badFormat.status, 'malformed');
-
-    // Sign a test key with an unauthorized ephemeral keypair and verify rejection
-    const { privateKey } = crypto.generateKeyPairSync('ed25519');
-    const payload = Buffer.from(
-      JSON.stringify({
-        id: 'lic_rogue',
-        licensee: 'Rogue User',
-        tier: 'pro',
-        issuedAt: '2026-12-01T00:00:00Z',
-        expiresAt: null,
-        entitlements: ['vector_pdf_redaction'],
-        airGappedVerified: true,
-      })
-    );
-    const sig = crypto.sign(null, payload, privateKey);
-    const rogueKey = `ZE-PRO.${payload.toString('base64url')}.${sig.toString('base64url')}`;
-
-    const badSig = await verifyPortalLicenseKey(rogueKey);
-    assert.equal(badSig.valid, false);
-    assert.equal(badSig.status, 'invalid_signature');
-  });
-
   await t.test('links the live web app and a synced version', () => {
     // zeroegress.is-a.dev was never registered and redirects to is-a.dev's "available" page.
     assert.equal(WEB_APP_URL, 'https://zero-egress.vercel.app/');
@@ -94,15 +54,24 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     assert.equal(formatFileSize(20813215), '19.8 MB');
   });
 
-  await t.test('hides the Pricing section and every link to it while everything is free', async () => {
-    assert.equal(SHOW_PRICING, false);
+  await t.test('has no pricing section, demo checkout or license validator', async () => {
     for (const file of ['src/App.tsx', 'src/components/Header.tsx', 'src/components/Footer.tsx']) {
       const src = await fs.readFile(path.join(PORTAL_ROOT, file), 'utf8');
-      for (const line of src.split(/\r?\n/).filter((l) => l.includes('#pricing') || l.includes('<PricingSection'))) {
-        // Every remaining reference sits behind the switch (same line or the line above).
-        const at = src.indexOf(line);
-        assert.ok(src.slice(Math.max(0, at - 120), at + line.length).includes('SHOW_PRICING'), `${file}: ${line.trim()}`);
+      for (const gone of ['#pricing', 'PricingSection', 'LicenseModal', 'onOpenLicenseModal']) {
+        assert.equal(src.includes(gone), false, `${file} still mentions ${gone}`);
       }
+    }
+    await assert.rejects(fs.access(path.join(PORTAL_ROOT, 'src/components/LicenseModal.tsx')));
+    await assert.rejects(fs.access(path.join(PORTAL_ROOT, 'src/components/PricingSection.tsx')));
+  });
+
+  await t.test('makes no air-gapped or certification claims, and shares a PNG link preview', async () => {
+    const html = await fs.readFile(path.join(PORTAL_ROOT, 'index.html'), 'utf8');
+    assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\.png" \/>/);
+    const files = ['index.html', 'src/data/releases.ts', 'src/components/Hero.tsx', 'src/components/Header.tsx', 'src/components/Footer.tsx', 'src/components/DocumentationModal.tsx', 'src/components/LegalModal.tsx', 'src/components/ChecksumsMatrix.tsx'];
+    for (const file of files) {
+      const src = await fs.readFile(path.join(PORTAL_ROOT, file), 'utf8');
+      assert.equal(/air-gapped (file|core|local|&)|true air-gapped|SOC 2|ITAR/i.test(src), false, file);
     }
   });
 
@@ -118,7 +87,7 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     assert.equal(versionAtLeast('4.0', '3.9.0'), true);
     assert.equal(DESKTOP_BUNDLES_FFMPEG, versionAtLeast(RELEASE_VERSION, '3.9.0'));
 
-    const copy = JSON.stringify({ VALUE_PILLARS, COMPARISON_DATA, PRICING_PLANS });
+    const copy = JSON.stringify({ VALUE_PILLARS, COMPARISON_DATA });
     assert.equal(copy.includes('FFmpeg included'), DESKTOP_BUNDLES_FFMPEG);
     assert.equal(copy.includes('~2 GB'), false, 'the old web size claim is gone');
   });
@@ -141,8 +110,6 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     const releasesSrc = await fs.readFile(path.join(PORTAL_ROOT, 'src/data/releases.ts'), 'utf8');
     assert.equal(releasesSrc.includes('is-a.dev'), false);
     assert.equal(releasesSrc.includes('zeroegress convert'), false);
-    const licenseModalSrc = await fs.readFile(path.join(__dirname, '../src/components/LicenseModal.tsx'), 'utf8');
-    assert.equal(licenseModalSrc.includes('zeroegress activate'), false);
     assert.equal(releasesSrc.includes('₹99'), false);
   });
 
@@ -151,7 +118,7 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     assert.ok(VALUE_PILLARS.some((p) => p.id === 'all-in-one'));
     assert.ok(VALUE_PILLARS.some((p) => p.id === 'receipts'));
     assert.ok(COMPARISON_DATA.some((c) => c.category === 'Tools'));
-    const copy = JSON.stringify({ VALUE_PILLARS, COMPARISON_DATA, PRICING_PLANS });
+    const copy = JSON.stringify({ VALUE_PILLARS, COMPARISON_DATA });
     for (const claim of ['18x', '10,000 files', 'Unlimited', 'AVX-512', 'Instant Convert']) {
       assert.equal(copy.includes(claim), false, `unverified claim: ${claim}`);
     }

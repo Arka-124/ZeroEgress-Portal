@@ -76,7 +76,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
               activeTab === 'architecture' ? 'bg-zinc-800 text-white font-medium' : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
-            Air-Gap Architecture
+            Offline Architecture
           </button>
           <button
             onClick={() => setActiveTab('formats')}
@@ -165,7 +165,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({
             <div className="space-y-3 sm:space-y-4">
               <h4 className="text-sm sm:text-base font-semibold text-white">Security Model & Compliance Audit</h4>
               <p>
-                ZeroEgress is designed to meet strict regulatory isolation criteria including <strong className="text-zinc-100">HIPAA, GDPR, SOC 2 Type II, and ITAR air-gapped computing rules</strong>.
+                Because files are processed on your device and never uploaded, ZeroEgress helps you keep sensitive documents under rules such as <strong className="text-zinc-100">GDPR and HIPAA</strong>. It is not certified under any compliance framework, so your organisation stays responsible for its own compliance.
               </p>
 
               <div className="space-y-2.5 text-xs">

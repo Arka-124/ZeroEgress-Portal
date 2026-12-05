@@ -1,4 +1,4 @@
-import type { BinaryRelease, FeaturePillar, ComparisonItem, PricingPlan } from '../types'
+import type { BinaryRelease, FeaturePillar, ComparisonItem } from '../types'
 import { PUBLISHED_RELEASE } from './publishedRelease.ts'
 
 export const APP_VERSION = 'v3.10'
@@ -36,8 +36,6 @@ export const GITHUB_REPO_URL = 'https://github.com/Arka-124/ZeroEgress'
 export const GITHUB_RELEASES_URL = 'https://github.com/Arka-124/ZeroEgress/releases'
 export const PORTAL_REPO_URL = 'https://github.com/Arka-124/ZeroEgress-Portal'
 
-/** Everything is free for now, so the Pricing section and its links are hidden. Set to true to show them. */
-export const SHOW_PRICING = false
 
 /** The newest published desktop release; may trail APP_VERSION until its installers are out. */
 export const RELEASE_VERSION = PUBLISHED_RELEASE.version
@@ -169,12 +167,12 @@ export const VALUE_PILLARS: FeaturePillar[] = [
     id: 'zero-egress',
     badge: 'Verifiable Privacy',
     title: 'Zero-Byte Egress',
-    tagline: 'No telemetry. No cloud logging. True air-gapped security.',
+    tagline: 'No telemetry. No cloud logging. No uploads.',
     description: `ZeroEgress operates fully local with zero telemetry. The web app and the desktop app both ship a Content-Security-Policy of default-src 'self', so the browser itself refuses any request to another origin.${DESKTOP_SELF_UPDATES ? ' The desktop app makes one kind of request: the signed update check to GitHub, which sends no files and can be turned off.' : ''} Run Wireshark or the built-in network auditor to check it yourself while converting NDAs, medical records, or proprietary media.`,
     stats: [
       { label: DESKTOP_SELF_UPDATES ? 'File bytes sent' : 'Outbound Packets', value: '0 bytes' },
       { label: 'Cloud Uploads', value: '0' },
-      { label: 'Air-Gap State', value: 'Verified' }
+      { label: 'Telemetry', value: 'None' }
     ],
     codeSnippet: '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; ...">\n// networkAuditor.getReport() in src/utils/networkAuditor.ts\n{ isAirGapped: true, externalEgressCount: 0, externalBytesSent: 0 }',
     icon: 'ShieldCheck'
@@ -314,7 +312,7 @@ export const COMPARISON_DATA: ComparisonItem[] = [
   },
   {
     category: 'Privacy & Security',
-    feature: 'Standalone Offline / Air-Gapped Execution',
+    feature: 'Works Offline',
     webPwa: 'Requires initial web page load (cached via PWA)',
     nativePro: DESKTOP_SELF_UPDATES ? 'Standalone binary; runs fully offline (update checks can be turned off)' : 'Standalone binary, zero network socket requirement',
     tooltip: 'Native runs on completely disconnected workstations without an internet connection.'
@@ -368,49 +366,8 @@ export const COMPARISON_DATA: ComparisonItem[] = [
   {
     category: 'Licensing & Updates',
     feature: 'Pricing Model',
-    webPwa: 'Free & Open Source (₹0)',
-    nativePro: 'Free & Open Source (₹0) + Optional Ed25519 Audit Key',
+    webPwa: 'Free & open source (MIT), no account',
+    nativePro: 'Free & open source (MIT), no account',
   }
 ]
 
-export const PRICING_PLANS: PricingPlan[] = [
-  {
-    name: 'Web App (PWA)',
-    tagline: '100% Free Forever. Zero paywalls, zero accounts, zero limits.',
-    price: '₹0',
-    period: 'Free & Open Source',
-    description: 'Every utility (Universal Converter, the 36-tool PDF Studio, Workflows and receipts, Metadata Stripper, Media Studio, Hashes & Data, Spreadsheets, Archives) runs locally in your browser with bundled WASM assets.',
-    features: [
-      '100% Free forever with ZERO paywalls',
-      'Zero accounts, logins, or tracking required',
-      'Bundled local pdf.js, FFmpeg WASM, and Tesseract OCR data',
-      'Content-Security-Policy blocks every request to another origin',
-      'Real-time networkAuditor verifying zero outbound traffic',
-      'Instant drag-and-drop in any modern browser',
-      'Offline PWA Service Worker support after first visit'
-    ],
-    ctaText: 'Open Web App Free',
-    badge: '100% Free Forever'
-  },
-  {
-    name: 'Native Desktop (Tauri v2)',
-    tagline: 'Free, open-source desktop builds for Windows, macOS, and Linux.',
-    price: '₹0',
-    period: 'Open Source / Optional Ed25519 Compliance Key',
-    isPopular: true,
-    description: 'Standalone Tauri v2 + Rust desktop suite with direct disk-path processing, native FFmpeg hardware encoding, watch folders, and offline Ed25519 compliance certificates.',
-    features: [
-      'Windows (.exe/.msi), macOS (.dmg), and Linux (.AppImage/.deb) CI builds',
-      '"Open in ZeroEgress" context-menu scripts in src-tauri/scripts/',
-      'Direct local disk processing without browser WASM heap caps',
-      DESKTOP_BUNDLES_FFMPEG ? 'FFmpeg included: nothing else to install for audio and video' : 'Native FFmpeg hardware acceleration detection (NVENC / VideoToolbox / QSV)',
-      'Watch Folders: images to WebP, metadata strip, media to MP3',
-      DESKTOP_BUNDLES_FFMPEG ? 'GPU H.264 encoding checked with a test encode (NVENC / QSV / AMF / VideoToolbox)' : 'Explains how to install FFmpeg or a headless browser when one is missing',
-      'Strict Tauri CSP blocking inline scripts and external origins',
-      'Offline Ed25519 compliance attestation & JSON/HTML audit export',
-      '100% Free & Open Source — build from source or download from GitHub Releases'
-    ],
-    ctaText: 'View Desktop Releases',
-    badge: 'Desktop Suite'
-  }
-]

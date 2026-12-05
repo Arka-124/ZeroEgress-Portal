@@ -5,19 +5,17 @@ import {
   X, 
   Download, 
   Sparkles,
-  BookOpen,
-  KeyRound
+  BookOpen
 } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
 import { useAppVersion } from '../hooks/useAppVersion'
-import { SHOW_PRICING, WEB_APP_URL } from '../data/releases'
+import { WEB_APP_URL } from '../data/releases'
 
 interface HeaderProps {
   onOpenDocs: () => void
-  onOpenLicenseModal: () => void
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenDocs, onOpenLicenseModal }) => {
+export const Header: React.FC<HeaderProps> = ({ onOpenDocs }) => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { version } = useAppVersion()
@@ -44,7 +42,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDocs, onOpenLicenseModal }
   const navLinks = [
     { name: 'Features', href: '#features' },
     { name: 'Compare', href: '#compare' },
-    ...(SHOW_PRICING ? [{ name: 'Pricing', href: '#pricing' }] : []),
     { name: 'Downloads', href: '#downloads' },
   ]
 
@@ -69,7 +66,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDocs, onOpenLicenseModal }
                   ZeroEgress
                 </span>
                 <span className="text-[10px] tracking-wider uppercase text-zinc-400 font-mono font-medium">
-                  Air-Gapped Core
+                  Private File Tools
                 </span>
               </div>
             </a>
@@ -163,7 +160,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDocs, onOpenLicenseModal }
             </span>
             <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              Air-Gapped Core Active
+              Files stay on your device
             </span>
           </div>
 
@@ -189,16 +186,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDocs, onOpenLicenseModal }
             <span>Build &amp; Docs</span>
           </button>
 
-          <button
-            onClick={() => {
-              setMobileMenuOpen(false)
-              onOpenLicenseModal()
-            }}
-            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/60 transition-colors flex items-center gap-2 cursor-pointer min-h-[44px]"
-          >
-            <KeyRound className="w-4 h-4 text-zinc-400 shrink-0" />
-            <span>Compliance Key Validator</span>
-          </button>
 
           <div className="pt-2 flex flex-col gap-2">
             <a

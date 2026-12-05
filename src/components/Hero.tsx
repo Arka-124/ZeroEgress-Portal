@@ -107,22 +107,23 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
             <BrandLogo size={16} />
             <span className="text-zinc-400">ZeroEgress Engine {version}</span>
             <span className="text-zinc-600 hidden sm:inline">/</span>
-            <span className="text-emerald-400 font-medium truncate">100% Air-Gapped Local Architecture</span>
+            <span className="text-emerald-400 font-medium truncate">Free · Open source · No uploads</span>
           </div>
 
           {/* Headline */}
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.12] sm:leading-[1.08] px-1">
-            Air-Gapped File Utilities.{' '}
+            Private PDF &amp; File Tools.{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 via-zinc-300 to-zinc-500 block sm:inline">
-              Running Locally on Your Machine.
+              Your Files Never Leave Your Device.
             </span>
           </h1>
 
           {/* Subheading with ground truth clarity */}
           <p className="text-base sm:text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed px-2">
-            36 PDF tools and 114 file formats, the work of an online PDF suite and a cloud converter, run locally with{' '}
-            <span className="text-zinc-200 font-medium">zero server uploads</span>, plus verified redaction, workflows and processing receipts you can check.
-            Both the Web PWA and Tauri Desktop suite are <span className="text-emerald-400 font-medium">100% Free &amp; Open Source</span>.
+            The work of an online PDF suite and a cloud converter, done on your own computer.{' '}
+            <span className="text-zinc-200 font-medium">Everyday tools run right in your browser</span>; OCR, verified redaction, Compare,
+            Workflows and no size limits come in the <span className="text-zinc-200 font-medium">free desktop app</span>.
+            No account, no uploads, <span className="text-emerald-400 font-medium">free and open source</span>.
           </p>
 
           {/* Primary CTA & Dynamic OS Download Button */}
@@ -255,11 +256,11 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
                 <span className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[10px] hidden sm:inline shrink-0">LOCAL ONLY</span>
               </div>
 
-              {/* Air-gap verification metric */}
+              {/* Upload counter */}
               <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                 <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] sm:text-[11px]">
                   <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">Outbound: 0 B/s (Air-Gapped)</span>
+                  <span className="truncate">Uploads: 0 B</span>
                 </div>
                 <button
                   onClick={triggerSimulation}
@@ -392,7 +393,7 @@ export const Hero: React.FC<HeroProps> = ({ onSelectRelease }) => {
                   />
                 </div>
                 <span className="text-zinc-400 shrink-0 text-[11px] sm:text-xs">
-                  {simProgress === 100 ? 'Air-gapped verified' : `Streaming ${simProgress}%`}
+                  {simProgress === 100 ? 'Done, nothing uploaded' : `Streaming ${simProgress}%`}
                 </span>
               </div>
             </div>

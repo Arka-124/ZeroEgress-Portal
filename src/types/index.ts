@@ -58,14 +58,3 @@ export interface ComparisonItem {
   tooltip?: string
 }
 
-export interface PricingPlan {
-  name: string
-  tagline: string
-  price: string
-  period?: string
-  isPopular?: boolean
-  description: string
-  features: string[]
-  ctaText: string
-  badge?: string
-}

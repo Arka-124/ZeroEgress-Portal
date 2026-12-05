@@ -5,20 +5,15 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { ValuePillars } from './components/ValuePillars'
 import { ComparisonMatrix } from './components/ComparisonMatrix'
-import { PricingSection } from './components/PricingSection'
 import { ChecksumsMatrix } from './components/ChecksumsMatrix'
 import { CliQuickstart } from './components/CliQuickstart'
 import { Footer } from './components/Footer'
-import { LicenseModal } from './components/LicenseModal'
 import { DocumentationModal } from './components/DocumentationModal'
 import { LegalModal } from './components/LegalModal'
-import { SHOW_PRICING } from './data/releases'
 import type { BinaryRelease } from './types'
 
 function PortalContent() {
   const { showToast } = useToast()
-  const [isLicenseModalOpen, setIsLicenseModalOpen] = useState(false)
-  const [licenseModalMode, setLicenseModalMode] = useState<'checkout' | 'activation'>('checkout')
   const [isDocsModalOpen, setIsDocsModalOpen] = useState(false)
   const [isLegalModalOpen, setIsLegalModalOpen] = useState(false)
   const [legalModalTab, setLegalModalTab] = useState<'privacy' | 'terms'>('privacy')
@@ -39,11 +34,6 @@ function PortalContent() {
     )
   }
 
-  const handleOpenActivationGuide = () => {
-    setLicenseModalMode('activation')
-    setIsLicenseModalOpen(true)
-  }
-
   const handleOpenDocs = () => {
     setIsDocsModalOpen(true)
   }
@@ -58,7 +48,6 @@ function PortalContent() {
       {/* Top Fixed Header */}
       <Header
         onOpenDocs={handleOpenDocs}
-        onOpenLicenseModal={handleOpenActivationGuide}
       />
 
       {/* Main Content Sections */}
@@ -72,35 +61,20 @@ function PortalContent() {
         {/* 3. Comparison Matrix (Web vs Native Pro) */}
         <ComparisonMatrix />
 
-        {/* 4. Pricing (hidden while everything is free; see SHOW_PRICING) */}
-        {SHOW_PRICING && (
-          <PricingSection
-            onOpenActivationGuide={handleOpenActivationGuide}
-          />
-        )}
-
         {/* 5. Release & Checksums Matrix */}
         <ChecksumsMatrix onDownload={handleDownloadRelease} />
 
-        {/* 6. CLI Quickstart & Air-gap Verification */}
+        {/* 6. CLI Quickstart & network verification */}
         <CliQuickstart />
       </main>
 
       {/* Footer */}
       <Footer
         onOpenDocs={handleOpenDocs}
-        onOpenLicenseModal={handleOpenActivationGuide}
         onOpenLegalModal={handleOpenLegalModal}
       />
 
       {/* Modals */}
-      <LicenseModal
-        key={`${licenseModalMode}-${isLicenseModalOpen ? 'open' : 'closed'}`}
-        isOpen={isLicenseModalOpen}
-        initialMode={licenseModalMode}
-        onClose={() => setIsLicenseModalOpen(false)}
-      />
-
       <DocumentationModal
         isOpen={isDocsModalOpen}
         onClose={() => setIsDocsModalOpen(false)}

@@ -4,11 +4,10 @@ import {
 } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
 import { useAppVersion } from '../hooks/useAppVersion'
-import { WEB_APP_URL, GITHUB_REPO_URL, PORTAL_REPO_URL, SHOW_PRICING } from '../data/releases'
+import { WEB_APP_URL, GITHUB_REPO_URL, PORTAL_REPO_URL } from '../data/releases'
 
 interface FooterProps {
   onOpenDocs: () => void
-  onOpenLicenseModal: () => void
   onOpenLegalModal: (tab: 'privacy' | 'terms') => void
 }
 
@@ -20,7 +19,7 @@ const GitHubIcon = () => (
   </svg>
 )
 
-export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, onOpenLegalModal }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLegalModal }) => {
   const { version } = useAppVersion()
 
   return (
@@ -43,18 +42,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, 
             </div>
 
             <p className="text-xs text-zinc-400 max-w-sm leading-relaxed">
-              Utilitarian, air-gapped file utilities. 100% Free &amp; Open Source Web PWA and Tauri v2 Native Desktop builds with zero server uploads.
+              Private PDF and file tools. Everyday tools run in your browser; the free desktop app adds the pro tools and removes every limit. Your files never leave your device. MIT licensed.
             </p>
 
-            {/* Live Air-Gap Status Indicator */}
+            {/* On-device status indicator */}
             <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 max-w-full">
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span>Air-Gapped Core Active</span>
+              <span>Files stay on your device</span>
               <span className="text-zinc-600 hidden sm:inline">|</span>
-              <span className="text-emerald-400">Egress: 0 B/s</span>
+              <span className="text-emerald-400">Uploads: 0 B</span>
             </div>
           </div>
 
@@ -70,11 +69,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, 
               <li>
                 <a href="#compare" className="hover:text-white transition-colors">Web vs. Desktop Matrix</a>
               </li>
-              {SHOW_PRICING && (
-                <li>
-                  <a href="#pricing" className="hover:text-white transition-colors">Web vs. Desktop Editions</a>
-                </li>
-              )}
               <li>
                 <a href="#downloads" className="hover:text-white transition-colors">Release Binaries</a>
               </li>
@@ -121,12 +115,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, 
               </li>
               <li>
                 <button onClick={onOpenDocs} className="hover:text-white transition-colors text-left cursor-pointer">
-                  Air-Gap Verification Guide
-                </button>
-              </li>
-              <li>
-                <button onClick={onOpenLicenseModal} className="hover:text-white transition-colors text-left cursor-pointer">
-                  Compliance Key Validator (Ed25519)
+                  Network Verification Guide
                 </button>
               </li>
               <li>
@@ -159,9 +148,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, 
         {/* Bottom Bar */}
         <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
-            <span>© {CURRENT_YEAR} ZeroEgress Systems.</span>
+            <span>© {CURRENT_YEAR} Arka Datta.</span>
             <span className="hidden sm:inline">•</span>
-            <span>Air-Gapped & Open Core.</span>
+            <span>Open source, MIT License.</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-1">

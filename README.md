@@ -1,45 +1,61 @@
+<div align="center">
+
 # ZeroEgress Portal
 
-> **Air-Gapped File Utilities. Running Locally on Your Machine.**  
-> 100% Free & Open Source Web PWA and Tauri v2 Native Desktop builds with zero server uploads.
+### The download site for [ZeroEgress](https://github.com/Arka-124/ZeroEgress): private PDF & file tools. Your files never leave your device.
 
-Official showcase and release portal for **ZeroEgress** desktop and web distributions.
+[![License: MIT](https://img.shields.io/badge/license-MIT-10b981)](LICENSE)
+[![CI](https://github.com/Arka-124/ZeroEgress-Portal/actions/workflows/ci.yml/badge.svg)](https://github.com/Arka-124/ZeroEgress-Portal/actions/workflows/ci.yml)
 
-🌐 **Live Web App**: [https://zero-egress.vercel.app/](https://zero-egress.vercel.app/)
+**[zero-egress-portal.vercel.app](https://zero-egress-portal.vercel.app/)** ·
+[Open the web app](https://zero-egress.vercel.app/) ·
+[App source](https://github.com/Arka-124/ZeroEgress)
+
+<img src="docs/screenshots/portal-home.png" width="900" alt="The ZeroEgress website: Private PDF and file tools. Your files never leave your device." />
+
+</div>
 
 ---
 
-## ⚡ Core Architecture & Guarantees
+ZeroEgress does the work of iLovePDF and CloudConvert (merge, compress, convert, sign, OCR, 114 file formats) on
+your own computer. Everyday tools run in the browser; OCR, verified redaction, Compare, Workflows and unlimited file
+sizes come in the free desktop app for Windows, macOS and Linux. This repo is the website that explains the
+difference and hands out the installers.
 
-- **Zero Outbound Requests**: Self-hosted Geist & Geist Mono fonts (`@fontsource`), bundled release metadata, zero external version fetches, and zero analytics SDKs.
-- **Dynamic OS Detection**: Identifies Windows, macOS (Apple Silicon / Intel), and Linux visitors and downloads the matching desktop installer directly.
-- **Release & Checksums Matrix**: Every installer of the latest published release with its exact file name, size, SHA-256 and a direct download, plus ready-to-paste PowerShell (`Get-FileHash`) and Unix (`shasum` / `sha256sum`) checks. The data comes from `src/data/publishedRelease.ts`.
+| How it compares | Downloads and checksums |
+|---|---|
+| <img src="docs/screenshots/portal-compare.png" alt="Comparison of ZeroEgress with cloud converters" /> | <img src="docs/screenshots/portal-downloads.png" alt="Installers for every platform with file size and SHA-256" /> |
 
-### After publishing a desktop release
+## What the site does
+
+- **Detects your system** (Windows, macOS on Apple silicon or Intel, Linux) and offers the matching installer.
+- **Lists every installer of the latest release** with its file name, size and SHA-256, plus ready-to-paste
+  `Get-FileHash` and `shasum` commands, and says plainly that the installers are not code-signed yet and how to get
+  past SmartScreen and Gatekeeper.
+- **Makes no outbound requests of its own.** Fonts are self-hosted (`@fontsource`), there are no analytics, and the
+  release data is bundled at build time rather than fetched from GitHub when you visit.
+
+## After publishing a desktop release
 
 ```bash
 npm run sync-release   # rewrites src/data/publishedRelease.ts from the latest GitHub release and its SHA256SUMS.txt
 ```
 
-Commit the result. The portal never calls GitHub at runtime; this script runs only on a developer machine.
-- **Offline Ed25519 Compliance Validator**: Verifies `ZE-PRO.<payload>.<signature>` keys client-side using WebCrypto RFC 8032 Ed25519 against the shared ZeroEgress root public key (`src/utils/rootPublicKey.json`).
+Commit the result. The site never calls GitHub at runtime; this script runs only on a developer machine.
 
----
-
-## 🛠 Tech Stack
-
-- **Framework**: [Vite](https://vite.dev/) + [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`)
-- **Fonts**: Self-hosted `@fontsource/geist` and `@fontsource/geist-mono`
-- **Testing & Linting**: Node native test runner (`npm test`) + [Oxlint](https://oxc.rs/)
-
----
-
-## 🚀 Getting Started
+## Develop
 
 ```bash
 npm install
-npm test
-npm run lint
+npm run dev     # http://localhost:5173
+npm test        # Node's test runner
+npm run lint    # Oxlint
 npm run build
 ```
+
+Built with [Vite](https://vite.dev/), [React 19](https://react.dev/), TypeScript and
+[Tailwind CSS v4](https://tailwindcss.com/).
+
+## License
+
+[MIT](LICENSE) © Arka Datta
