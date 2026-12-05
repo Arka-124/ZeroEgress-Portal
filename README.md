@@ -5,7 +5,7 @@
 
 Official showcase and release portal for **ZeroEgress** desktop and web distributions.
 
-🌐 **Live Web App**: [https://zeroegress.is-a.dev/](https://zeroegress.is-a.dev/)
+🌐 **Live Web App**: [https://zero-egress.vercel.app/](https://zero-egress.vercel.app/)
 
 ---
 

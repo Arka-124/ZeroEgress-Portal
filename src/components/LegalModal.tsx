@@ -102,7 +102,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             <div className="space-y-3">
               <h4 className="text-sm sm:text-base font-semibold text-white">ZeroEgress Software License Terms</h4>
               <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2 text-xs">
-                <div><strong className="text-zinc-100">Web App (Free &amp; Open Source):</strong> All browser utilities on <code className="text-emerald-400 font-mono">zeroegress.is-a.dev</code> are 100% free for personal and commercial use with zero paywalls or account requirements.</div>
+                <div><strong className="text-zinc-100">Web App (Free &amp; Open Source):</strong> All browser utilities on <code className="text-emerald-400 font-mono">zero-egress.vercel.app</code> are 100% free for personal and commercial use with zero paywalls or account requirements.</div>
                 <div><strong className="text-zinc-100">Native Desktop Suite (Free &amp; Open Source):</strong> Standalone Tauri v2 desktop builds for Windows, macOS, and Linux are free to build from source or download from GitHub Releases.</div>
                 <div><strong className="text-zinc-100">Ed25519 Compliance Attestation:</strong> Organizations using v{majorVersion}.x can verify offline Ed25519 compliance certificates locally in the Compliance &amp; Audit modal.</div>
               </div>

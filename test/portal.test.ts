@@ -60,8 +60,9 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     assert.equal(badSig.status, 'invalid_signature');
   });
 
-  await t.test('uses canonical zeroegress.is-a.dev domain and synced version', () => {
-    assert.equal(WEB_APP_URL, 'https://zeroegress.is-a.dev/');
+  await t.test('links the live web app and a synced version', () => {
+    // zeroegress.is-a.dev was never registered and redirects to is-a.dev's "available" page.
+    assert.equal(WEB_APP_URL, 'https://zero-egress.vercel.app/');
     assert.match(APP_VERSION, /^v\d+\.\d+$/);
 
     assert.equal(BINARY_RELEASES.some((r) => (r.platform as string) === 'android'), false);
@@ -105,7 +106,7 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     assert.equal(hookSrc.includes('raw.githubusercontent.com'), false);
 
     const releasesSrc = await fs.readFile(path.join(PORTAL_ROOT, 'src/data/releases.ts'), 'utf8');
-    assert.equal(releasesSrc.includes('zero-egress.vercel.app'), false);
+    assert.equal(releasesSrc.includes('is-a.dev'), false);
     assert.equal(releasesSrc.includes('zeroegress convert'), false);
     const licenseModalSrc = await fs.readFile(path.join(__dirname, '../src/components/LicenseModal.tsx'), 'utf8');
     assert.equal(licenseModalSrc.includes('zeroegress activate'), false);

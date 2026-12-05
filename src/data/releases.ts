@@ -31,7 +31,7 @@ export function tauriFileName(
   }
 }
 export const RELEASE_DATE = 'December 2026'
-export const WEB_APP_URL = 'https://zeroegress.is-a.dev/'
+export const WEB_APP_URL = 'https://zero-egress.vercel.app/'
 export const GITHUB_REPO_URL = 'https://github.com/Arka-124/ZeroEgress'
 export const GITHUB_RELEASES_URL = 'https://github.com/Arka-124/ZeroEgress/releases'
 export const PORTAL_REPO_URL = 'https://github.com/Arka-124/ZeroEgress-Portal'
@@ -235,7 +235,7 @@ export const COMPARISON_DATA: ComparisonItem[] = [
     feature: 'Web Utility Suite Access (Images, PDFs, Media, Hashes)',
     webPwa: '100% Free Forever (Zero Paywalls, Zero Logins)',
     nativePro: '100% Free & Bundled in Native App',
-    tooltip: 'Every web tool is completely free on https://zeroegress.is-a.dev/ without accounts.'
+    tooltip: 'Every web tool is completely free on https://zero-egress.vercel.app/ without accounts.'
   },
   {
     category: 'Privacy & Security',
