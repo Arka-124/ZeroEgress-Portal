@@ -36,6 +36,9 @@ export const GITHUB_REPO_URL = 'https://github.com/Arka-124/ZeroEgress'
 export const GITHUB_RELEASES_URL = 'https://github.com/Arka-124/ZeroEgress/releases'
 export const PORTAL_REPO_URL = 'https://github.com/Arka-124/ZeroEgress-Portal'
 
+/** Everything is free for now, so the Pricing section and its links are hidden. Set to true to show them. */
+export const SHOW_PRICING = false
+
 /** The newest published desktop release; may trail APP_VERSION until its installers are out. */
 export const RELEASE_VERSION = PUBLISHED_RELEASE.version
 export const CHECKSUMS_URL = PUBLISHED_RELEASE.checksumsUrl

@@ -4,7 +4,7 @@ import {
 } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
 import { useAppVersion } from '../hooks/useAppVersion'
-import { WEB_APP_URL, GITHUB_REPO_URL, PORTAL_REPO_URL } from '../data/releases'
+import { WEB_APP_URL, GITHUB_REPO_URL, PORTAL_REPO_URL, SHOW_PRICING } from '../data/releases'
 
 interface FooterProps {
   onOpenDocs: () => void
@@ -70,9 +70,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLicenseModal, 
               <li>
                 <a href="#compare" className="hover:text-white transition-colors">Web vs. Desktop Matrix</a>
               </li>
-              <li>
-                <a href="#pricing" className="hover:text-white transition-colors">Web vs. Desktop Editions</a>
-              </li>
+              {SHOW_PRICING && (
+                <li>
+                  <a href="#pricing" className="hover:text-white transition-colors">Web vs. Desktop Editions</a>
+                </li>
+              )}
               <li>
                 <a href="#downloads" className="hover:text-white transition-colors">Release Binaries</a>
               </li>

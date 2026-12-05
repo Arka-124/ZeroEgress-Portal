@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
 import { useAppVersion } from '../hooks/useAppVersion'
-import { WEB_APP_URL } from '../data/releases'
+import { SHOW_PRICING, WEB_APP_URL } from '../data/releases'
 
 interface HeaderProps {
   onOpenDocs: () => void
@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDocs, onOpenLicenseModal }
   const navLinks = [
     { name: 'Features', href: '#features' },
     { name: 'Compare', href: '#compare' },
-    { name: 'Pricing', href: '#pricing' },
+    ...(SHOW_PRICING ? [{ name: 'Pricing', href: '#pricing' }] : []),
     { name: 'Downloads', href: '#downloads' },
   ]
 

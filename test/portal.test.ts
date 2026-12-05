@@ -15,6 +15,7 @@ import {
   COMPARISON_DATA,
   PRICING_PLANS,
   RELEASE_VERSION,
+  SHOW_PRICING,
   VALUE_PILLARS,
   WEB_APP_URL,
   formatFileSize,
@@ -88,6 +89,18 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     assert.equal(BINARY_RELEASES[0].fileName, tauriFileName('nsis', RELEASE_VERSION));
     assert.equal(CHECKSUMS_URL, `${base}SHA256SUMS.txt`);
     assert.equal(formatFileSize(20813215), '19.8 MB');
+  });
+
+  await t.test('hides the Pricing section and every link to it while everything is free', async () => {
+    assert.equal(SHOW_PRICING, false);
+    for (const file of ['src/App.tsx', 'src/components/Header.tsx', 'src/components/Footer.tsx']) {
+      const src = await fs.readFile(path.join(PORTAL_ROOT, file), 'utf8');
+      for (const line of src.split(/\r?\n/).filter((l) => l.includes('#pricing') || l.includes('<PricingSection'))) {
+        // Every remaining reference sits behind the switch (same line or the line above).
+        const at = src.indexOf(line);
+        assert.ok(src.slice(Math.max(0, at - 120), at + line.length).includes('SHOW_PRICING'), `${file}: ${line.trim()}`);
+      }
+    }
   });
 
   await t.test('detectUserOS defaults cleanly without browser window', () => {

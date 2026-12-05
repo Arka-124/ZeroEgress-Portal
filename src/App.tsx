@@ -12,6 +12,7 @@ import { Footer } from './components/Footer'
 import { LicenseModal } from './components/LicenseModal'
 import { DocumentationModal } from './components/DocumentationModal'
 import { LegalModal } from './components/LegalModal'
+import { SHOW_PRICING } from './data/releases'
 import type { BinaryRelease } from './types'
 
 function PortalContent() {
@@ -71,10 +72,12 @@ function PortalContent() {
         {/* 3. Comparison Matrix (Web vs Native Pro) */}
         <ComparisonMatrix />
 
-        {/* 4. Transparent Pricing & Perpetual License */}
-        <PricingSection
-          onOpenActivationGuide={handleOpenActivationGuide}
-        />
+        {/* 4. Pricing (hidden while everything is free; see SHOW_PRICING) */}
+        {SHOW_PRICING && (
+          <PricingSection
+            onOpenActivationGuide={handleOpenActivationGuide}
+          />
+        )}
 
         {/* 5. Release & Checksums Matrix */}
         <ChecksumsMatrix onDownload={handleDownloadRelease} />
