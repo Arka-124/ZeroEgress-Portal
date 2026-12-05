@@ -1,7 +1,7 @@
 import type { BinaryRelease, FeaturePillar, ComparisonItem, PricingPlan } from '../types'
 import { PUBLISHED_RELEASE } from './publishedRelease.ts'
 
-export const APP_VERSION = 'v3.9'
+export const APP_VERSION = 'v3.10'
 
 /**
  * Tauri bundles use the three-part version from tauri.conf.json (3.6 -> 3.6.0),
@@ -59,6 +59,32 @@ export function versionAtLeast(version: string, minimum: string): boolean {
  * download buttons deliver.
  */
 export const DESKTOP_BUNDLES_FFMPEG = versionAtLeast(RELEASE_VERSION, '3.9.0')
+
+/** The published desktop app checks GitHub for signed updates (it can be turned off) from 3.10 on. */
+export const DESKTOP_SELF_UPDATES = versionAtLeast(RELEASE_VERSION, '3.10.0')
+
+/**
+ * Tools the web app shows with a "Desktop app" badge but runs only in the desktop app.
+ * Mirrors DESKTOP_ONLY_TOOLS in the app's src/engine/webLimits.ts.
+ */
+export const DESKTOP_ONLY_TOOLS = [
+  'OCR & Scan to PDF',
+  'Verified Redaction',
+  'Compare PDF',
+  'Summarize',
+  'PDF/A',
+  'Repair PDF',
+  'Workflows & processing receipts',
+  'Watch Folders',
+  'CAD & Camera RAW',
+  'Vector tracing & SVGO',
+  'Font Converter',
+  'Screen & Page Capture',
+  '7z, RAR & disk images',
+] as const
+
+/** PDF Studio tools that run in the browser (36 in all; the rest are desktop-only). */
+export const WEB_PDF_TOOLS = 24
 const DESKTOP_FFMPEG = DESKTOP_BUNDLES_FFMPEG ? 'the FFmpeg included with the app' : 'your system FFmpeg'
 
 export function formatFileSize(bytes: number): string {
@@ -144,9 +170,9 @@ export const VALUE_PILLARS: FeaturePillar[] = [
     badge: 'Verifiable Privacy',
     title: 'Zero-Byte Egress',
     tagline: 'No telemetry. No cloud logging. True air-gapped security.',
-    description: 'ZeroEgress operates fully local with zero telemetry. The web app and the desktop app both ship a Content-Security-Policy of default-src \'self\', so the browser itself refuses any request to another origin. Run Wireshark or the built-in network auditor to check it yourself while converting NDAs, medical records, or proprietary media.',
+    description: `ZeroEgress operates fully local with zero telemetry. The web app and the desktop app both ship a Content-Security-Policy of default-src 'self', so the browser itself refuses any request to another origin.${DESKTOP_SELF_UPDATES ? ' The desktop app makes one kind of request: the signed update check to GitHub, which sends no files and can be turned off.' : ''} Run Wireshark or the built-in network auditor to check it yourself while converting NDAs, medical records, or proprietary media.`,
     stats: [
-      { label: 'Outbound Packets', value: '0 bytes' },
+      { label: DESKTOP_SELF_UPDATES ? 'File bytes sent' : 'Outbound Packets', value: '0 bytes' },
       { label: 'Cloud Uploads', value: '0' },
       { label: 'Air-Gap State', value: 'Verified' }
     ],
@@ -185,8 +211,8 @@ export const VALUE_PILLARS: FeaturePillar[] = [
     id: 'bypass-limits',
     badge: 'Scale Without Bounds',
     title: 'Desktop Disk Streaming',
-    tagline: 'Quick jobs in the browser; no size, count or resolution limit in the desktop app.',
-    description: `The web app works inside one browser tab, so it opens files up to ${WEB_APP_LIMITS.maxFileSize}, takes ${WEB_APP_LIMITS.maxFiles} at a time and saves video at up to ${WEB_APP_LIMITS.maxVideo}. The Tauri desktop app streams files to disk and converts them with ${DESKTOP_FFMPEG}, keeping 4K as 4K, with no size or count limit.`,
+    tagline: 'Quick jobs in the browser; every tool and no limits in the desktop app.',
+    description: `The web app works inside one browser tab, so it opens files up to ${WEB_APP_LIMITS.maxFileSize}, takes ${WEB_APP_LIMITS.maxFiles} at a time and saves video at up to ${WEB_APP_LIMITS.maxVideo}. The Tauri desktop app streams files to disk and converts them with ${DESKTOP_FFMPEG}, keeping 4K as 4K, with no size or count limit. It also has the professional tools the web app leaves out: ${DESKTOP_ONLY_TOOLS.join(', ')}.`,
     stats: [
       { label: 'Web app', value: `${WEB_APP_LIMITS.maxFileSize} · ${WEB_APP_LIMITS.maxVideo}` },
       { label: 'Desktop app', value: 'No limit' },
@@ -233,27 +259,45 @@ export const COMPARISON_DATA: ComparisonItem[] = [
   {
     category: 'Tools',
     feature: 'PDF Studio (merge, split, OCR, Office conversion, edit, sign, forms, PDF/A, compare…)',
-    webPwa: '36 tools in the browser',
-    nativePro: 'The same 36 tools in the desktop app',
+    webPwa: `${WEB_PDF_TOOLS} everyday tools: merge, split, compress, convert, edit, sign, forms, protect`,
+    nativePro: 'All 36, adding OCR, redaction, Compare, Summarize, PDF/A, Repair and Workflows',
   },
   {
     category: 'Tools',
     feature: 'Universal Converter',
     webPwa: `114 formats, about 1,700 conversion pairs; files up to ${WEB_APP_LIMITS.maxFileSize}`,
-    nativePro: DESKTOP_BUNDLES_FFMPEG ? 'Same formats, no size limit; FFmpeg included' : 'Same formats; large media through system FFmpeg',
+    nativePro: DESKTOP_BUNDLES_FFMPEG ? 'Every format, incl. 7z/RAR, camera RAW, fonts and SVG tracing; no size limit; FFmpeg included' : 'Every format, incl. 7z/RAR, camera RAW, fonts and SVG tracing; large media through system FFmpeg',
   },
   {
     category: 'Tools',
     feature: 'Verified redaction of words and personal data',
-    webPwa: 'Removed from page content, then re-read to prove it',
-    nativePro: 'Same, in the desktop app',
+    webPwa: false,
+    nativePro: 'Removed from page content, then re-read to prove it',
   },
   {
     category: 'Tools',
     feature: 'Workflows & processing receipts',
-    webPwa: '22-step recipes on batches; SHA-256 receipts you can verify',
-    nativePro: 'Same, plus Watch Folders',
+    webPwa: false,
+    nativePro: '22-step recipes on batches, SHA-256 receipts you can verify, Watch Folders',
     tooltip: 'A receipt lists the SHA-256 of every input and output and the network requests made while the job ran.'
+  },
+  {
+    category: 'Tools',
+    feature: 'OCR & Scan to PDF',
+    webPwa: false,
+    nativePro: 'Searchable PDFs from scans and camera photos, with per-page confidence',
+  },
+  {
+    category: 'Tools',
+    feature: 'Compare, Summarize, PDF/A & Repair',
+    webPwa: false,
+    nativePro: 'Word and visual diffs, offline summaries, archival PDF/A, damaged-file recovery',
+  },
+  {
+    category: 'Tools',
+    feature: 'Pro formats (7z/RAR/ISO, camera RAW, CAD, fonts, SVG tracing, page capture)',
+    webPwa: 'ZIP and TAR archives; common image, audio, video and document formats',
+    nativePro: 'All of them',
   },
   {
     category: 'Privacy & Security',
@@ -266,13 +310,13 @@ export const COMPARISON_DATA: ComparisonItem[] = [
     category: 'Privacy & Security',
     feature: 'Zero Outbound Telemetry or Cloud Logging',
     webPwa: 'Zero telemetry (enforced by Content-Security-Policy)',
-    nativePro: 'Strict zero byte egress (auditable with Wireshark)',
+    nativePro: DESKTOP_SELF_UPDATES ? 'No telemetry; only the optional signed update check (auditable with Wireshark)' : 'Strict zero byte egress (auditable with Wireshark)',
   },
   {
     category: 'Privacy & Security',
     feature: 'Standalone Offline / Air-Gapped Execution',
     webPwa: 'Requires initial web page load (cached via PWA)',
-    nativePro: 'Standalone binary, zero network socket requirement',
+    nativePro: DESKTOP_SELF_UPDATES ? 'Standalone binary; runs fully offline (update checks can be turned off)' : 'Standalone binary, zero network socket requirement',
     tooltip: 'Native runs on completely disconnected workstations without an internet connection.'
   },
   {

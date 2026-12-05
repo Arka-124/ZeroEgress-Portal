@@ -11,7 +11,7 @@ import {
   LayoutGrid,
   ReceiptText
 } from 'lucide-react'
-import { VALUE_PILLARS } from '../data/releases'
+import { DESKTOP_SELF_UPDATES, VALUE_PILLARS } from '../data/releases'
 import { useToast } from '../context/ToastContext'
 import { copyTextToClipboard } from '../utils/clipboard'
 
@@ -166,7 +166,7 @@ export const ValuePillars: React.FC = () => {
               </h4>
               <p className="text-xs sm:text-sm text-zinc-400 mt-0.5 leading-relaxed">
                 ZeroEgress binaries contain zero analytical SDKs or telemetry pings. 
-                Monitor the PID with <code className="text-zinc-200 bg-zinc-800 px-1 py-0.5 rounded text-[11px] font-mono">netstat</code>, <code className="text-zinc-200 bg-zinc-800 px-1 py-0.5 rounded text-[11px] font-mono">lsof</code>, or Wireshark to confirm zero egress.
+                Monitor the PID with <code className="text-zinc-200 bg-zinc-800 px-1 py-0.5 rounded text-[11px] font-mono">netstat</code>, <code className="text-zinc-200 bg-zinc-800 px-1 py-0.5 rounded text-[11px] font-mono">lsof</code>, or Wireshark to confirm zero egress{DESKTOP_SELF_UPDATES ? ' (turn off update checks under Architecture → Updates first; they are the desktop app’s only request)' : ''}.
               </p>
             </div>
           </div>
