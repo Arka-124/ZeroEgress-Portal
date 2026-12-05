@@ -1,7 +1,7 @@
 import type { BinaryRelease, FeaturePillar, ComparisonItem } from '../types'
 import { PUBLISHED_RELEASE } from './publishedRelease.ts'
 
-export const APP_VERSION = 'v4.0'
+export const APP_VERSION = 'v4.1'
 
 /**
  * Tauri bundles use the three-part version from tauri.conf.json (3.6 -> 3.6.0),
