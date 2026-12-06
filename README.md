@@ -11,7 +11,7 @@
 [Open the web app](https://zero-egress.vercel.app/) ·
 [App source](https://github.com/Arka-124/ZeroEgress)
 
-<img src="docs/screenshots/portal-home.png" width="900" alt="The ZeroEgress website: Private PDF and file tools. Your files never leave your device." />
+<img src="docs/screenshots/portal-home.png" width="900" alt="The ZeroEgress website: Your files never leave your device." />
 
 </div>
 

@@ -17,7 +17,7 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 # Windows PowerShell:
 Get-FileHash .\\ZeroEgress_*_x64-setup.exe -Algorithm SHA256`,
   audit: `# Verify tests, TypeScript checks, and zero-vulnerability production deps
-npm test                 # 66 unit tests (archives, PDF, OCR, crypto, auditor)
+npm test                 # 183 unit tests (archives, PDF, OCR, crypto, auditor)
 npm run lint             # Oxlint with no-explicit-any enforcement
 npm audit --omit=dev     # 0 production vulnerabilities`,
 }

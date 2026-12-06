@@ -72,7 +72,8 @@ export const DESKTOP_ONLY_TOOLS = [
   'Summarize',
   'PDF/A',
   'Repair PDF',
-  'Workflows & processing receipts',
+  'Workflows',
+  'Saved receipts & verifier',
   'Watch Folders',
   'CAD & Camera RAW',
   'Vector tracing & SVGO',
@@ -275,8 +276,8 @@ export const COMPARISON_DATA: ComparisonItem[] = [
   {
     category: 'Tools',
     feature: 'Workflows & processing receipts',
-    webPwa: false,
-    nativePro: '22-step recipes on batches, SHA-256 receipts you can verify, Watch Folders',
+    webPwa: 'A receipt for every job, shown on screen',
+    nativePro: '22-step recipes on batches, receipts saved as JSON and verified later, Watch Folders',
     tooltip: 'A receipt lists the SHA-256 of every input and output and the network requests made while the job ran.'
   },
   {
