@@ -1,10 +1,13 @@
-import { ValuePillars } from '../components/ValuePillars'
-import { ComparisonMatrix } from '../components/ComparisonMatrix'
-import { ChecksumsMatrix } from '../components/ChecksumsMatrix'
-import { CliQuickstart } from '../components/CliQuickstart'
-import { Footer } from '../components/Footer'
+import { useRef } from 'react'
+import { RELEASE_VERSION } from '../data/releases'
 import type { BinaryRelease } from '../types'
 import { DossierStrip } from './DossierStrip'
+import { DossierFooter } from './DossierFooter'
+import { useDossierEffects } from './useDossierEffects'
+import { PartFeatures } from './appendix/PartFeatures'
+import { PartCompare } from './appendix/PartCompare'
+import { PartDownloads } from './appendix/PartDownloads'
+import { PartBuild } from './appendix/PartBuild'
 
 interface AppendixProps {
   onDownload: (release: BinaryRelease) => void
@@ -13,35 +16,55 @@ interface AppendixProps {
 }
 
 const PARTS = [
-  { id: 'features', title: 'How each part works', note: 'A · 6 FEATURES' },
-  { id: 'compare', title: 'Web app vs desktop app', note: 'B · FULL COMPARISON' },
-  { id: 'downloads', title: 'Every installer and its SHA-256', note: 'C · 6 INSTALLERS' },
-  { id: 'verify', title: 'Build and verify it yourself', note: 'D · SOURCE' },
+  { id: 'features', letter: 'A', title: 'How each part works', note: '6 FEATURES, IN FULL' },
+  { id: 'compare', letter: 'B', title: 'Web app vs desktop app', note: 'EVERY DIFFERENCE' },
+  { id: 'downloads', letter: 'C', title: 'Every installer and its SHA-256', note: `V${RELEASE_VERSION}` },
+  { id: 'verify', letter: 'D', title: 'Build and verify it yourself', note: 'SOURCE' },
 ]
 
-/** The technical file: every detail the home page leaves out, unchanged from the earlier site. */
+/** The technical file: everything the home page leaves out, in the same paper-and-ink style. */
 export function Appendix({ onDownload, onOpenDocs, onOpenLegal }: AppendixProps) {
-  return (
-    <div className="cf">
-      <DossierStrip page="appendix" />
-      <section className="cf-appendix-cover">
-        <div className="mono" style={{ fontSize: 12, color: 'var(--muted)' }}>APPENDIX · TECHNICAL FILE · FOR THE CURIOUS</div>
-        <h1>The full file.</h1>
-        <p>Everything the front page leaves out: how the privacy is enforced, what runs where, the limits of the web app, and how to check every download.</p>
-        <ol>
-          {PARTS.map((p) => (
-            <li key={p.id}><a href={`#/appendix/${p.id}`}><span>{p.title}</span><span>{p.note}</span></a></li>
-          ))}
-        </ol>
-      </section>
+  const root = useRef<HTMLDivElement>(null)
+  useDossierEffects(root)
 
-      <div className="cf-annex">
-        <ValuePillars />
-        <ComparisonMatrix />
-        <ChecksumsMatrix onDownload={onDownload} />
-        <div id="verify"><CliQuickstart /></div>
-        <Footer onOpenDocs={onOpenDocs} onOpenLegalModal={onOpenLegal} />
-      </div>
+  return (
+    <div className="cf" ref={root}>
+      <div className="cf-progress" aria-hidden="true" />
+      <div className="cf-cursor" aria-hidden="true" />
+      <div className="cf-coord" aria-hidden="true" />
+      <DossierStrip page="appendix" />
+
+      <main>
+        <section className="ax-cover" data-page="INDEX">
+          <div className="prop p-sticky" data-d="0.5" style={{ right: '9vw', top: '18vh' }}>
+            <div className="sticky">FOR THE<br />CURIOUS.<br />AND THE<br />SKEPTICAL.</div>
+          </div>
+          <div className="prop p-coffee" data-d="0.2" style={{ right: '22vw', top: '46vh' }}><div className="coffee" /></div>
+          <div className="mono k">APPENDIX · TECHNICAL FILE ZE-{RELEASE_VERSION}</div>
+          <h1>The full file.</h1>
+          <p>Everything the front page leaves out: how the privacy is enforced, what runs where, the limits of the web app, and how to check every download.</p>
+          <ol className="ax-index">
+            {PARTS.map((p) => (
+              <li key={p.id}>
+                <a href={`#/appendix/${p.id}`} data-cur={`PART ${p.letter}`}>
+                  <span className="l">{p.letter}</span>
+                  <span className="t">{p.title}</span>
+                  <span className="n mono">{p.note}</span>
+                  <span className="arr" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <div className="stamp ax-cover-stamp" data-on-view aria-hidden="true">DECLASSIFIED</div>
+        </section>
+
+        <PartFeatures />
+        <PartCompare />
+        <PartDownloads onDownload={onDownload} />
+        <PartBuild />
+      </main>
+
+      <DossierFooter onOpenDocs={onOpenDocs} onOpenLegal={onOpenLegal} />
     </div>
   )
 }

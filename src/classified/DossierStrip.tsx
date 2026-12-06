@@ -8,9 +8,9 @@ interface DossierStripProps {
 export function DossierStrip({ page }: DossierStripProps) {
   return (
     <header className="cf-strip mono">
-      <a href="#" data-cur="TOP" aria-label="ZeroEgress, back to the top">
+      <a href="#" data-cur="TOP" aria-label="ZeroEgress home">
         <b>ZEROEGRESS</b>
-        <span className="hide-sm"> // {page === 'home' ? <>PAGE <b className="cf-page-no">01</b> / 05</> : 'APPENDIX'}</span>
+        <span className="hide-sm"> // {page === 'home' ? <>PAGE <b className="cf-page-no">01</b> / 05</> : <>APPENDIX · <b className="cf-page-no">INDEX</b></>}</span>
       </a>
       <nav aria-label="Main">
         {page === 'home' ? (
@@ -22,6 +22,7 @@ export function DossierStrip({ page }: DossierStripProps) {
         ) : (
           <>
             <a href="#" data-cur="BACK">← THE FILE</a>
+            <a href="#/appendix/compare" className="hide-sm" data-cur="OPEN">COMPARE</a>
             <a href="#/appendix/downloads" className="hide-sm" data-cur="OPEN">INSTALLERS</a>
           </>
         )}

@@ -56,7 +56,7 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
   });
 
   await t.test('has no pricing section, demo checkout or license validator', async () => {
-    for (const file of ['src/App.tsx', 'src/classified/DossierStrip.tsx', 'src/components/Footer.tsx']) {
+    for (const file of ['src/App.tsx', 'src/classified/DossierStrip.tsx', 'src/classified/DossierFooter.tsx']) {
       const src = await fs.readFile(path.join(PORTAL_ROOT, file), 'utf8');
       for (const gone of ['#pricing', 'PricingSection', 'LicenseModal', 'onOpenLicenseModal']) {
         assert.equal(src.includes(gone), false, `${file} still mentions ${gone}`);
@@ -69,7 +69,7 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
   await t.test('makes no air-gapped, certification or made-up engine claims, and shares a PNG link preview', async () => {
     const html = await fs.readFile(path.join(PORTAL_ROOT, 'index.html'), 'utf8');
     assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\.png" \/>/);
-    const files = ['index.html', 'src/data/releases.ts', 'src/classified/ClassifiedHome.tsx', 'src/classified/DossierStrip.tsx', 'src/classified/Appendix.tsx', 'src/components/Footer.tsx', 'src/components/DocumentationModal.tsx', 'src/components/LegalModal.tsx', 'src/components/ChecksumsMatrix.tsx'];
+    const files = ['index.html', 'src/data/releases.ts', 'src/classified/ClassifiedHome.tsx', 'src/classified/DossierStrip.tsx', 'src/classified/Appendix.tsx', 'src/classified/DossierFooter.tsx', 'src/classified/appendix/PartFeatures.tsx', 'src/classified/appendix/PartCompare.tsx', 'src/classified/appendix/PartDownloads.tsx', 'src/classified/appendix/PartBuild.tsx', 'src/components/DocumentationModal.tsx', 'src/components/LegalModal.tsx'];
     for (const file of files) {
       const src = await fs.readFile(path.join(PORTAL_ROOT, file), 'utf8');
       assert.equal(/air-gapped (file|core|local|&)|true air-gapped|SOC 2|ITAR/i.test(src), false, file);

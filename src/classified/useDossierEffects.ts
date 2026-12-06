@@ -54,24 +54,46 @@ export function useDossierEffects(root: RefObject<HTMLElement | null>) {
       coord.textContent = `X ${String(Math.round(mx)).padStart(4, '0')}  Y ${String(Math.round(my + window.scrollY)).padStart(5, '0')}`
     })
 
-    /* Magnetic buttons and tilting evidence cards. */
+    /* Magnetic buttons and tilting cards. Delegated, so rows React adds later (filters, search) get it too. */
     if (finePointer && !reduce) {
-      qa('.mag').forEach((b) => {
-        on(b, 'mousemove', (e) => {
-          const r = b.getBoundingClientRect()
-          b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`
-        })
-        on(b, 'mouseleave', () => { b.style.transform = '' })
-      })
-      qa('.tilt').forEach((c) => {
-        on(c, 'mousemove', (e) => {
-          const r = c.getBoundingClientRect()
+      let mag: HTMLElement | null = null, tilt: HTMLElement | null = null
+      on(el, 'mousemove', (e) => {
+        const target = e.target as Element | null
+        const m = target?.closest<HTMLElement>('.mag') ?? null
+        if (mag && mag !== m) mag.style.transform = ''
+        mag = m
+        if (m) {
+          const r = m.getBoundingClientRect()
+          m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`
+        }
+        const t = target?.closest<HTMLElement>('.tilt') ?? null
+        if (tilt && tilt !== t) tilt.style.transform = ''
+        tilt = t
+        if (t) {
+          const r = t.getBoundingClientRect()
           const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5
-          c.style.transform = `perspective(700px) rotateY(${px * 14}deg) rotateX(${-py * 14}deg) scale(1.05)`
-        })
-        on(c, 'mouseleave', () => { c.style.transform = '' })
+          t.style.transform = `perspective(700px) rotateY(${px * 14}deg) rotateX(${-py * 14}deg) scale(1.05)`
+        }
+      })
+      on(el, 'mouseleave', () => {
+        if (mag) mag.style.transform = ''
+        if (tilt) tilt.style.transform = ''
+        mag = tilt = null
       })
     }
+
+    /* Sheets slide onto the desk, and stamps marked data-on-view land, as they scroll into view. */
+    const reveals = qa('.reveal, .stamp[data-on-view]')
+    const revealIo = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return
+      entry.target.classList.add(entry.target.classList.contains('stamp') ? 'hit' : 'in')
+      revealIo.unobserve(entry.target)
+    }), { threshold: 0.15 })
+    reveals.forEach((r) => {
+      if (reduce) r.classList.add(r.classList.contains('stamp') ? 'hit' : 'in')
+      else revealIo.observe(r)
+    })
+    const parallax = qa('.plx')
 
     /* Section headings type themselves out the first time they come into view. */
     const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
@@ -159,6 +181,12 @@ export function useDossierEffects(root: RefObject<HTMLElement | null>) {
         p.style.translate = `${(mx / window.innerWidth - 0.5) * -40 * d}px ${-sy * d + (my / vh - 0.5) * -30 * d}px`
       })
 
+      // Big background letters drift against the scroll, relative to their own section.
+      if (!reduce) parallax.forEach((p) => {
+        const box = (p.parentElement ?? p).getBoundingClientRect()
+        p.style.translate = `0 ${(box.top + box.height / 2 - vh / 2) * -Number(p.dataset.d ?? 0.15)}px`
+      })
+
       let current = pages[0]
       pages.forEach((s) => { if (s.getBoundingClientRect().top < vh * 0.4) current = s })
       if (current && current.dataset.page !== lastPage) {
@@ -204,6 +232,7 @@ export function useDossierEffects(root: RefObject<HTMLElement | null>) {
       timers.forEach(clearTimeout)
       off.forEach((f) => f())
       io.disconnect()
+      revealIo.disconnect()
       el.classList.remove('cursor-on')
     }
   }, [root])

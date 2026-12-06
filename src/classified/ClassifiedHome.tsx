@@ -5,6 +5,7 @@ import type { BinaryRelease, PlatformKey } from '../types'
 import { DossierStrip } from './DossierStrip'
 import { DossierFooter } from './DossierFooter'
 import { useDossierEffects } from './useDossierEffects'
+import { TypedHeading } from './bits'
 
 interface ClassifiedHomeProps {
   onDownload: (release: BinaryRelease) => void
@@ -13,15 +14,6 @@ interface ClassifiedHomeProps {
 }
 
 const HEADLINE = 'Your files never leave your device.'
-
-/** A heading that types itself out when it scrolls into view; screen readers get the whole text at once. */
-function TypedHeading({ text }: { text: string }) {
-  return (
-    <h2 data-type aria-label={text}>
-      <span className="tw" aria-hidden="true" />
-    </h2>
-  )
-}
 
 const EXHIBITS = [
   { r: '-3deg', pos: { left: 0, top: 30 }, ex: 'A', big: '36', title: 'PDF tools', text: 'Merge, split, sign, OCR, compress.', section: 'features' },
