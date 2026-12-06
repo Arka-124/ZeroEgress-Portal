@@ -180,7 +180,7 @@ export const ComparisonMatrix: React.FC = () => {
                 <ExternalLink className="w-3 h-3 text-zinc-400" />
               </a>
               <a
-                href="#downloads"
+                href="#/appendix/downloads"
                 className="px-4 py-2 rounded-lg text-xs font-mono font-medium text-zinc-950 bg-emerald-400 hover:bg-emerald-300 transition-colors flex items-center justify-center gap-1.5 min-h-[38px] font-bold"
               >
                 <Download className="w-3.5 h-3.5" />

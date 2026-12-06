@@ -1,19 +1,17 @@
 import { useState } from 'react'
 import { ToastProvider } from './components/Toast'
 import { useToast } from './context/ToastContext'
-import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { ValuePillars } from './components/ValuePillars'
-import { ComparisonMatrix } from './components/ComparisonMatrix'
-import { ChecksumsMatrix } from './components/ChecksumsMatrix'
-import { CliQuickstart } from './components/CliQuickstart'
-import { Footer } from './components/Footer'
 import { DocumentationModal } from './components/DocumentationModal'
 import { LegalModal } from './components/LegalModal'
+import { ClassifiedHome } from './classified/ClassifiedHome'
+import { Appendix } from './classified/Appendix'
+import { useHashRoute } from './hooks/useHashRoute'
 import type { BinaryRelease } from './types'
+import './classified/classified.css'
 
 function PortalContent() {
   const { showToast } = useToast()
+  const route = useHashRoute()
   const [isDocsModalOpen, setIsDocsModalOpen] = useState(false)
   const [isLegalModalOpen, setIsLegalModalOpen] = useState(false)
   const [legalModalTab, setLegalModalTab] = useState<'privacy' | 'terms'>('privacy')
@@ -29,13 +27,9 @@ function PortalContent() {
     link.remove()
     showToast(
       `Downloading ${release.fileName} (${release.fileSize})`,
-      `SHA-256 ${release.sha256.slice(0, 12)}…${release.sha256.slice(-6)}: check it against the table under Downloads before installing.`,
+      `SHA-256 ${release.sha256.slice(0, 12)}…${release.sha256.slice(-6)}: check it against the checksums in the appendix before installing.`,
       'success'
     )
-  }
-
-  const handleOpenDocs = () => {
-    setIsDocsModalOpen(true)
   }
 
   const handleOpenLegalModal = (tab: 'privacy' | 'terms') => {
@@ -43,38 +37,17 @@ function PortalContent() {
     setIsLegalModalOpen(true)
   }
 
+  const pageProps = {
+    onDownload: handleDownloadRelease,
+    onOpenDocs: () => setIsDocsModalOpen(true),
+    onOpenLegal: handleOpenLegalModal,
+  }
+
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-emerald-500/30 selection:text-emerald-200">
-      {/* Top Fixed Header */}
-      <Header
-        onOpenDocs={handleOpenDocs}
-      />
+    <>
+      {/* Home: the short, playful "classified file". Appendix: every technical detail. */}
+      {route.page === 'appendix' ? <Appendix {...pageProps} /> : <ClassifiedHome {...pageProps} />}
 
-      {/* Main Content Sections */}
-      <main>
-        {/* 1. Hero Section with dynamic OS detection & interactive pipeline */}
-        <Hero onSelectRelease={handleDownloadRelease} />
-
-        {/* 2. Core Value Pillars (Why Native?) */}
-        <ValuePillars />
-
-        {/* 3. Comparison Matrix (Web vs Native Pro) */}
-        <ComparisonMatrix />
-
-        {/* 5. Release & Checksums Matrix */}
-        <ChecksumsMatrix onDownload={handleDownloadRelease} />
-
-        {/* 6. CLI Quickstart & network verification */}
-        <CliQuickstart />
-      </main>
-
-      {/* Footer */}
-      <Footer
-        onOpenDocs={handleOpenDocs}
-        onOpenLegalModal={handleOpenLegalModal}
-      />
-
-      {/* Modals */}
       <DocumentationModal
         isOpen={isDocsModalOpen}
         onClose={() => setIsDocsModalOpen(false)}
@@ -86,7 +59,7 @@ function PortalContent() {
         initialTab={legalModalTab}
         onClose={() => setIsLegalModalOpen(false)}
       />
-    </div>
+    </>
   )
 }
 

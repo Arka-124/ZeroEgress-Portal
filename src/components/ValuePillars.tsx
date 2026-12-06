@@ -171,7 +171,7 @@ export const ValuePillars: React.FC = () => {
             </div>
           </div>
           <a
-            href="#cli"
+            href="#/appendix/cli"
             className="w-full sm:w-auto shrink-0 px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white text-xs font-mono font-medium transition-colors flex items-center justify-center gap-1.5 min-h-[40px]"
           >
             <span>Run Network Audit Guide</span>

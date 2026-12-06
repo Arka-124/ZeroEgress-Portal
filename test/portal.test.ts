@@ -19,6 +19,7 @@ import {
 } from '../src/data/releases.ts';
 import { PUBLISHED_RELEASE } from '../src/data/publishedRelease.ts';
 import { detectUserOS } from '../src/utils/osDetection.ts';
+import { parseHash } from '../src/hooks/useHashRoute.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORTAL_ROOT = path.resolve(__dirname, '..');
@@ -55,7 +56,7 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
   });
 
   await t.test('has no pricing section, demo checkout or license validator', async () => {
-    for (const file of ['src/App.tsx', 'src/components/Header.tsx', 'src/components/Footer.tsx']) {
+    for (const file of ['src/App.tsx', 'src/classified/DossierStrip.tsx', 'src/components/Footer.tsx']) {
       const src = await fs.readFile(path.join(PORTAL_ROOT, file), 'utf8');
       for (const gone of ['#pricing', 'PricingSection', 'LicenseModal', 'onOpenLicenseModal']) {
         assert.equal(src.includes(gone), false, `${file} still mentions ${gone}`);
@@ -68,7 +69,7 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
   await t.test('makes no air-gapped, certification or made-up engine claims, and shares a PNG link preview', async () => {
     const html = await fs.readFile(path.join(PORTAL_ROOT, 'index.html'), 'utf8');
     assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\.png" \/>/);
-    const files = ['index.html', 'src/data/releases.ts', 'src/components/Hero.tsx', 'src/components/Header.tsx', 'src/components/Footer.tsx', 'src/components/DocumentationModal.tsx', 'src/components/LegalModal.tsx', 'src/components/ChecksumsMatrix.tsx'];
+    const files = ['index.html', 'src/data/releases.ts', 'src/classified/ClassifiedHome.tsx', 'src/classified/DossierStrip.tsx', 'src/classified/Appendix.tsx', 'src/components/Footer.tsx', 'src/components/DocumentationModal.tsx', 'src/components/LegalModal.tsx', 'src/components/ChecksumsMatrix.tsx'];
     for (const file of files) {
       const src = await fs.readFile(path.join(PORTAL_ROOT, file), 'utf8');
       assert.equal(/air-gapped (file|core|local|&)|true air-gapped|SOC 2|ITAR/i.test(src), false, file);
@@ -76,7 +77,7 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
       assert.equal(/Poppler|Neural OCR|crash dump|libvips|Parquet|SQLite|ProRes|RAM Pinned|Run Pipeline|SIMD/i.test(src), false, file);
     }
     // The hero shows a real screenshot that ships with the site.
-    const hero = await fs.readFile(path.join(PORTAL_ROOT, 'src/components/Hero.tsx'), 'utf8');
+    const hero = await fs.readFile(path.join(PORTAL_ROOT, 'src/classified/ClassifiedHome.tsx'), 'utf8');
     const shot = hero.match(/src="\/(screenshots\/[^"]+\.png)"/)?.[1];
     assert.ok(shot, 'hero screenshot');
     await fs.access(path.join(PORTAL_ROOT, 'public', shot));
@@ -97,6 +98,14 @@ test('ZeroEgress Portal — Security, Consistency & Integrity Suite', async (t) 
     const copy = JSON.stringify({ VALUE_PILLARS, COMPARISON_DATA });
     assert.equal(copy.includes('FFmpeg included'), DESKTOP_BUNDLES_FFMPEG);
     assert.equal(copy.includes('~2 GB'), false, 'the old web size claim is gone');
+  });
+
+  await t.test('routes the appendix by hash and keeps every other hash on the home page', () => {
+    assert.deepEqual(parseHash(''), { page: 'home', section: null });
+    assert.deepEqual(parseHash('#release'), { page: 'home', section: 'release' });
+    assert.deepEqual(parseHash('#/appendix'), { page: 'appendix', section: null });
+    assert.deepEqual(parseHash('#/appendix/downloads'), { page: 'appendix', section: 'downloads' });
+    assert.deepEqual(parseHash('#/appendixx'), { page: 'home', section: '/appendixx' });
   });
 
   await t.test('detectUserOS defaults cleanly without browser window', () => {

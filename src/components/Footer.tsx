@@ -64,13 +64,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLegalModal }) 
             </div>
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="#features" className="hover:text-white transition-colors">Native Architecture</a>
+                <a href="#/appendix/features" className="hover:text-white transition-colors">Native Architecture</a>
               </li>
               <li>
-                <a href="#compare" className="hover:text-white transition-colors">Web vs. Desktop Matrix</a>
+                <a href="#/appendix/compare" className="hover:text-white transition-colors">Web vs. Desktop Matrix</a>
               </li>
               <li>
-                <a href="#downloads" className="hover:text-white transition-colors">Release Binaries</a>
+                <a href="#/appendix/downloads" className="hover:text-white transition-colors">Release Binaries</a>
               </li>
               <li>
                 <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors inline-flex items-center gap-1">
@@ -88,16 +88,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenLegalModal }) 
             </div>
             <ul className="space-y-2 text-xs font-mono text-zinc-400">
               <li>
-                <a href="#downloads" className="hover:text-white transition-colors">Windows (.exe / .msi)</a>
+                <a href="#/appendix/downloads" className="hover:text-white transition-colors">Windows (.exe / .msi)</a>
               </li>
               <li>
-                <a href="#downloads" className="hover:text-white transition-colors">macOS (Apple Silicon .dmg)</a>
+                <a href="#/appendix/downloads" className="hover:text-white transition-colors">macOS (Apple Silicon .dmg)</a>
               </li>
               <li>
-                <a href="#downloads" className="hover:text-white transition-colors">macOS (Intel .dmg)</a>
+                <a href="#/appendix/downloads" className="hover:text-white transition-colors">macOS (Intel .dmg)</a>
               </li>
               <li>
-                <a href="#downloads" className="hover:text-white transition-colors">Linux (.AppImage / .deb)</a>
+                <a href="#/appendix/downloads" className="hover:text-white transition-colors">Linux (.AppImage / .deb)</a>
               </li>
             </ul>
           </div>
