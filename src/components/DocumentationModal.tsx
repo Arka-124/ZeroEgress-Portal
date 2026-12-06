@@ -102,8 +102,8 @@ export function DocumentationModal({ isOpen, onClose }: DocumentationModalProps)
             </p>
             <ul className="pd-points">
               <li><b>Zero analytics or crash reporting.</b> No Bugsnag, Sentry, Google Analytics or Segment. Errors are never reported anywhere: nothing about your usage leaves your device.</li>
-              <li><b>Ed25519 compliance attestation.</b> Offline compliance keys use RFC 8032 Ed25519 public-key verification against <code>rootPublicKey.json</code> without any network request.</li>
-              <li><b>Reproducible builds.</b> Binaries are compiled in deterministic CI containers. Checksums match Git commit tags byte-for-byte.</li>
+              <li><b>Ed25519 audit keys.</b> Optional organization audit keys are checked offline with RFC 8032 Ed25519 against <code>rootPublicKey.json</code>, with no network request.</li>
+              <li><b>Public builds.</b> Installers are built by GitHub Actions from the tagged source, and every release publishes a <code>SHA256SUMS.txt</code>, so you can check a download is the exact published file, or build it yourself from source.</li>
             </ul>
           </>
         )}

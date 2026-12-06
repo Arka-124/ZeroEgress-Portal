@@ -43,7 +43,7 @@ export function PartBuild() {
     <section className="ax-part" id="verify" data-page="PART D">
       <span className="ax-letter plx" data-d="0.18" aria-hidden="true">D</span>
       <div className="sec-h">
-        <div className="k mono">APPENDIX D · REPRODUCIBLE SOURCE · BUILD AND VERIFY</div>
+        <div className="k mono">APPENDIX D · OPEN SOURCE · BUILD AND VERIFY</div>
         <TypedHeading text="Build, audit and verify it yourself." />
       </div>
       <p className="ax-lede">
