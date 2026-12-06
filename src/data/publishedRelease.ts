@@ -5,98 +5,98 @@ import type { PublishedRelease } from '../types'
 export const PUBLISHED_RELEASE: PublishedRelease = {
   "tag": "v5.0.0",
   "version": "5.0.0",
-  "publishedAt": "2026-12-06T11:51:45Z",
+  "publishedAt": "2026-12-06T12:17:57Z",
   "pageUrl": "https://github.com/Arka-124/ZeroEgress/releases/tag/v5.0.0",
   "checksumsUrl": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/SHA256SUMS.txt",
   "assets": [
     {
       "name": "latest.json",
       "size": 6175,
-      "sha256": "a090da9f2699fa9402fe68092ea652459a485abdbca2de47d7724f77c45db5b6",
+      "sha256": "d147214384fc126293dd4fb35fcefb15e7844ff720a035a1d957c539f278b73d",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/latest.json"
     },
     {
       "name": "ZeroEgress_5.0.0_aarch64.dmg",
-      "size": 41802482,
-      "sha256": "6048e80f3fa1ffe1b14f32395d329b2702a9cb78193efedad8b0a68b0d34ba85",
+      "size": 41803472,
+      "sha256": "3f4e0c83d054f394de9b4fa1fd614790996592a5ed57d28afefb8785d5962154",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_5.0.0_aarch64.dmg"
     },
     {
       "name": "ZeroEgress_5.0.0_amd64.AppImage",
-      "size": 128637432,
-      "sha256": "387b4f97361760383f24b33fe35477ab2262845a585d18c3d1eddfdb5c3e2b41",
+      "size": 128645624,
+      "sha256": "d7d650ecde20345136363c1d9045efcb77191a7df00e628119f6aee1ed50f4b6",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_5.0.0_amd64.AppImage"
     },
     {
       "name": "ZeroEgress_5.0.0_amd64.AppImage.sig",
       "size": 440,
-      "sha256": "e654e7f327ebced60e251a1b0a59ddc3bbebb2ab51eb3644c7737a209de6d17d",
+      "sha256": "1df2842c6473972acca51ff637a01cea7db87672d7f1b9ee088fde3bcb1679cd",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_5.0.0_amd64.AppImage.sig"
     },
     {
       "name": "ZeroEgress_5.0.0_amd64.deb",
-      "size": 53174388,
-      "sha256": "a433c8bf412f230760ecc29fd80a994be0017559dd5fc619158e5fd2d12912ad",
+      "size": 53175654,
+      "sha256": "38a3b65808888e176f0a2da54c47d964c1e4e6a05b3846c7224b8ffccd386a53",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_5.0.0_amd64.deb"
     },
     {
       "name": "ZeroEgress_5.0.0_amd64.deb.sig",
       "size": 436,
-      "sha256": "2b001547f364637092f89b86f58ffba6885e0c88143cf9b0e4814afb4e32b545",
+      "sha256": "3b6d53af236c44ee986fda773ba59d13651a43dfe445de807de0beb8c266f7ba",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_5.0.0_amd64.deb.sig"
     },
     {
       "name": "ZeroEgress_5.0.0_x64_en-US.msi",
       "size": 52330496,
-      "sha256": "ae376f71ede9188d1c02dee3eb9bdc274b67cecd1cbbe4556d2cc88db8c00022",
+      "sha256": "9fa2e026324b6ad89173235cbb3b63f509fccb7587f261bf7b94a6fe7ac454b8",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_5.0.0_x64_en-US.msi"
     },
     {
       "name": "ZeroEgress_5.0.0_x64_en-US.msi.sig",
       "size": 440,
-      "sha256": "0358630d2c16913881d2af6a4dfb8ba2e03b8f0eab8d4a0990eb8c83e81d761e",
+      "sha256": "7e0a60dc7d06db905edd6b3b791459978bef2edd535ab6a66ceeb73c4af8dc3d",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_5.0.0_x64_en-US.msi.sig"
     },
     {
       "name": "ZeroEgress_5.0.0_x64-setup.exe",
-      "size": 43912873,
-      "sha256": "c7aa6e947928f24ea62a222b0cac44e44631e0c7a29c2786d6167a233d91c7aa",
+      "size": 43917415,
+      "sha256": "0c3d44877f3ecb5d0f2b5ce21e315a798fbfda9df79be598d1f3ac715d9dd9ce",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_5.0.0_x64-setup.exe"
     },
     {
       "name": "ZeroEgress_5.0.0_x64-setup.exe.sig",
       "size": 440,
-      "sha256": "d70f299e624d304f57a2083ac897db58147f8bb2a2a054fba3f20cc8ff243e02",
+      "sha256": "f67a155c4d7460567e712f263eda58cb3ebdc8a030c561ae6d86c351de1575dd",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_5.0.0_x64-setup.exe.sig"
     },
     {
       "name": "ZeroEgress_5.0.0_x64.dmg",
-      "size": 49037424,
-      "sha256": "2771ef6251bc400ce3eefc80fa0e90fc6e36e52835b6826030dec85b1299234e",
+      "size": 49039079,
+      "sha256": "a7dfc10983d95f9b44f49c98ecdb8cd9cee4507a85549d066e2dbffc464c086b",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_5.0.0_x64.dmg"
     },
     {
       "name": "ZeroEgress_aarch64.app.tar.gz",
-      "size": 42436674,
-      "sha256": "5093c49d91b2be61a7642e739503917a16fede95491f0a82f3ea13c7a18584ce",
+      "size": 42436559,
+      "sha256": "13c9a2c0b4b65208e1bdd82be5bae8cd04e02ac976389070965c6eabf4972572",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_aarch64.app.tar.gz"
     },
     {
       "name": "ZeroEgress_aarch64.app.tar.gz.sig",
       "size": 428,
-      "sha256": "75b641706d9a1ee9b6643176ed2665bd8ebf69b71df4239452adc0d520be9ff7",
+      "sha256": "81c7be9798e51ecdcf41e2b77f601513354249db9106cd4da47c7699ad936dc7",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_aarch64.app.tar.gz.sig"
     },
     {
       "name": "ZeroEgress_x64.app.tar.gz",
-      "size": 49365926,
-      "sha256": "dc19689fd775a90962cad5ad1390f9460047acb3c0ed45220e2169af5f903593",
+      "size": 49366228,
+      "sha256": "bff1dddd68d27c91085cbc5b05a652a28ccdda6001d23c5f4328df6a9d9aa9e3",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_x64.app.tar.gz"
     },
     {
       "name": "ZeroEgress_x64.app.tar.gz.sig",
       "size": 428,
-      "sha256": "6cae6999a473fabfa2758e9b0f7ccac381be17b97e83c41c122566e2089ba670",
+      "sha256": "6572bea81081f50fe52f1490dd3552b95a49c78d68a9b076a5beee45ba4f3c58",
       "url": "https://github.com/Arka-124/ZeroEgress/releases/download/v5.0.0/ZeroEgress_x64.app.tar.gz.sig"
     }
   ]
