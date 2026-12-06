@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { RELEASE_VERSION } from '../data/releases'
 import type { BinaryRelease } from '../types'
 import { DossierStrip } from './DossierStrip'
@@ -13,6 +13,8 @@ interface AppendixProps {
   onDownload: (release: BinaryRelease) => void
   onOpenDocs: () => void
   onOpenLegal: (tab: 'privacy' | 'terms') => void
+  /** Pop-ups, rendered inside the page so its cursor and styles apply to them. */
+  children?: ReactNode
 }
 
 const PARTS = [
@@ -23,7 +25,7 @@ const PARTS = [
 ]
 
 /** The technical file: everything the home page leaves out, in the same paper-and-ink style. */
-export function Appendix({ onDownload, onOpenDocs, onOpenLegal }: AppendixProps) {
+export function Appendix({ onDownload, onOpenDocs, onOpenLegal, children }: AppendixProps) {
   const root = useRef<HTMLDivElement>(null)
   useDossierEffects(root)
 
@@ -65,6 +67,7 @@ export function Appendix({ onDownload, onOpenDocs, onOpenLegal }: AppendixProps)
       </main>
 
       <DossierFooter onOpenDocs={onOpenDocs} onOpenLegal={onOpenLegal} />
+      {children}
     </div>
   )
 }

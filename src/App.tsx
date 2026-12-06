@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { ToastProvider } from './components/Toast'
 import { useToast } from './context/ToastContext'
 import { DocumentationModal } from './components/DocumentationModal'
@@ -32,6 +32,10 @@ function PortalContent() {
     )
   }
 
+  // Stable, so the dialogs' Escape/focus effects don't re-run on every render.
+  const closeDocs = useCallback(() => setIsDocsModalOpen(false), [])
+  const closeLegal = useCallback(() => setIsLegalModalOpen(false), [])
+
   const handleOpenLegalModal = (tab: 'privacy' | 'terms') => {
     setLegalModalTab(tab)
     setIsLegalModalOpen(true)
@@ -43,22 +47,27 @@ function PortalContent() {
     onOpenLegal: handleOpenLegalModal,
   }
 
-  return (
+  const modals = (
     <>
-      {/* Home: the short, playful "classified file". Appendix: every technical detail. */}
-      {route.page === 'appendix' ? <Appendix {...pageProps} /> : <ClassifiedHome {...pageProps} />}
-
       <DocumentationModal
         isOpen={isDocsModalOpen}
-        onClose={() => setIsDocsModalOpen(false)}
+        onClose={closeDocs}
       />
-
       <LegalModal
         key={`${legalModalTab}-${isLegalModalOpen ? 'open' : 'closed'}`}
         isOpen={isLegalModalOpen}
         initialTab={legalModalTab}
-        onClose={() => setIsLegalModalOpen(false)}
+        onClose={closeLegal}
       />
+    </>
+  )
+
+  return (
+    <>
+      {/* Home: the short, playful "classified file". Appendix: every technical detail. */}
+      {route.page === 'appendix'
+        ? <Appendix {...pageProps}>{modals}</Appendix>
+        : <ClassifiedHome {...pageProps}>{modals}</ClassifiedHome>}
     </>
   )
 }

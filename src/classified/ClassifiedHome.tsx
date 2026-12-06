@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, type ReactNode } from 'react'
 import { BINARY_RELEASES, RELEASE_VERSION, WEB_APP_URL } from '../data/releases'
 import { detectUserOS } from '../utils/osDetection'
 import type { BinaryRelease, PlatformKey } from '../types'
@@ -11,6 +11,8 @@ interface ClassifiedHomeProps {
   onDownload: (release: BinaryRelease) => void
   onOpenDocs: () => void
   onOpenLegal: (tab: 'privacy' | 'terms') => void
+  /** Pop-ups, rendered inside the page so its cursor and styles apply to them. */
+  children?: ReactNode
 }
 
 const HEADLINE = 'Your files never leave your device.'
@@ -38,7 +40,7 @@ const FORM_ROWS: { id: string; label: string; platform: PlatformKey }[] = [
   { id: 'linux-appimage', label: 'Linux', platform: 'linux' },
 ]
 
-export function ClassifiedHome({ onDownload, onOpenDocs, onOpenLegal }: ClassifiedHomeProps) {
+export function ClassifiedHome({ onDownload, onOpenDocs, onOpenLegal, children }: ClassifiedHomeProps) {
   const root = useRef<HTMLDivElement>(null)
   useDossierEffects(root)
 
@@ -189,6 +191,7 @@ export function ClassifiedHome({ onDownload, onOpenDocs, onOpenLegal }: Classifi
       </main>
 
       <DossierFooter onOpenDocs={onOpenDocs} onOpenLegal={onOpenLegal} />
+      {children}
     </div>
   )
 }
